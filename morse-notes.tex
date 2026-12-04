@@ -1,0 +1,218 @@
+\documentclass[11pt,reqno]{amsart}
+
+%% ------------------------------------------------------------------
+%%  Notes on Morse theory
+%%  Build:  tectonic morse-notes.tex      or      latexmk -pdf morse-notes.tex
+%% ------------------------------------------------------------------
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings,calc}
+\usepackage{tikz-cd}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=green!35!black,urlcolor=blue!45!black]{hyperref}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[1]
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+
+%% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+%% ---------- notation ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\CP}{\mathbb{CP}}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\Crit}{Crit}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\SU}{SU}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\Or}{\mathrm{O}}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\uu}{\mathfrak{u}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Mhat}{\widehat{\mathcal{M}}}
+\newcommand{\Mbar}{\overline{\mathcal{M}}}
+\newcommand{\X}{\mathfrak{X}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\Dt}{\frac{D}{dt}}
+\newcommand{\Ds}{\frac{D}{ds}}
+\newcommand{\Du}{\frac{D}{\partial u}}
+\newcommand{\tsum}{\textstyle\sum}
+
+%% ---------- chapters and sections ----------
+%% Chapters are amsart sections (so theorems are numbered 2.1, 2.2, ... within a
+%% chapter); each topic is a subsection (2.1, 2.2, 2.3); headings inside a topic
+%% are unnumbered run-in subsubsections.
+\makeatletter
+\newcommand{\chap}[1]{%
+  \clearpage
+  \refstepcounter{section}%
+  \addcontentsline{toc}{section}{\protect\tocsection{}{\thesection}{#1}}%
+  \begin{center}
+    {\normalfont\scshape Chapter \thesection}\par\medskip
+    {\normalfont\Large\bfseries #1}\par
+  \end{center}
+  \bigskip\@afterindentfalse\@afterheading}
+\renewcommand\l@section{\@tocline{1}{8pt}{0pt}{}{\bfseries}}
+\renewcommand\l@subsection{\@tocline{2}{0pt}{1.5pc}{}{}}
+\renewcommand\subsection{\@startsection{subsection}{2}\z@
+  {1.4\linespacing\@plus.6\linespacing}{.6\linespacing}{\normalfont\large\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}\z@
+  {.5\linespacing\@plus.7\linespacing}{-.5em}{\normalfont\bfseries}}
+%% \talk{<title>}{<reading>}
+\newcommand{\talk}[2]{%
+  \subsection{#1}%
+  {\noindent\small\itshape Reading: #2.\par}\nopagebreak\smallskip
+  \@afterindentfalse\@afterheading}
+\makeatother
+
+%% ---------- a reusable picture of the upright torus ----------
+\newcommand{\torusbase}{%
+  \fill[gray!15,even odd rule] (0,0) ellipse (1.5 and 2.4) (0,0) ellipse (0.5 and 1.25);
+  \draw[thick] (0,0) ellipse (1.5 and 2.4);
+  \draw[thick] (0,0) ellipse (0.5 and 1.25);
+  \foreach \y in {-2.4,-1.25,1.25,2.4}{\draw[densely dashed,gray] (-2.2,\y) -- (2.2,\y);}
+  \foreach \y in {-2.4,-1.25,1.25,2.4}{\fill (0,\y) circle (1.7pt);}
+  \node[below=1pt] at (0,-2.4) {$p$};
+  \node[above=1pt] at (0,-1.25) {$q$};
+  \node[below=1pt] at (0,1.25) {$r$};
+  \node[above=1pt] at (0,2.4) {$s$};}
+
+\title{Notes on Morse Theory}
+\subjclass[2020]{Primary 57R70, 58E05; Secondary 53C22, 55R45}
+\keywords{Morse theory, Morse homology, geodesics, index theorem, Bott periodicity}
+
+\begin{document}
+
+\begin{abstract}
+These notes give an introduction to Morse theory in twelve chapters. After a chapter of preliminaries, the first
+half develops the classical theory of Morse functions on finite-dimensional manifolds (the Morse lemma, handle
+attachment, CW structures, Morse inequalities, genericity) and then Morse homology via gradient flow lines. The second
+half follows Parts~II--IV of Milnor's \emph{Morse Theory}~\cite{Milnor}: Riemannian geometry, the energy functional on
+path space, the Morse index theorem, curvature and topology, and Bott's periodicity theorem for the unitary group.
+Prerequisites and definitions are recalled where they are first needed.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\subsection*{Conventions}
+Manifolds are smooth ($C^\infty$), Hausdorff and second countable, without boundary unless stated otherwise;
+$n=\dim M$. For $f\colon M\to\R$ and $a\in\R$ we write
+\[
+  M^a=f^{-1}(-\infty,a]=\{x\in M: f(x)\le a\}
+\]
+for the \emph{sublevel set}. Gradient flows always mean the flow of $-\grad f$, so that $f$ decreases along flow lines.
+For the curvature tensor we use $R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z$, which is the
+\emph{negative} of Milnor's convention; formulas quoted from~\cite{Milnor} have been translated accordingly.
+References of the form ``Milnor~\S$k$'' are to~\cite{Milnor}.
+
+
+\input{chapters/ch01}
+\input{chapters/ch02}
+\input{chapters/ch03}
+\input{chapters/ch04}
+\input{chapters/ch05}
+\input{chapters/ch06}
+\input{chapters/ch07}
+\input{chapters/ch08}
+\input{chapters/ch09}
+\input{chapters/ch10}
+\input{chapters/ch11}
+\input{chapters/ch12}
+
+\clearpage
+\begin{thebibliography}{Mil63b}\small
+
+\bibitem[AD14]{AudinDamian}
+M.~Audin and M.~Damian, \emph{Morse Theory and Floer Homology}, Universitext, Springer, 2014.
+
+\bibitem[AF59]{AndreottiFrankel}
+A.~Andreotti and T.~Frankel, \emph{The Lefschetz theorem on hyperplane sections}, Ann.\ of Math.\ \textbf{69} (1959), 713--717.
+
+\bibitem[BH04]{BanyagaHurtubise}
+A.~Banyaga and D.~Hurtubise, \emph{Lectures on Morse Homology}, Kluwer Texts in the Mathematical Sciences~29, Kluwer, 2004.
+
+\bibitem[Bot59]{Bott59}
+R.~Bott, \emph{The stable homotopy of the classical groups}, Ann.\ of Math.\ \textbf{70} (1959), 313--337.
+
+\bibitem[Bot82]{Bott82}
+R.~Bott, \emph{Lectures on Morse theory, old and new}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{7} (1982), 331--358.
+
+\bibitem[dC92]{doCarmo}
+M.~P.~do~Carmo, \emph{Riemannian Geometry}, Birkh\"auser, 1992.
+
+\bibitem[GP74]{GuilleminPollack}
+V.~Guillemin and A.~Pollack, \emph{Differential Topology}, Prentice--Hall, 1974.
+
+\bibitem[Hat02]{Hatcher}
+A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002.
+
+\bibitem[Lee13]{Lee}
+J.~M.~Lee, \emph{Introduction to Smooth Manifolds}, 2nd ed., Graduate Texts in Mathematics~218, Springer, 2013.
+
+\bibitem[Mat02]{Matsumoto}
+Y.~Matsumoto, \emph{An Introduction to Morse Theory}, Translations of Mathematical Monographs~208, AMS, 2002.
+
+\bibitem[Mil63]{Milnor}
+J.~Milnor, \emph{Morse Theory}, Annals of Mathematics Studies~51, Princeton University Press, 1963.
+
+\bibitem[Mil65a]{MilnorTopDiff}
+J.~Milnor, \emph{Topology from the Differentiable Viewpoint}, University Press of Virginia, 1965.
+
+\bibitem[Mil65b]{MilnorHcob}
+J.~Milnor, \emph{Lectures on the $h$-Cobordism Theorem}, Princeton University Press, 1965.
+
+\bibitem[Sch93]{Schwarz}
+M.~Schwarz, \emph{Morse Homology}, Progress in Mathematics~111, Birkh\"auser, 1993.
+
+\bibitem[Sma61]{Smale}
+S.~Smale, \emph{On gradient dynamical systems}, Ann.\ of Math.\ \textbf{74} (1961), 199--206.
+
+\bibitem[Wit82]{Witten}
+E.~Witten, \emph{Supersymmetry and Morse theory}, J.\ Differential Geom.\ \textbf{17} (1982), 661--692.
+
+\end{thebibliography}
+
+\end{document}
