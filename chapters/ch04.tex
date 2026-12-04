@@ -1,0 +1,395 @@
+%% ==================================================================
+%%  Chapter 4: Cell structures
+%% ==================================================================
+
+%% ------------------------------------------------------------------
+\chap{Cell structures}\label{ch:cells}
+
+\talk{Review and worked problems}{Milnor \S\S1--3}
+\label{sec:c4-review}
+
+This section reviews Chapters~\ref{ch:local} and~\ref{ch:flows}: a summary of what has been proved, a set of worked problems, and answers to
+questions that tend to come up.
+
+\subsubsection{Summary}
+Let $f\colon M\to\R$ be smooth.
+\begin{itemize}
+  \item At a critical point $p$ the Hessian $f_{**}$ is a well-defined symmetric bilinear form on $T_pM$
+        (Lemma~\ref{lem:c2-coord-change}); $p$ is \emph{nondegenerate} if $f_{**}$ is, and its \emph{index} is the
+        number of negative eigenvalues of the matrix $(\partial^2f/\partial x_i\partial x_j(p))$.
+  \item \emph{Morse lemma} (Theorem~\ref{thm:c2-morse-lemma}): near a nondegenerate critical point,
+        $f=f(p)-u_1^2-\dots-u_\lambda^2+u_{\lambda+1}^2+\dots+u_n^2$. Nondegenerate critical points are isolated.
+  \item \emph{No critical values} (Theorem~\ref{thm:c3-no-crit}): if $f^{-1}[a,b]$ is compact and free of critical
+        points, the flow of $\grad f/\abs{\grad f}^2$ (cut off) gives $M^a\cong M^b$, and $M^a$ is a deformation retract of $M^b$.
+  \item \emph{Crossing a critical point} (Theorem~\ref{thm:c3-crossing}): $M^{c+\eps}\simeq M^{c-\eps}\cup e^\lambda$,
+        and in fact $M^{c+\eps}\cong M^{c-\eps}\cup(\lambda\text{-handle})$.
+  \item \emph{Reeb} (Theorem~\ref{thm:c3-reeb}): two nondegenerate critical points on a closed manifold force it to
+        be a topological sphere.
+\end{itemize}
+
+\subsubsection{Worked problems}
+\begin{example}[A function on $\R^2$]
+Let $f(x,y)=x^3-3x+y^2$. Then $df=(3x^2-3)\,dx+2y\,dy$ vanishes at $(\pm1,0)$, and $\Hess f=\operatorname{diag}(6x,2)$.
+At $(1,0)$ the Hessian is $\operatorname{diag}(6,2)$: a minimum of index $0$ with $f=-2$. At $(-1,0)$ it is
+$\operatorname{diag}(-6,2)$: a saddle of index $1$ with $f=2$. The sublevel sets are not compact ($f\to-\infty$ as
+$x\to-\infty$), so the theorems do not literally apply, but the picture is the expected one. For $a<-2$, $M^a$ is a
+contractible region $\{x\le x_0(a-y^2)\}$; for $-2<a<2$ a disk around $(1,0)$ appears as a second component (a
+$0$-cell); and when $a$ crosses $2$ the two components are joined through the saddle (a $1$-cell), leaving a
+contractible set again.
+\end{example}
+
+\begin{example}[The flow lines, explicitly]
+For the same $f(x,y)=x^3-3x+y^2$ with the Euclidean metric, the downward gradient flow $\dot z=-\grad f(z)$ is
+\[
+  \dot x=3(1-x^2),\qquad\dot y=-2y .
+\]
+The equations decouple: $y(t)=y_0e^{-2t}$, and on $\abs x<1$, $x(t)=\tanh(3t+c)$ (check: $\frac{d}{dt}\tanh=3\operatorname{sech}^2=3(1-\tanh^2)$). So
+the open segment $\{(x,0):-1<x<1\}$ is a single flow line, running from the saddle $(-1,0)$ down to the minimum $(1,0)$. For
+$x<-1$ we have $\dot x<0$ and $x\to-\infty$ in finite time. The descending directions of the saddle are $\pm\partial_x$, so the two
+flow lines leaving the saddle downwards are the segment to the minimum and the ray $\{x<-1\}$. These are exactly the two
+ends of the $1$-cell attached at the level $f=2$: one end on the disk around $(1,0)$, the other in the unbounded region. Chapter~\ref{ch:generic}
+calls the union of these flow lines the unstable manifold of the saddle.
+\end{example}
+
+\begin{example}[Two Morse functions on the torus]
+On $T^2=\R^2/2\pi\Z^2$ let $f(\theta,\varphi)=\cos\theta+\cos\varphi$. Critical points are $(\theta,\varphi)\in\{0,\pi\}^2$
+with $\Hess f=\operatorname{diag}(-\cos\theta,-\cos\varphi)$: $(\pi,\pi)$ has index $0$, $(0,\pi)$ and $(\pi,0)$ have
+index $1$, and $(0,0)$ has index $2$. This is the same count as the height function on the upright torus
+(Example~\ref{ex:c2-basic}(d)), but now the two saddles lie on the same level $f=0$, so the theorem attaches two
+$1$-cells at once (Remark 3.3).
+\end{example}
+
+\begin{example}[Distance from a point]
+Let $M\subset\R^3$ be the round unit sphere and $p=(0,0,a)$ with $a>0$, $a\neq1$. The function
+$L_p(x)=\abs{x-p}^2=1-2ax_3+a^2$ is an affine function of the height, so its critical points are the poles. At the
+north pole (nearest to $p$) it has index $0$ and at the south pole index $2$. If $p$ is the centre, $L_p$ is constant
+and every point is a degenerate critical point. This is the simplest instance of Chapter~\ref{ch:generic}: $L_p$ is Morse unless $p$
+is a \emph{focal point}.
+\end{example}
+
+\begin{example}[Birth and death]
+The family $f_t(x)=x^3-tx$ on $\R$ has two nondegenerate critical points $\pm\sqrt{t/3}$ (indices $1$ and $0$) for
+$t>0$, one degenerate critical point for $t=0$, and none for $t<0$. For fixed $t>0$ the sublevel sets acquire a
+$0$-cell and then a $1$-cell that cancel each other homotopically. Pairs of critical points of adjacent indices
+appearing or disappearing like this are generic in one-parameter families.
+\end{example}
+
+\subsubsection{Questions and answers}
+\textbf{Why is the Hessian only defined at critical points?} Because the second derivatives transform with an
+extra term $\sum_k \partial_kf\,\partial^2x_k/\partial y_i\partial y_j$ (Lemma~\ref{lem:c2-coord-change}), which vanishes
+exactly when $df_p=0$. With a Riemannian metric one can define $\nabla^2f$ everywhere, but it depends on the metric
+away from critical points.
+
+\textbf{Does the deformation in Theorem~\ref{thm:c3-no-crit} depend on the metric?} The deformation does, the
+conclusion does not. Any metric (or any vector field $X$ with $Xf>0$ on $f^{-1}[a,b]$) works.
+
+\textbf{Why ``$\simeq$'' and not ``$\cong$'' in Theorem~\ref{thm:c3-crossing}?} $M^{c-\eps}\cup e^\lambda$ is not a
+manifold (for $0<\lambda<n$, it has a lower-dimensional piece sticking out), so it cannot be diffeomorphic to
+$M^{c+\eps}$. The handle $D^\lambda\times D^{n-\lambda}$ is the $n$-dimensional thickening of the cell.
+
+\textbf{What if two critical points have the same value?} Then both cells are attached at once
+(Remark 3.3). One can also perturb $f$ near one of them to separate the critical values.
+
+\textbf{What if a critical point is degenerate?} Then the local picture can be complicated (the critical level of
+$x^3-3xy^2$ is three lines through $0$). Chapter~\ref{ch:generic} shows that degenerate critical points can be removed by an
+arbitrarily small perturbation, so for topological purposes we can always assume $f$ is Morse.
+
+\textbf{Is the CW structure determined by $f$?} The number of cells is. The attaching maps are determined only
+up to homotopy, and finding them requires more information: the gradient flow lines between critical points.
+This is what Morse homology (Chapter~\ref{ch:morse-homology}) extracts.
+
+\begin{example}[A sphere with a dent]
+Deform a round sphere so that its top has two peaks with a pass between them (push in the top along a short groove). The
+height function then has two maxima (the peaks), one saddle (the pass) and one minimum. The sublevel sets are: a disk around the minimum; at the saddle a
+$1$-handle is attached to the disk along two boundary arcs, giving an annulus; then each maximum caps off one boundary circle,
+giving first a disk and then the sphere. So $S^2\simeq e^0\cup e^1\cup e^2\cup e^2$, consistent with $\chi(S^2)=1-1+2=2$.
+\end{example}
+\begin{example}[Turning a function upside down]
+If $p$ is a nondegenerate critical point of $f$ of index $\lambda$, it is a critical point of $-f$ with $\Hess(-f)=-\Hess f$. The negative
+eigenvalues of $-\Hess f$ are the positive eigenvalues of $\Hess f$, of which there are $n-\lambda$. So $p$ has index $n-\lambda$ for $-f$. The
+CW structure from $-f$ is the ``dual'' of the one from $f$; this is the Morse-theoretic origin of Poincar\'e duality.
+\end{example}
+\begin{example}[Two minima and a saddle]
+On the surface $z=h(x,y)=x^2-y^2+\tfrac14(x^2+y^2)^2$, the height is $h$ in the coordinates $(x,y)$. Here $h_x=x\big(2+x^2+y^2\big)$ and
+$h_y=y\big(x^2+y^2-2\big)$, so the critical points are $(0,0)$ and $(0,\pm\sqrt2)$. The Hessian is
+$\begin{psmallmatrix}2+3x^2+y^2&2xy\\2xy&-2+x^2+3y^2\end{psmallmatrix}$, which is $\operatorname{diag}(2,-2)$ at the origin (index $1$, value $0$) and
+$\operatorname{diag}(4,4)$ at $(0,\pm\sqrt2)$ (index $0$, value $-1$). So $h$ is Morse; since $h\to\infty$ at infinity its sublevel sets are
+compact. Two disks appear at level $-1$ and are joined by a $1$-cell at level $0$, leaving a contractible set, as it must be.
+\end{example}
+\begin{example}[The flow near a saddle]
+For $f(x,y)=x^2-y^2$, the flow of $-\grad f=(-2x,2y)$ is $(x,y)\mapsto(x_0e^{-2t},y_0e^{2t})$. The points flowing into the origin as
+$t\to+\infty$ form the $x$-axis $\{y=0\}$, and those flowing into it as $t\to-\infty$ form the $y$-axis $\{x=0\}$. The sublevel set
+$\{f\le-\eps\}$ consists of the two regions $\abs y\ge\sqrt{x^2+\eps}$, and the $1$-cell attached when crossing the level $0$ is the
+segment of the $y$-axis joining them: the points that flow out of the critical point. Chapter~\ref{ch:generic} calls these two
+axes the stable and unstable manifolds of the saddle.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{CW complexes from Morse functions}{Milnor \S3, Theorem 3.5 and Lemmas 3.6--3.7; \cite[Ch.~0]{Hatcher}}
+\label{sec:c4-cw}
+
+Iterating Theorem~\ref{thm:c3-crossing} over all critical values gives the main structural result of the first half
+of the course: a manifold with a Morse function has the homotopy type of a CW complex with one cell per critical
+point. Two lemmas from homotopy theory let us replace attaching maps up to homotopy.
+
+\subsubsection{CW complexes}
+\begin{definition}
+A \emph{CW complex} is a space $X$ with a filtration $X^{(0)}\subset X^{(1)}\subset\cdots$ such that $X^{(0)}$ is
+discrete, $X^{(k)}$ is obtained from $X^{(k-1)}$ by attaching $k$-cells along maps $\varphi_\alpha\colon S^{k-1}\to
+X^{(k-1)}$, and $X=\bigcup_kX^{(k)}$ has the weak topology ($A\subset X$ is closed iff $A\cap X^{(k)}$ is closed for
+all $k$). $X^{(k)}$ is the \emph{$k$-skeleton}. A map between CW complexes is \emph{cellular} if it maps
+$k$-skeleta to $k$-skeleta.
+\end{definition}
+
+\begin{theorem}[Cellular approximation]\label{thm:c4-cellular}
+Every map between CW complexes is homotopic to a cellular map. In particular any map $S^{\lambda-1}\to X$ is
+homotopic to a map into $X^{(\lambda-1)}$.
+\end{theorem}
+
+Morse theory produces spaces of the form ``CW complex with cells attached in some order'', which need not be in
+order of dimension. The cellular approximation theorem lets us correct this up to homotopy.
+
+\subsubsection{Changing the attaching map}
+\begin{lemma}[Milnor Lemma 3.6]\label{lem:c4-homotopic}
+If $\varphi_0\simeq\varphi_1\colon S^{\lambda-1}\to X$, then $X\cup_{\varphi_0}e^\lambda\simeq X\cup_{\varphi_1}e^\lambda$, by a
+homotopy equivalence which is the identity on $X$.
+\end{lemma}
+
+\begin{proof}
+Let $\Phi\colon S^{\lambda-1}\times[0,1]\to X$ be a homotopy and form $Z=X\cup_\Phi\big(D^\lambda\times[0,1]\big)$, gluing
+$S^{\lambda-1}\times[0,1]$ to $X$ by $\Phi$. The cylinder $D^\lambda\times[0,1]$ deformation retracts onto
+$D^\lambda\times\{0\}\cup S^{\lambda-1}\times[0,1]$ (project radially from a point above $D^\lambda\times\{1\}$), and
+this deformation is compatible with the gluing. Hence $Z$ deformation retracts onto $X\cup_{\varphi_0}e^\lambda$. By
+symmetry it also deformation retracts onto $X\cup_{\varphi_1}e^\lambda$. So both are homotopy equivalent to $Z$, by
+equivalences that fix $X$.
+\end{proof}
+
+\begin{lemma}[Milnor Lemma 3.7]\label{lem:c4-extend}
+Let $\varphi\colon S^{\lambda-1}\to X$ and let $h\colon X\to Y$ be a homotopy equivalence. Then $h$ extends to a homotopy
+equivalence $X\cup_\varphi e^\lambda\to Y\cup_{h\varphi}e^\lambda$ (the identity on the cell).
+\end{lemma}
+
+\begin{proof}[Sketch]
+Let $k$ be a homotopy inverse of $h$. Extend $k$ to $Y\cup_{h\varphi}e^\lambda\to X\cup_{kh\varphi}e^\lambda$ in the same way,
+and compose with the equivalence $X\cup_{kh\varphi}e^\lambda\simeq X\cup_{\varphi}e^\lambda$ of Lemma~\ref{lem:c4-homotopic}
+(using $kh\varphi\simeq\varphi$). One checks, using the homotopy $kh\simeq\id_X$ on $X$ and a collar of the boundary
+of the cell to absorb it, that the composites in both orders are homotopic to the identity. See Milnor's text or
+\cite[Prop.~0.18]{Hatcher} for the details.
+\end{proof}
+
+\subsubsection{The theorem}
+\begin{theorem}[Milnor Theorem 3.5]\label{thm:c4-cw}
+Let $f\colon M\to\R$ be a smooth function with no degenerate critical points, such that each $M^a$ is compact.
+Then $M$ has the homotopy type of a CW complex with one cell of dimension $\lambda$ for each critical point of
+index $\lambda$.
+\end{theorem}
+
+\begin{proof}
+Each compact $M^a$ contains only finitely many critical points (Proposition~\ref{prop:c2-isolated}), so the critical
+values form a discrete set $c_0<c_1<c_2<\cdots$ (finite or tending to $\infty$). If there are no critical values in
+$(-\infty,a]$ then $M^a=\varnothing$: otherwise $f$ would attain a minimum on the compact $M^a$, at a critical point.
+
+We show by induction that each $M^a$, $a$ not a critical value, has the homotopy type of a CW complex with the
+right cells. Theorem~\ref{thm:c3-no-crit} shows the homotopy type of $M^a$ is constant for $a$ in each interval
+$(c_{i-1},c_i)$. Suppose $M^{c_i-\eps}\simeq K$ via $h\colon M^{c_i-\eps}\to K$, with $K$ a CW complex. By
+Theorem~\ref{thm:c3-crossing} and Remark 3.3,
+\[
+  M^{c_i+\eps}\simeq M^{c_i-\eps}\cup_{\varphi_1}e^{\lambda_1}\cup\dots\cup_{\varphi_j}e^{\lambda_j},
+\]
+one cell for each critical point at level $c_i$. By cellular approximation each $h\circ\varphi_k$ is homotopic to a
+map $\psi_k$ into the $(\lambda_k-1)$-skeleton of $K$. By Lemmas~\ref{lem:c4-extend} and~\ref{lem:c4-homotopic},
+\[
+  M^{c_i+\eps}\simeq K\cup_{h\varphi_1}e^{\lambda_1}\cup\cdots\simeq K\cup_{\psi_1}e^{\lambda_1}\cup\dots\cup_{\psi_j}e^{\lambda_j},
+\]
+which is a CW complex. If $M$ is compact this finishes the proof after finitely many steps. In general $M$ is the
+increasing union of the $M^{a}$, and one passes to the limit: the homotopy equivalences can be chosen compatibly,
+and a monotone union of spaces homotopy equivalent to increasing subcomplexes is homotopy equivalent to the union
+of the complexes (Milnor, Appendix).
+\end{proof}
+
+\begin{corollary}
+A compact manifold with a Morse function has the homotopy type of a finite CW complex. Since every compact
+manifold admits a Morse function (\S\ref{sec:c6-sard}), every compact manifold has the homotopy type of a finite CW
+complex.
+\end{corollary}
+
+\begin{example}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item $S^n\simeq e^0\cup e^n$, the minimal CW structure, from the height function.
+  \item The upright torus gives one $0$-cell, two $1$-cells, one $2$-cell. The $1$-skeleton is $S^1\vee S^1$, and the
+        $2$-cell is attached along a loop in $S^1\vee S^1$. Morse theory alone does not tell us the loop is the
+        commutator $aba^{-1}b^{-1}$; the space $S^1\vee S^1\vee S^2$ has the same cell count. Distinguishing them needs the
+        flow lines.
+  \item $\RP^n\simeq e^0\cup e^1\cup\dots\cup e^n$ (Example~\ref{ex:c2-RPn}).
+\end{enumerate}
+\end{example}
+
+\begin{corollary}\label{cor:c4-pi1}
+Let $M$ be compact and connected, and let $f$ be Morse with a unique local minimum. Then $\pi_1(M)$ has a
+presentation with one generator for each critical point of index $1$ and one relation for each critical point of
+index $2$. In particular, if $f$ has no critical points of index $1$, then $M$ is simply connected.
+\end{corollary}
+
+\begin{proof}
+The fundamental group of a CW complex is determined by its $2$-skeleton: attaching cells of dimension $\ge3$
+does not change it, a connected $1$-skeleton with one $0$-cell is a wedge of circles with free $\pi_1$, and each
+$2$-cell kills the class of its attaching loop (van Kampen).
+\end{proof}
+
+\begin{remark}
+The cells of Theorem~\ref{thm:c4-cw} have a geometric meaning: for a suitable metric the $\lambda$-cell of a critical
+point $p$ is the \emph{unstable manifold} of $p$, the set of points that flow out of $p$ under $-\grad f$
+(\S\ref{sec:c6-stable}). Under the Morse--Smale condition these really do decompose $M$ into cells.
+\end{remark}
+
+\begin{example}[Manifolds with three critical points]
+Let $M$ be closed and connected of dimension $n\ge2$, with a Morse function having exactly three critical points. The minimum and
+maximum have indices $0$ and $n$; let $\lambda$ be the index of the third. If $\lambda=0$, Theorem~\ref{thm:c4-cw} gives two $0$-cells and
+no $1$-cells, so $M$ is disconnected; applying the same to $-f$ rules out $\lambda=n$. Hence $0<\lambda<n$ and $M\simeq e^0\cup e^\lambda\cup e^n=S^\lambda\cup e^n$.
+Examples are $\RP^2$ ($\lambda=1$, Example~\ref{ex:c2-RPn}) and $\CP^2$ ($\lambda=2$, Proposition~\ref{prop:c4-CPn}).
+
+In fact $n=2\lambda$. With $\F_2$ coefficients $b_0=b_n=1$ for a closed connected manifold. In the cellular chain complex
+(\S\ref{sec:c5-cellular}) the map $C_1\to C_0$ is zero when $\lambda=1$ (there is one $0$-cell), and $C_n\to C_{n-1}$ is zero when
+$\lambda=n-1$ since $b_n=1$; so all boundary maps vanish and $b_\lambda=1$. Poincar\'e duality mod $2$ gives $b_{n-\lambda}=b_\lambda=1$, which forces a cell in dimension $n-\lambda$, so $n-\lambda=\lambda$.
+By a theorem of Eells and Kuiper, using Adams' solution of the Hopf invariant one problem, this happens only in dimensions
+$2,4,8,16$, as for the projective planes over $\R,\C$, the quaternions and the octonions.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{Examples and the Euler characteristic}{Milnor \S4, \S5 (first part)}
+\label{sec:c4-examples}
+
+We compute cell structures from explicit Morse functions on projective spaces, surfaces and products, and use them
+to compute the Euler characteristic. The Euler characteristic is the first invariant that can be read off directly
+from a Morse function.
+
+\subsubsection{Complex projective space}
+\begin{proposition}[Milnor \S4]\label{prop:c4-CPn}
+Let $c_0<c_1<\dots<c_n$ and define $f\colon\CP^n\to\R$ by
+\[
+  f[z_0:\dots:z_n]=\frac{\sum_j c_j\abs{z_j}^2}{\sum_j\abs{z_j}^2}.
+\]
+Then $f$ is Morse with critical points $p_k=[e_k]$, $k=0,\dots,n$, of index $2k$. Hence
+$\CP^n\simeq e^0\cup e^2\cup\dots\cup e^{2n}$.
+\end{proposition}
+
+\begin{proof}
+In the chart $z_k=1$ write $z_j/z_k=x_j+iy_j$ for $j\neq k$. Then
+\[
+  f=\frac{c_k+\sum_{j\ne k}c_j(x_j^2+y_j^2)}{1+\sum_{j\neq k}(x_j^2+y_j^2)}
+  =c_k+\sum_{j\ne k}(c_j-c_k)(x_j^2+y_j^2)+O(\abs{z}^4).
+\]
+So $p_k$ is a nondegenerate critical point, and each $j$ with $c_j<c_k$ contributes two negative directions, giving
+index $2k$. To see there are no other critical points, write $\abs{z}=1$ and note $f$ restricted to $S^{2n+1}$ is
+the quadratic form $\sum c_j\abs{z_j}^2$, whose critical points on the sphere are the eigenvectors of
+$\operatorname{diag}(c_j)$ (Lagrange multipliers); since the $c_j$ are distinct, these are the coordinate axes.
+\end{proof}
+
+Since all the cells have even dimension, no cell can ``cancel'' another; we will see in Chapter~\ref{ch:homology} that this forces
+$H_k(\CP^n;\Z)=\Z$ for $k$ even, $0\le k\le2n$, and $0$ otherwise.
+
+\subsubsection{Surfaces and products}
+\begin{example}[Surfaces of genus $g$]
+Stand $\Sigma_g$ upright in $\R^3$ with its $g$ holes stacked vertically. The height function has a minimum, a
+maximum, and two saddles per hole (the bottom and top of each hole). So $\Sigma_g\simeq e^0\cup(e^1)^{2g}\cup e^2$.
+\end{example}
+
+\begin{proposition}\label{prop:c4-products}
+If $f\colon M\to\R$ and $g\colon N\to\R$ are Morse, then $h(x,y)=f(x)+g(y)$ is Morse on $M\times N$. Its critical points
+are the pairs $(p,q)$ of critical points, with $\ind_h(p,q)=\ind_f(p)+\ind_g(q)$.
+\end{proposition}
+
+\begin{proof}
+$dh=df+dg$ vanishes iff both do. In product coordinates the Hessian is block diagonal,
+$\Hess h=\Hess f\oplus\Hess g$, so it is nondegenerate iff both blocks are, and the numbers of negative eigenvalues add.
+\end{proof}
+
+For instance $T^n=(S^1)^n$ with $\sum_i\cos\theta_i$ has $\binom nk$ critical points of index $k$, and
+$S^2\times S^2$ gets cells in dimensions $0,2,2,4$.
+
+\subsubsection{The Euler characteristic}
+\begin{definition}
+For a finite CW complex $X$ with $c_k$ cells of dimension $k$, the \emph{Euler characteristic} is
+$\chi(X)=\sum_k(-1)^kc_k$.
+\end{definition}
+
+It is a theorem (proved with homology in \S\ref{sec:c5-cellular}) that $\chi(X)=\sum_k(-1)^k b_k(X)$, where
+$b_k=\dim H_k(X;\Q)$ is the $k$-th Betti number, so $\chi$ depends only on the homotopy type of $X$, not on the cell
+structure. Combined with Theorem~\ref{thm:c4-cw}:
+
+\begin{theorem}\label{thm:c4-euler}
+If $M$ is compact and $f$ is Morse with $C_\lambda$ critical points of index $\lambda$, then
+\[
+  \chi(M)=\sum_{\lambda=0}^n(-1)^\lambda C_\lambda .
+\]
+\end{theorem}
+
+\begin{example}
+$\chi(S^n)=1+(-1)^n$; $\chi(\Sigma_g)=1-2g+1=2-2g$; $\chi(\CP^n)=n+1$; $\chi(\RP^n)=\sum_{k=0}^n(-1)^k$, which is $1$
+for $n$ even and $0$ for $n$ odd; $\chi(M\times N)=\chi(M)\chi(N)$ by Proposition~\ref{prop:c4-products}.
+\end{example}
+
+\begin{corollary}\label{cor:c4-odd}
+A closed manifold of odd dimension has Euler characteristic $0$.
+\end{corollary}
+
+\begin{proof}
+If $f$ is Morse, so is $-f$, with the same critical points and indices $\lambda\mapsto n-\lambda$. Thus
+$\chi(M)=\sum(-1)^{n-\lambda}C_\lambda=(-1)^n\chi(M)$, so $\chi(M)=0$ when $n$ is odd.
+\end{proof}
+
+\begin{remark}[Poincar\'e--Hopf]
+For any vector field $X$ with isolated zeros on a closed manifold, $\chi(M)=\sum_{X(p)=0}\ind_p(X)$, where
+$\ind_p(X)$ is the local degree of $X/\abs{X}$ around $p$. For $X=\grad f$ at a nondegenerate critical point of index
+$\lambda$, the linearization has $\lambda$ negative eigenvalues and the local index is $(-1)^\lambda$; so
+Theorem~\ref{thm:c4-euler} is the gradient case of Poincar\'e--Hopf. For example, every vector field on $S^{2k}$ has a
+zero (the hairy ball theorem), since $\chi(S^{2k})=2\neq0$.
+\end{remark}
+
+\subsubsection{Gauss--Bonnet from height functions}
+Let $M\subset\R^3$ be a closed surface with outward unit normal $\nu\colon M\to S^2$ (the \emph{Gauss map}), and for $v\in S^2$ let
+$h_v(x)=\ip{x}{v}$ be the height in direction $v$.
+\begin{itemize}
+  \item $p$ is a critical point of $h_v$ iff $v\perp T_pM$, i.e.\ $\nu(p)=\pm v$.
+  \item Near such $p$, write $M$ as a graph $z=\varphi(x,y)$ over $T_pM$, with the $z$-axis along $\nu(p)$ and $d\varphi(0)=0$. Then
+        $h_v=\pm\varphi$, and $\det\Hess h_v(p)=\det\Hess\varphi(0)=K(p)$, the Gauss curvature (the sign drops out of a
+        $2\times2$ determinant).
+  \item So $h_v$ is Morse iff $K\neq0$ at the preimages of $\pm v$, i.e.\ iff $\pm v$ are regular values of $\nu$ (note $\det d\nu_p=K(p)$).
+        In that case a critical point has even index ($0$ or $2$) iff $K(p)>0$, so $(-1)^{\ind p}=\operatorname{sign}K(p)=\operatorname{sign}\det d\nu_p$.
+\end{itemize}
+By Sard's theorem (\S\ref{sec:c6-sard}) almost every $v$ has $\pm v$ regular. For such $v$, Theorem~\ref{thm:c4-euler} gives
+\[
+  \chi(M)=\sum_{\nu(p)=v}\operatorname{sign}\det d\nu_p+\sum_{\nu(p)=-v}\operatorname{sign}\det d\nu_p=2\deg\nu .
+\]
+Since $\nu$ pulls the area form of $S^2$ back to $K\,dA$, integrating gives the \emph{Gauss--Bonnet theorem}
+\[
+  \int_MK\,dA=4\pi\deg\nu=2\pi\chi(M).
+\]
+Thus the total curvature, a geometric quantity, is computed by counting critical points of a single generic height function.
+This is the first of several places where the genericity results of Chapter~\ref{ch:generic} turn a Morse count into a theorem.
+
+\subsubsection{Lower bounds on critical points}
+Theorem~\ref{thm:c4-euler} already bounds the number of critical points: $\sum C_\lambda\ge\abs{\chi(M)}$. Much better
+bounds come from the Morse inequalities of \S\ref{sec:c5-morse-ineq}, e.g.\ $C_\lambda\ge b_\lambda$; for $T^2$ this
+gives $\ge4$ critical points although $\chi(T^2)=0$. For degenerate functions the count can be lower: $T^2$ carries
+a smooth function with only three critical points (Lusternik--Schnirelmann theory).
+
+\begin{example}[A Morse function on $\SO(3)$]
+Let $D=\operatorname{diag}(d_1,d_2,d_3)$ with $d_1>d_2>d_3>0$ and $f(A)=\tr(DA)$ on $\SO(3)$. Tangent vectors at $A$ are $AX$ with $X$ skew, and
+$df_A(AX)=\tr(DAX)$, which vanishes for all skew $X$ iff $S=DA$ is symmetric. Then $A=D^{-1}S$ and $A^TA=I$ give $S^2=D^2$; a symmetric
+matrix whose square is diagonal with distinct entries commutes with that square, hence is diagonal, so $S=\operatorname{diag}(\pm d_i)$ and
+$A=\operatorname{diag}(\eps_1,\eps_2,\eps_3)$ with $\eps_i=\pm1$, $\eps_1\eps_2\eps_3=1$. There are four such matrices. Writing $X$ with entries
+$x_{12}=a$, $x_{13}=b$, $x_{23}=c$, the second derivative of $t\mapsto\tr(DAe^{tX})$ is
+\[
+  \tr(DAX^2)=-(d_1\eps_1+d_2\eps_2)a^2-(d_1\eps_1+d_3\eps_3)b^2-(d_2\eps_2+d_3\eps_3)c^2 .
+\]
+All coefficients are nonzero, so $f$ is Morse, and the index is the number of pairs with $d_i\eps_i+d_j\eps_j>0$: it is $3$ at $I$,
+$2$ at $\operatorname{diag}(1,-1,-1)$, $1$ at $\operatorname{diag}(-1,1,-1)$ and $0$ at $\operatorname{diag}(-1,-1,1)$. This matches $\SO(3)\cong\RP^3=e^0\cup e^1\cup e^2\cup e^3$.
+\end{example}
+\begin{example}[The Grassmannian of $2$-planes in $\C^4$]
+Let $c_1<c_2<c_3<c_4$ and $f(W)=\tr(C\,\mathrm{pr}_W)$ on $\Gr_2(\C^4)$, where $C=\operatorname{diag}(c_i)$ and $\mathrm{pr}_W$ is orthogonal projection.
+As in Proposition~\ref{prop:c4-CPn}, the critical points are the six coordinate planes $W_{ij}=\operatorname{span}(e_i,e_j)$, and in the
+chart of planes that are graphs of linear maps $W_{ij}\to W_{ij}^\perp$ one finds that the index is $2\cdot\#\{(a,b):a\in\{i,j\},\ b\notin\{i,j\},\ c_b<c_a\}$.
+The six indices are $0,2,4,4,6,8$, all even, so $\chi(\Gr_2(\C^4))=6=\binom42$. In general $\chi(\Gr_k(\C^n))=\binom nk$.
+\end{example}

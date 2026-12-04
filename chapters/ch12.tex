@@ -1,0 +1,366 @@
+%% ==================================================================
+%%  Chapter 12: Bott periodicity
+%% ==================================================================
+
+%% ------------------------------------------------------------------
+\chap{Bott periodicity}\label{ch:bott}
+
+\talk{Homotopy groups, loop spaces, and fibrations}{\cite[Ch.~4]{Hatcher}}
+\label{sec:c12-homotopy}
+
+The last two sections of this chapter use Morse theory on path spaces to compute homotopy groups of the unitary groups. This section collects
+the homotopy theory needed: homotopy groups and their long exact sequences, loop spaces, fibrations, and the fibrations
+relating unitary groups, Stiefel manifolds and Grassmannians.
+
+\subsubsection{Homotopy groups}
+For a pointed space $(X,x_0)$ and $n\ge1$, $\pi_n(X,x_0)$ is the set of homotopy classes of maps $(I^n,\partial I^n)\to(X,x_0)$,
+equivalently of pointed maps $S^n\to X$. Concatenation in the first coordinate makes it a group, abelian for $n\ge2$ (there is
+room to slide two cubes past each other). $\pi_0(X)$ is the set of path components. Homotopy groups are functorial, homotopy
+invariant, and $\pi_n(X\times Y)=\pi_n(X)\times\pi_n(Y)$. For a covering $\tilde X\to X$, $\pi_n(\tilde X)\cong\pi_n(X)$ for $n\ge2$.
+
+For $A\subset X$ the relative groups $\pi_n(X,A,x_0)$ (maps of $(D^n,S^{n-1},*)$ to $(X,A,x_0)$) fit into a long exact sequence
+\[
+  \cdots\to\pi_n(A)\to\pi_n(X)\to\pi_n(X,A)\to\pi_{n-1}(A)\to\cdots\to\pi_0(X).
+\]
+A pair is \emph{$k$-connected} if $\pi_i(X,A)=0$ for $i\le k$; then $\pi_i(A)\to\pi_i(X)$ is an isomorphism for $i<k$ and onto for $i=k$.
+
+\begin{lemma}[Cells and connectivity]\label{lem:c12-cells}
+If $Y$ is obtained from $A$ by attaching cells of dimension $\ge\lambda$, then $\pi_i(Y,A)=0$ for $i<\lambda$. Hence
+$\pi_i(A)\to\pi_i(Y)$ is an isomorphism for $i\le\lambda-2$ and onto for $i=\lambda-1$.
+\end{lemma}
+
+\begin{proof}
+A map $(D^i,S^{i-1})\to(Y,A)$ with $i<\lambda$ can be homotoped, rel $S^{i-1}$, off the centre of each cell (by cellular approximation,
+or transversality), and then pushed radially into $A$.
+\end{proof}
+
+This lemma is how Morse theory computes homotopy groups: if a space is built from a subspace by cells whose dimensions are
+large (indices of critical points are large), the low homotopy groups do not change.
+
+\subsubsection{Loop spaces}
+The \emph{loop space} $\Omega X$ is the space of loops $\omega\colon[0,1]\to X$ with $\omega(0)=\omega(1)=x_0$, with the compact-open
+topology. A map $S^n\to\Omega X$ is the same as a map $S^n\times[0,1]\to X$ sending $S^n\times\{0,1\}\cup\{*\}\times[0,1]$ to $x_0$, i.e.\ a map from
+the reduced suspension $\Sigma S^n=S^{n+1}$. Hence
+\[
+  \pi_n(\Omega X)\cong\pi_{n+1}(X),\qquad n\ge0 .
+\]
+In particular $\pi_0(\Omega X)=\pi_1(X)$. By \S\ref{sec:c11-path-morse}, the homotopy type of the path space $\Omega(M;p,q)$ of a connected
+manifold does not depend on $p,q$, so $\pi_n(\Omega(M;p,q))\cong\pi_{n+1}(M)$ as well.
+
+\subsubsection{Fibrations}
+\begin{definition}
+A map $\pi\colon E\to B$ is a \emph{(Serre) fibration} if it has the homotopy lifting property for disks: for every homotopy
+$h_t\colon D^n\to B$ and lift $\tilde h_0$ of $h_0$, there is a lift $\tilde h_t$ of $h_t$ starting at $\tilde h_0$.
+\end{definition}
+
+Fibre bundles (in particular coverings and quotient maps $G\to G/H$ for $H$ a closed subgroup of a Lie group $G$) are
+fibrations. So is the \emph{path fibration} $PX\to X$, $\omega\mapsto\omega(1)$, where $PX$ is the space of paths starting at $x_0$; its fibre is
+$\Omega X$, and $PX$ is contractible (shrink paths to their starting point).
+
+\begin{theorem}[Long exact sequence of a fibration]
+If $F\to E\to B$ is a fibration with fibre $F=\pi^{-1}(b_0)$, $B$ path connected, then there is a long exact sequence
+\[
+  \cdots\to\pi_n(F)\to\pi_n(E)\to\pi_n(B)\xrightarrow{\ \partial\ }\pi_{n-1}(F)\to\cdots\to\pi_0(E)\to0 .
+\]
+\end{theorem}
+
+For the path fibration this recovers $\pi_n(\Omega X)\cong\pi_{n+1}(X)$. For the Hopf fibration $S^1\to S^3\to S^2$ it gives
+$\pi_2(S^2)\cong\pi_1(S^1)=\Z$ and $\pi_n(S^3)\cong\pi_n(S^2)$ for $n\ge3$.
+
+\subsubsection{Unitary groups, Stiefel manifolds and Grassmannians}
+The unitary group $\U(n)$ acts transitively on the unit sphere $S^{2n-1}\subset\C^n$ with stabilizer $\U(n-1)$, giving a fibration
+\[
+  \U(n-1)\to\U(n)\to S^{2n-1}.
+\]
+Since $\pi_i(S^{2n-1})=0$ for $i<2n-1$, the long exact sequence shows that $\pi_i(\U(n-1))\to\pi_i(\U(n))$ is an isomorphism for $i\le2n-3$
+and onto for $i=2n-2$. So $\pi_i(\U(n))$ is independent of $n$ once $2n>i$; this \emph{stable} value is $\pi_i(\U)$, where
+$\U=\bigcup_n\U(n)$. Also:
+\begin{itemize}
+  \item $\det\colon\U(n)\to S^1$ has fibre $\SU(n)$, and $\U(n)\cong\SU(n)\times S^1$ as spaces. Since $\SU(2)=S^3$ and $\SU(n)$ is simply
+        connected by induction ($\SU(n-1)\to\SU(n)\to S^{2n-1}$), $\pi_1(\U(n))\cong\Z$ and $\pi_i(\SU(n))\cong\pi_i(\U(n))$ for $i\ge2$.
+  \item The \emph{Stiefel manifold} $V_k(\C^n)=\U(n)/\U(n-k)$ of orthonormal $k$-frames in $\C^n$ is $2(n-k)$-connected. Indeed, projecting a
+        frame to its last vector gives a fibration $V_{k-1}(\C^{n-1})\to V_k(\C^n)\to S^{2n-1}$; induct on $k$, starting from
+        $V_1(\C^{n-k+1})=S^{2(n-k)+1}$.
+  \item The Grassmannian $\Gr_k(\C^n)=\U(n)/(\U(k)\times\U(n-k))$ receives the fibration $\U(k)\to V_k(\C^n)\to\Gr_k(\C^n)$ (a frame maps to
+        its span). Since $V_k(\C^n)$ is $2(n-k)$-connected,
+        \begin{equation}\label{eq:c12-grass}
+          \pi_i(\Gr_k(\C^n))\cong\pi_{i-1}(\U(k))\qquad\text{for }1\le i\le2(n-k).
+        \end{equation}
+\end{itemize}
+For $k=1$ this says $\pi_2(\CP^{n-1})\cong\pi_1(\U(1))=\Z$, as it should.
+
+\subsubsection{Hurewicz and Whitehead}
+\begin{theorem}
+\emph{(Hurewicz)} If $X$ is $(n-1)$-connected with $n\ge2$, then $\pi_n(X)\cong H_n(X;\Z)$. \emph{(Whitehead)} A map between connected CW
+complexes inducing isomorphisms on all $\pi_n$ is a homotopy equivalence.
+\end{theorem}
+
+For example, $\Omega S^n$ is $(n-2)$-connected with $H_{n-1}(\Omega S^n)=\Z$ (\S\ref{sec:c11-path-morse}), so for $n\ge3$,
+$\pi_n(S^n)\cong\pi_{n-1}(\Omega S^n)\cong\Z$.
+
+\subsubsection*{Where we are going}
+Bott's theorem says $\pi_i(\U)\cong\pi_{i+2}(\U)$. Milnor's proof (\S\S\ref{sec:c12-sun}--\ref{sec:c12-bott}) finds inside
+$\Omega(\SU(2m);I,-I)$ the space of \emph{minimal} geodesics, identifies it with $\Gr_m(\C^{2m})$, and shows that all other geodesics have
+large index, so by Lemma~\ref{lem:c12-cells} the inclusion is highly connected. Then
+$\pi_{i+1}(\SU(2m))\cong\pi_i(\Omega)\cong\pi_i(\Gr_m(\C^{2m}))\cong\pi_{i-1}(\U(m))$ by~\eqref{eq:c12-grass}.
+
+\begin{example}[Low homotopy groups of $\U(2)$ and $\SO(3)$]
+As spaces $\U(2)\cong\SU(2)\times S^1\cong S^3\times S^1$, so $\pi_1(\U(2))=\Z$, $\pi_2(\U(2))=0$ and $\pi_3(\U(2))=\Z$. The group $\SO(3)\cong\RP^3$ is
+covered twice by $S^3=\SU(2)$ (the adjoint action on $\su(2)\cong\R^3$), so $\pi_1(\SO(3))=\Z/2$, $\pi_2(\SO(3))=0$ and $\pi_3(\SO(3))=\Z$.
+\end{example}
+\begin{example}[$\pi_2$ of the unitary groups]
+$\SU(2)=S^3$ has $\pi_2=0$. If $\pi_2(\SU(n-1))=0$, the exact sequence $\pi_2(\SU(n-1))\to\pi_2(\SU(n))\to\pi_2(S^{2n-1})=0$ of the fibration
+$\SU(n-1)\to\SU(n)\to S^{2n-1}$ gives $\pi_2(\SU(n))=0$. Since $\U(n)\cong\SU(n)\times S^1$ as spaces, also $\pi_2(\U(n))=0$. In fact
+$\pi_2(G)=0$ for every compact Lie group $G$, a theorem of Cartan that Bott reproved with Morse theory.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{Families of shortest geodesics in $\SU(2m)$}{Milnor \S\S20--23 (parts)}
+\label{sec:c12-sun}
+
+We study geodesics from $I$ to $-I$ in the special unitary group $\SU(2m)$ with its bi-invariant metric. The minimal ones form a
+manifold diffeomorphic to the Grassmannian $\Gr_m(\C^{2m})$, and every other geodesic has index at least $2m+2$. These two facts are
+the geometric input to Bott periodicity.
+
+\subsubsection{Lie groups as Riemannian manifolds}
+A compact Lie group $G$ has a \emph{bi-invariant} metric, i.e.\ one invariant under left and right translations: average any inner
+product on $\g=T_eG$ over the adjoint action and translate it around. Bi-invariance at $e$ means $\ip{\cdot}{\cdot}$ is
+$\Ad$-invariant, and differentiating, $\ip{[X,Y]}{Z}=-\ip{Y}{[X,Z]}$. On $\uu(n)$ and $\su(n)$ (skew-Hermitian matrices, trace zero for
+$\su$) we use $\ip{X}{Y}=-\tr(XY)=\operatorname{Re}\tr(XY^*)$.
+
+\begin{proposition}[Milnor \S21]\label{prop:c12-lie}
+For left-invariant vector fields $X,Y,Z$ on $G$ with a bi-invariant metric:
+\begin{enumerate}[label=(\alph*)]
+  \item $\nabla_XY=\frac12[X,Y]$;
+  \item the geodesics through $e$ are the one-parameter subgroups $t\mapsto\exp(tX)$;
+  \item $R(X,Y)Z=-\frac14[[X,Y],Z]$, and $\ip{R(X,Y)Y}{X}=\frac14\abs{[X,Y]}^2\ge0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) In the Koszul formula the terms $X\ip{Y}{Z}$ etc.\ vanish ($\ip{Y}{Z}$ is constant), and ad-invariance turns
+$-\ip{[X,Z]}{Y}-\ip{[Y,Z]}{X}$ into $\ip{[X,Y]}{Z}-\ip{[X,Y]}{Z}=0$, leaving $2\ip{\nabla_XY}{Z}=\ip{[X,Y]}{Z}$. (b) $\nabla_XX=0$, so integral
+curves of $X$ are geodesics. (c) $R(X,Y)Z=\frac14[X,[Y,Z]]-\frac14[Y,[X,Z]]-\frac12[[X,Y],Z]=-\frac14[[X,Y],Z]$ by the Jacobi identity, and then
+$\ip{R(X,Y)Y}{X}=-\frac14\ip{[[X,Y],Y]}{X}=\frac14\ip{[X,Y]}{[X,Y]}$ by ad-invariance.
+\end{proof}
+
+A Lie group with bi-invariant metric is a \emph{symmetric space}: $g\mapsto g^{-1}$ is an isometry reversing geodesics through $e$, and
+consequently $\nabla R=0$. In a symmetric space, the Jacobi operator $K_V(W)=R(W,V)V$ along a geodesic with velocity $V$ commutes with
+parallel transport, so in a parallel eigenframe the Jacobi equation $J''+K_VJ=0$ decouples into scalar equations $f''+ef=0$.
+
+\begin{proposition}[Milnor Thm.~20.5]\label{prop:c12-conj}
+Let $\gamma(t)=\exp(tV)$, $0\le t\le1$, in a Lie group with bi-invariant metric, and let $e_1,\dots,e_n\ge0$ be the eigenvalues of the
+symmetric operator $K_V=-\frac14\ad_V^2$ on $\g$. The points conjugate to $\gamma(0)$ along $\gamma$ are the $\gamma(\pi h/\sqrt{e_j})$, $h=1,2,\dots$, for
+$e_j>0$; the multiplicity of $\gamma(t)$ is the number of $j$ with $t\sqrt{e_j}\in\pi\Z_{>0}$.
+\end{proposition}
+
+\subsubsection{Geodesics from $I$ to $-I$ in $\SU(2m)$}
+Every geodesic from $I$ in $\SU(2m)$ is $t\mapsto\exp(tV)$ with $V\in\su(2m)$. Up to conjugation by a unitary matrix (an isometry fixing
+$I$ and $-I$), $V=\operatorname{diag}(i\pi k_1,\dots,i\pi k_{2m})$, and $\exp V=-I$ iff every $k_j$ is an \emph{odd} integer; tracelessness gives
+$\sum_jk_j=0$. The energy is
+\[
+  E(\gamma)=\abs{V}^2=\pi^2\sum_jk_j^2 .
+\]
+
+\begin{lemma}[Milnor Lemma 23.1]\label{lem:c12-minimal}
+The minimal geodesics from $I$ to $-I$ in $\SU(2m)$ are the $\exp(tV)$ with $V$ conjugate to $\operatorname{diag}(i\pi,\dots,i\pi,-i\pi,\dots,-i\pi)$ ($m$
+of each). The space $\Omega^d$ of minimal geodesics is homeomorphic to $\Gr_m(\C^{2m})$, via
+\[
+  W\longmapsto\big(t\mapsto\exp(tV_W)\big),\qquad V_W=i\pi\big(\mathrm{pr}_W-\mathrm{pr}_{W^\perp}\big).
+\]
+\end{lemma}
+
+\begin{proof}
+$\sum k_j^2$ with all $k_j$ odd is minimized exactly when every $k_j=\pm1$, and $\sum k_j=0$ forces $m$ of each sign. Such a $V$ is
+determined by its $(+i\pi)$-eigenspace $W$, an arbitrary $m$-dimensional subspace, and $V=V_W$. The map $W\mapsto\exp(tV_W)$ is a
+continuous bijection from the compact space $\Gr_m(\C^{2m})$ to the Hausdorff space $\Omega^d$, hence a homeomorphism.
+\end{proof}
+
+\subsubsection{The index of a non-minimal geodesic}
+Consider the geodesic $\gamma(t)=\exp(tV)$, where
+\[
+  V=\operatorname{diag}(i\pi k_1,\dots,i\pi k_{2m}),\qquad k_j\text{ odd},\quad\textstyle\sum_jk_j=0.
+\]
+For $X\in\su(2m)$ we have $[V,X]_{jl}=i\pi(k_j-k_l)X_{jl}$. For $j<l$ let
+$P_{jl}\subset\su(2m)$ be the real $2$-plane of matrices supported in the entries $(j,l)$ and $(l,j)$. Then $\su(2m)$ is the
+direct sum of the diagonal matrices and the planes $P_{jl}$, and
+$K_V=-\tfrac14\ad_V^2$ acts by $0$ on the diagonal and by the scalar
+\[
+  e_{jl}=\tfrac{\pi^2}{4}(k_j-k_l)^2\quad\text{on }P_{jl}.
+\]
+By Proposition~\ref{prop:c12-conj}, the plane $P_{jl}$ contributes conjugate points of multiplicity $2$ at the times
+$t=2h/\abs{k_j-k_l}$, $h=1,2,\dots$. Since $k_j-k_l$ is even, the number of these in the open interval $(0,1)$ is
+$\abs{k_j-k_l}/2-1$ when $k_j\neq k_l$, and $0$ when $k_j=k_l$. By the index theorem:
+
+\begin{proposition}\label{prop:c12-index}
+The index of the geodesic $\exp(tV)$ from $I$ to $-I$ is $\displaystyle\lambda=\sum_{k_j>k_l}\big(k_j-k_l-2\big)$.
+\end{proposition}
+
+For a minimal geodesic all differences are $0$ or $2$, so $\lambda=0$, as it must be. The geodesic is degenerate, however: $t=1$ is conjugate
+with multiplicity $2\cdot m\cdot m=2m^2=\dim_\R\Gr_m(\C^{2m})$. The minimal geodesics form a \emph{nondegenerate critical manifold}: the nullity is
+exactly the dimension of the family.
+
+\begin{lemma}[Milnor Lemma 23.2]\label{lem:c12-index-bound}
+Every non-minimal geodesic from $I$ to $-I$ in $\SU(2m)$ has index $\ge2m+2$.
+\end{lemma}
+
+\begin{proof}
+A non-minimal geodesic has some $\abs{k_j}\ge3$; since the formula is invariant under $k\mapsto-k$, assume $k_1\ge3$. Let $N$ be the number of
+negative $k_j$ and $P=2m-N$ the number of positive ones. Each pair $(k_1,k_j)$ with $k_j\le-1$ contributes $k_1-k_j-2\ge2$.
+\begin{itemize}
+  \item If $N\ge m+1$, these pairs alone give $\lambda\ge2(m+1)$.
+  \item If $N\le m$, then $P\ge m\ge N$. The positive $k_j$ sum to at least $3+(P-1)=P+2\ge N+2$, so the negative ones sum to at most
+        $-(N+2)$, which forces some $k_s\le-3$. Then $(k_1,k_s)$ contributes $\ge4$, each of the other $N-1$ pairs $(k_1,k_j)$ with $k_j<0$
+        contributes $\ge2$, and each of the $P-1$ pairs $(k_i,k_s)$ with $k_i>0$, $i\neq1$, contributes $k_i-k_s-2\ge2$. In total
+        $\lambda\ge4+2(N-1)+2(P-1)=4m\ge2m+2$.\qedhere
+\end{itemize}
+\end{proof}
+
+\subsubsection{Consequence}
+Milnor proves (Theorem~\ref{thm:c12-22-1} in the next section) that if the minimal geodesics form a manifold $\Omega^d$ and all others have
+index $\ge\lambda_0$, then the pair $(\Omega,\Omega^d)$ is $(\lambda_0-1)$-connected. With $\lambda_0=2m+2$ this gives:
+
+\begin{theorem}[Bott; Milnor Thm.~23.3]\label{thm:c12-23-3}
+The inclusion $\Gr_m(\C^{2m})\cong\Omega^d\hookrightarrow\Omega(\SU(2m);I,-I)$ induces isomorphisms on $\pi_i$ for $i\le2m$. Hence
+\[
+  \pi_i\big(\Gr_m(\C^{2m})\big)\cong\pi_{i+1}\big(\SU(2m)\big)\qquad\text{for }i\le2m .
+\]
+\end{theorem}
+
+\begin{example}
+For $m=1$: $\Gr_1(\C^2)=\CP^1=S^2$ and $\SU(2)=S^3$, so $\pi_i(S^2)\cong\pi_{i+1}(S^3)$ for $i\le2$. Concretely, the minimal geodesics from $I$
+to $-I$ in $S^3$ are the half great circles from the north to the south pole, parametrized by the equatorial $S^2$; all other
+geodesics are the great-circle arcs of length $3\pi,5\pi,\dots$, which correspond to $k=(\pm3,\mp3),(\pm5,\mp5),\dots$ and have
+index $4,8,\dots$ by Proposition~\ref{prop:c12-index}, in agreement with \S\ref{sec:c11-path-morse}.
+\end{example}
+
+\begin{example}[Small cases]
+In $\SU(2)$ the geodesics from $I$ to $-I$ correspond to $k=(k_1,-k_1)$ with $k_1$ odd. With $\sum\abs{k_j}\le6$ these are $(1,-1)$, of
+energy $2\pi^2$ and index $0$, and $(3,-3)$, of energy $18\pi^2$ and index $3-(-3)-2=4=2m+2$. In $\SU(4)$ the possibilities up to order are
+$(1,1,-1,-1)$ (energy $4\pi^2$, index $0$) and $\pm(3,-1,-1,-1)$ (energy $12\pi^2$, index $3\cdot(3+1-2)=6=2m+2$). So the bound of
+Lemma~\ref{lem:c12-index-bound} is attained. In general, for $m\ge2$, $k=(3,1,\dots,1,-1,\dots,-1)$ with $m-2$ entries $1$ and $m+1$ entries $-1$
+has index exactly $2m+2$.
+\end{example}
+\begin{example}[Minimal geodesics in $\U(n)$]
+In $\U(n)$ the geodesics from $I$ to $-I$ are again $\exp(tV)$ with $V$ conjugate to $\operatorname{diag}(i\pi k_j)$, $k_j$ odd, but now without
+the condition $\sum k_j=0$. The energy $\pi^2\sum k_j^2$ is minimal iff all $k_j=\pm1$, and then $V=i\pi(\mathrm{pr}_W-\mathrm{pr}_{W^\perp})$ with $W$ the
+$(+i\pi)$-eigenspace, of any dimension $k$. So the minimal geodesics form $\bigsqcup_{k=0}^n\Gr_k(\C^n)$, all of energy $n\pi^2$. They lie in
+$\SU(n)$ iff $\tr V=0$, i.e.\ $n=2k$, which recovers Lemma~\ref{lem:c12-minimal}.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{Complex Bott periodicity}{Milnor \S\S22--23; \cite{Bott59,Bott82}}
+\label{sec:c12-bott}
+
+\begin{theorem}[Bott periodicity, 1959]\label{thm:c12-bott}
+For the stable unitary group $\U=\bigcup_n\U(n)$, $\pi_i(\U)\cong\pi_{i+2}(\U)$ for all $i\ge0$. Consequently
+\[
+  \pi_i(\U)\cong\begin{cases}0& i\text{ even},\\ \Z&i\text{ odd},\end{cases}
+  \qquad\text{and }\pi_i(\U(n))\text{ is given by this whenever }i<2n.
+\]
+\end{theorem}
+
+Before Bott, the homotopy groups of $\U(n)$ were known only in a small range; the theorem computes infinitely many of them
+at once, from geometry. We assemble Milnor's proof from the previous sections.
+
+\subsubsection{Step 1: Minimal geodesics control low-dimensional homotopy}
+\begin{theorem}[Milnor Thm.~22.1]\label{thm:c12-22-1}
+Let $M$ be complete and $p,q\in M$ such that the space $\Omega^d$ of minimal geodesics from $p$ to $q$ is a topological manifold and every
+non-minimal geodesic from $p$ to $q$ has index $\ge\lambda_0$. Then $\pi_i(\Omega,\Omega^d)=0$ for $0\le i<\lambda_0$, where $\Omega=\Omega(M;p,q)$. In particular
+$\pi_i(\Omega^d)\cong\pi_{i+1}(M)$ for $i\le\lambda_0-2$.
+\end{theorem}
+
+\begin{proof}[Sketch]
+Fix $a>d$ and replace $\Omega^a$ by the compact finite-dimensional $B^a$ of broken geodesics, on which the energy $E'$ is smooth
+(Theorem~\ref{thm:c11-approx}). The minimum set of $E'$ is $\Omega^d$. Every other critical point of $E'$ has index $\ge\lambda_0$, although it
+may be degenerate. Choose a neighbourhood $U$ of $\Omega^d$ in $B^a$ which deformation retracts onto $\Omega^d$; this is where the hypothesis that $\Omega^d$
+is a manifold is used. Away from $U$, perturb $E'$ slightly (adding small linear functions in local coordinates, as in
+Theorem~\ref{thm:c6-dense}) to a function with only nondegenerate critical points. Because the index is lower semicontinuous, the
+new critical points near an old one of index $\ge\lambda_0$ still have index $\ge\lambda_0$. By Theorems~\ref{thm:c3-no-crit}
+and~\ref{thm:c3-crossing}, $B^a$ is homotopy equivalent to $U$ with cells of dimension $\ge\lambda_0$ attached, so $\pi_i(B^a,\Omega^d)=0$ for $i<\lambda_0$
+by Lemma~\ref{lem:c12-cells}. Since $\Omega^a\simeq B^a$ and any map of a compact space into $\Omega$ lands in some $\Omega^a$, $\pi_i(\Omega,\Omega^d)=0$ for $i<\lambda_0$.
+The last statement uses $\pi_i(\Omega)\cong\pi_{i+1}(M)$.
+\end{proof}
+
+\subsubsection{Step 2: The unitary group}
+Apply Theorem~\ref{thm:c12-22-1} to $M=\SU(2m)$, $p=I$, $q=-I$. By Lemmas~\ref{lem:c12-minimal} and~\ref{lem:c12-index-bound}, $\Omega^d\cong\Gr_m(\C^{2m})$ is
+a manifold and $\lambda_0=2m+2$. Hence (Theorem~\ref{thm:c12-23-3})
+\begin{equation}\label{eq:c12-step2}
+  \pi_i\big(\Gr_m(\C^{2m})\big)\cong\pi_{i+1}\big(\SU(2m)\big),\qquad i\le2m .
+\end{equation}
+
+\subsubsection{Step 3: The Grassmannian}
+By~\eqref{eq:c12-grass} with $n=2m$, $k=m$ (the Stiefel manifold $V_m(\C^{2m})$ is $2m$-connected),
+\begin{equation}\label{eq:c12-step3}
+  \pi_i\big(\Gr_m(\C^{2m})\big)\cong\pi_{i-1}\big(\U(m)\big),\qquad 1\le i\le2m .
+\end{equation}
+
+\subsubsection{Step 4: Stabilize}
+Combining~\eqref{eq:c12-step2} and~\eqref{eq:c12-step3}, and using $\pi_j(\SU(2m))\cong\pi_j(\U(2m))$ for $j\ge2$,
+\[
+  \pi_{i-1}\big(\U(m)\big)\cong\pi_{i+1}\big(\U(2m)\big),\qquad 1\le i\le2m .
+\]
+Both sides are in the stable range: $i-1\le2m-1$ and $i+1\le2m+1\le4m-1$. So $\pi_{i-1}(\U)\cong\pi_{i+1}(\U)$ for $1\le i\le2m$, and letting $m\to\infty$, for
+all $i\ge1$.
+
+\subsubsection{Step 5: Start the induction}
+$\U$ is connected, so $\pi_0(\U)=0$; and $\pi_1(\U)=\pi_1(\U(1))=\Z$ (via $\det$, \S\ref{sec:c12-homotopy}). Periodicity gives
+$\pi_{2k}(\U)=0$ and $\pi_{2k+1}(\U)=\Z$. \qed
+
+\begin{center}\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+$i \bmod 8$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$\\
+\midrule
+$\pi_i(\U)$ & $0$ & $\Z$ & $0$ & $\Z$ & $0$ & $\Z$ & $0$ & $\Z$\\
+$\pi_i(\Or)$ & $\Z/2$ & $\Z/2$ & $0$ & $\Z$ & $0$ & $0$ & $0$ & $\Z$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Sanity checks: $\pi_3(\SU(2))=\pi_3(S^3)=\Z$; $\pi_2$ of any compact Lie group vanishes; $\pi_5(\SU(3))=\Z$.
+
+\subsubsection{The strong form}
+Milnor iterates the minimal-geodesic construction. Inside $\Omega\Gr_m(\C^{2m})$, the minimal geodesics between two complementary $m$-planes
+form a copy of $\U(m)$, and all other geodesics have index $\ge2m+2$. Passing to the limit $m\to\infty$, the inclusions of minimal geodesic
+spaces become homotopy equivalences:
+\[
+  \Omega_0\U\simeq\mathrm{BU},\qquad \Omega\mathrm{BU}\simeq\U,\qquad\text{so}\qquad \Omega^2(\Z\times\mathrm{BU})\simeq\Z\times\mathrm{BU},
+\]
+where $\mathrm{BU}=\bigcup_m\Gr_m(\C^{2m})$ is the classifying space for stable complex vector bundles and $\Omega_0$ denotes the identity
+component. This is the form used in topology.
+
+\subsubsection{Consequences}
+\begin{itemize}
+  \item \emph{Vector bundles over spheres.} Complex rank-$n$ bundles over $S^k$ are classified by clutching functions
+        $S^{k-1}\to\U(n)$, i.e.\ by $\pi_{k-1}(\U(n))$. So stably, $\tilde K(S^k)\cong\pi_{k-1}(\U)$ is $\Z$ for $k$ even and $0$ for $k$ odd. On
+        $S^2=\CP^1$ the generator is $H-1$, with $H$ the tautological line bundle.
+  \item \emph{$K$-theory.} The strong form says $\tilde K(\Sigma^2X)\cong\tilde K(X)$, making complex $K$-theory a $2$-periodic cohomology theory.
+        This underlies Adams' solution of the Hopf invariant one problem (only $S^1,S^3,S^7$ are $H$-spaces among spheres, and
+        $\R^n$ is a division algebra only for $n=1,2,4,8$) and the Atiyah--Singer index theorem.
+  \item \emph{Real periodicity.} Milnor \S24 runs the same argument through a chain of eight symmetric spaces
+        ($\Or\to\Or/\U\to\U/\mathrm{Sp}\to\cdots$), built from Clifford module structures, and obtains $\Omega^8\Or\simeq\Or$ with the
+        homotopy groups in the table.
+\end{itemize}
+
+\begin{remark}[Bott's original argument]
+Bott worked with the full energy function on $\Omega\SU(n)$, whose critical sets are manifolds of geodesics (like the
+Grassmannians above), and developed what is now called \emph{Morse--Bott theory} for functions with nondegenerate critical
+manifolds. He computed all indices and showed that the energy is perfect, which determines $H_*(\Omega\SU(n))$ completely. Milnor's
+streamlined proof only needs the minimal level and a lower bound on all other indices.
+\end{remark}
+
+\begin{example}[Stable and unstable homotopy groups]
+For $\U(3)$ the stable range is $i<6$, so $\pi_i(\U(3))=0,\Z,0,\Z,0,\Z$ for $i=0,\dots,5$. For $\U(2)\cong S^3\times S^1$,
+$\pi_4(\U(2))=\pi_4(S^3)=\Z/2$, whereas $\pi_4(\U)=0$. This is consistent with Bott periodicity because $i=4$ is outside the stable range
+$i<4$ for $n=2$.
+\end{example}
+\begin{example}[The suspension theorem]
+Apply Theorem~\ref{thm:c12-22-1} to $M=S^n$, $q=-p$. The minimal geodesics are the half great circles from $p$ to $-p$, parametrized
+by their initial directions: $\Omega^d\cong S^{n-1}$, a manifold. Every other geodesic has length $\ge3\pi$ and passes through at least
+two interior conjugate points, $-p$ and $p$, each of multiplicity $n-1$, so $\lambda_0=2(n-1)$. Hence
+\[
+  \pi_i(S^{n-1})\cong\pi_i(\Omega S^n)\cong\pi_{i+1}(S^n)\qquad\text{for }i\le2n-4,
+\]
+which is the Freudenthal suspension theorem in this range. For example $\pi_{n}(S^{n})\cong\pi_{n-1}(S^{n-1})\cong\dots\cong\pi_2(S^2)=\Z$.
+\end{example}

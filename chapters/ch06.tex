@@ -1,0 +1,446 @@
+%% ==================================================================
+%%  Chapter 6: Genericity and the Morse--Smale condition
+%% ==================================================================
+
+%% ------------------------------------------------------------------
+\chap{Genericity and the Morse--Smale condition}\label{ch:generic}
+
+\talk{Sard's theorem and generic height functions}{Milnor \S6; \cite[\S\S2--3]{MilnorTopDiff}}
+\label{sec:c6-sard}
+
+So far we have assumed that we are given a Morse function. This section shows that Morse functions are plentiful: for a
+submanifold $M\subset\R^n$, the squared distance from almost every point of $\R^n$, and the height in almost every
+direction, is a Morse function on $M$. The tool is Sard's theorem, and the geometry is that of focal points.
+
+\subsubsection{Measure zero and Sard's theorem}
+A set $A\subset\R^n$ has \emph{measure zero} if for every $\eps>0$ it can be covered by countably many cubes of total
+volume $<\eps$. A $C^1$ map $\R^n\to\R^n$ is locally Lipschitz, so it maps measure-zero sets to measure-zero sets;
+hence ``measure zero'' makes sense in any manifold (via charts), and a measure-zero set has dense complement.
+
+\begin{theorem}[Sard]\label{thm:c6-sard}
+The set of critical values of a smooth map $F\colon M\to N$ has measure zero in $N$.
+\end{theorem}
+
+When $\dim M<\dim N$ every point is critical and the theorem says $F(M)$ has measure zero. The general case is an
+induction on dimension~\cite[\S3]{MilnorTopDiff}. We prove the equidimensional case, which is all that this section
+uses.
+
+\begin{proof}[Proof when $\dim M=\dim N=n$]
+Working in charts, it suffices to show: if $U\subset\R^n$ is open, $F\colon U\to\R^n$ is $C^1$, $C$ is its critical set
+and $W\subset U$ is a closed cube of side $s$, then $F(C\cap W)$ has measure zero. Let $K=\max_W\norm{DF}$. By
+uniform continuity of $DF$ on $W$ there is a function $\eta(r)\to0$ as $r\to0$ with
+\[
+  \abs{F(y)-F(x)-DF_x(y-x)}\le\eta(\abs{y-x})\,\abs{y-x}\qquad(x,y\in W).
+\]
+Divide $W$ into $N^n$ subcubes of side $s/N$ and diameter $d=\sqrt n\,s/N$. If a subcube $W'$ contains a critical
+point $x$, then $DF_x$ has image in a hyperplane $P$, so $F(W')$ lies within distance $\eta(d)d$ of the set
+$F(x)+DF_x(W'-x)\subset F(x)+P$, which has diameter $\le Kd$. Thus $F(W')$ is contained in a box with $n-1$ sides of
+length $(K+2\eta(d))d$ and one side of length $2\eta(d)d$, of volume at most $c\,\eta(d)\,d^n$ for a constant $c$. Summing
+over at most $N^n$ subcubes, $F(C\cap W)$ is covered by boxes of total volume
+$\le c\,\eta(d)\,(\sqrt n\,s)^n$, which tends to $0$ as $N\to\infty$.
+\end{proof}
+
+\subsubsection{Normal bundles and focal points}
+Let $M\subset\R^n$ be a submanifold of dimension $k$. Its \emph{normal bundle} is
+$\nu M=\{(q,v)\in M\times\R^n: v\perp T_qM\}$, an $n$-dimensional manifold, and the \emph{endpoint map} is
+$E\colon\nu M\to\R^n$, $E(q,v)=q+v$.
+
+\begin{definition}[Milnor \S6]
+A point $e\in\R^n$ is a \emph{focal point of $(M,q)$ with multiplicity $\mu>0$} if $e=q+v$ with $(q,v)\in\nu M$ and
+$dE_{(q,v)}$ has nullity $\mu$. A \emph{focal point of $M$} is a focal point of $(M,q)$ for some $q$.
+\end{definition}
+
+Focal points of $M$ are exactly the critical values of $E$, so by Sard's theorem \emph{almost every point of $\R^n$ is not a
+focal point of $M$}.
+
+To compute, take a local parametrization $q(u_1,\dots,u_k)$ of $M$, with $g_{ij}=\ip{\partial_iq}{\partial_jq}$. For a unit
+normal $v$ at $q$, the \emph{second fundamental form in direction $v$} is the symmetric matrix
+$\ell_{ij}(v)=\ip{\partial_i\partial_jq}{v}$. Its eigenvalues relative to $g$ (roots of $\det(\ell(v)-\kappa g)=0$) are the
+\emph{principal curvatures} $\kappa_1,\dots,\kappa_k$ of $M$ at $q$ in the direction $v$.
+
+\begin{lemma}[Milnor Lemma 6.3]\label{lem:c6-focal}
+The focal points of $(M,q)$ on the normal line $\{q+tv\}$ are the points $q+\kappa_i^{-1}v$ with $\kappa_i\neq0$, with
+multiplicity equal to the multiplicity of $\kappa_i$.
+\end{lemma}
+
+\begin{proof}
+Choose an orthonormal frame $\nu_1,\dots,\nu_{n-k}$ of normal vectors near $q$ and parametrize $\nu M$ by
+$(u,s)\mapsto(q(u),\sum_\alpha s_\alpha\nu_\alpha(u))$, so $E(u,s)=q(u)+\sum s_\alpha\nu_\alpha(u)$. At a point with
+$\sum s_\alpha\nu_\alpha=tv$, using $\ip{\partial_i\nu_\alpha}{\partial_jq}=-\ip{\nu_\alpha}{\partial_i\partial_jq}$,
+\[
+  \ip{\partial_{u_i}E}{\partial_jq}=g_{ij}-t\,\ell_{ij}(v),\qquad \ip{\partial_{s_\alpha}E}{\partial_jq}=0,\qquad \ip{\partial_{s_\alpha}E}{\nu_\beta}=\delta_{\alpha\beta}.
+\]
+So the matrix of $dE$ is block triangular with diagonal blocks $g-t\ell(v)$ and the identity, and its nullity is the
+nullity of $g-t\ell(v)$, which is nonzero iff $t=\kappa_i^{-1}$ for some $i$.
+\end{proof}
+
+\subsubsection{Distance functions}
+For $e\in\R^n$ let $L_e\colon M\to\R$, $L_e(q)=\abs{q-e}^2$. Differentiating,
+\[
+  \pd{L_e}{u_i}=2\ip{\partial_iq}{q-e},\qquad \frac{\partial^2L_e}{\partial u_i\partial u_j}=2\big(g_{ij}+\ip{\partial_i\partial_jq}{q-e}\big).
+\]
+So $q$ is a critical point iff $e-q\perp T_qM$, i.e.\ $e=q+tv$ with $v$ a unit normal and $t=\abs{e-q}$, and then
+the Hessian is $2(g_{ij}-t\,\ell_{ij}(v))$. Diagonalizing, it has eigenvalues proportional to $1-t\kappa_i$.
+
+\begin{lemma}[Milnor Lemma 6.5]\label{lem:c6-index}
+A critical point $q$ of $L_e$ is degenerate iff $e$ is a focal point of $(M,q)$, and its nullity is the multiplicity.
+The index of $L_e$ at a nondegenerate critical point $q$ is the number of focal points of $(M,q)$ on the open
+segment from $q$ to $e$, counted with multiplicity.
+\end{lemma}
+
+\begin{proof}
+The first statement is Lemma~\ref{lem:c6-focal}. The index is $\#\{i:1-t\kappa_i<0\}=\#\{i:0<\kappa_i^{-1}<t\}$, and the
+focal points $q+\kappa_i^{-1}v$ with $0<\kappa_i^{-1}<t$ are exactly those strictly between $q$ and $e=q+tv$.
+\end{proof}
+
+\begin{theorem}[Milnor Theorem 6.6]\label{thm:c6-distance}
+For almost every $e\in\R^n$, the function $L_e\colon M\to\R$ is a Morse function.
+\end{theorem}
+
+\begin{proof}
+If $e$ is not a focal point of $M$, then by Lemma~\ref{lem:c6-index} every critical point of $L_e$ is nondegenerate, and
+the set of focal points has measure zero.
+\end{proof}
+
+\begin{example}
+For the round sphere $S^{k}\subset\R^{k+1}$ every principal curvature in the inward direction is $1$, so the only focal
+point is the centre $0$, with multiplicity $k$. For $e\neq0$, $L_e$ has two critical points: the nearest point (index
+$0$) and the farthest point, whose segment to $e$ passes through the centre (index $k$). This is the
+finite-dimensional model for the index theorem of \S\ref{sec:c9-index}: there, focal points become conjugate points.
+\end{example}
+
+\subsubsection{Height functions}
+For a unit vector $v$ let $h_v(q)=\ip{q}{v}$. Then $q$ is a critical point iff $v\perp T_qM$, and the Hessian there is
+$\ell_{ij}(v)$.
+
+\begin{proposition}\label{prop:c6-height}
+For almost every $v\in S^{n-1}$, $h_v\colon M\to\R$ is a Morse function.
+\end{proposition}
+
+\begin{proof}
+Let $\nu^1M\subset\nu M$ be the unit normal bundle, a manifold of dimension $k+(n-k-1)=n-1$, and consider the
+``Gauss map'' $G\colon\nu^1M\to S^{n-1}$, $G(q,v)=v$. Moving $v$ within the unit normals at $q$ gives all of the normal
+directions perpendicular to $v$ in the image of $dG$; moving $q$ along $\partial_i$ with $v$ carried along normally
+gives a vector whose tangential component is $\sum_j(-\ell_{ij}(v))\,g^{jk}\partial_kq$ (by the same identity as in
+Lemma~\ref{lem:c6-focal}). So $dG_{(q,v)}$ is onto $T_vS^{n-1}=v^\perp$ iff $\ell(v)$ is nondegenerate, i.e.\ iff $q$ is a
+nondegenerate critical point of $h_v$. If $v$ is a regular value of $G$, all critical points of $h_v$ are
+nondegenerate; apply Sard.
+\end{proof}
+
+For example, for a torus of revolution lying flat on the table, the vertical height has two critical \emph{circles}
+(degenerate), but tilting the direction by any small amount produces a Morse function with four critical points.
+
+\begin{corollary}[Milnor Cor.~6.8]
+Every compact manifold admits a Morse function.
+\end{corollary}
+
+Indeed, embed $M$ in some $\R^n$ (Whitney) and take $L_e$ or $h_v$ for generic $e$ or $v$.
+
+\begin{example}[Focal points of an ellipse and a cylinder]
+For the ellipse $(a\cos t,b\sin t)$ with $a>b>0$, the focal points are the centres of curvature, which trace out the evolute
+\[
+  t\longmapsto\Big(\tfrac{a^2-b^2}{a}\cos^3t,\ \tfrac{b^2-a^2}{b}\sin^3t\Big),
+\]
+an astroid-like curve with four cusps, at the centres of curvature of the four vertices. For $p$ off the evolute, $L_p$ is a Morse
+function on the ellipse; for $p$ inside the evolute it has four critical points, and for $p$ outside only two. For a circular
+cylinder of radius $r$ in $\R^3$ the principal curvatures are $1/r$ and $0$, so the focal points lie at distance $r$ along the normals:
+the axis. The distance function from any point off the axis is Morse.
+\end{example}
+\begin{example}[Opposite height functions]
+For a hypersurface $M^{n-1}\subset\R^n$, $h_{-v}=-h_v$, so $h_v$ and $h_{-v}$ have the same critical points (the points with $\nu(p)=\pm v$), and
+an index $\lambda$ for $h_v$ becomes $n-1-\lambda$ for $h_{-v}$. For a generic $v$ both are Morse. If $n-1$ is odd, comparing the two Euler
+characteristic counts gives $\chi(M)=-\chi(M)=0$, as in Corollary~\ref{cor:c4-odd}.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{Transversality and Morse functions}{\cite[Ch.~2]{GuilleminPollack}, \cite[\S1.2]{AudinDamian}}
+\label{sec:c6-transversality}
+
+The results of the previous section are instances of one principle: \emph{transversality is generic}. This section
+formulates the principle, interprets the Morse condition as a transversality condition, and deduces that Morse
+functions form an open dense subset of all smooth functions. Transversality is also the language of the
+Morse--Smale condition in the next section.
+
+\subsubsection{Transversality}
+\begin{definition}
+A smooth map $F\colon X\to Y$ is \emph{transverse} to a submanifold $Z\subset Y$, written $F\pitchfork Z$, if
+\[
+  dF_x(T_xX)+T_{F(x)}Z=T_{F(x)}Y\quad\text{for every }x\in F^{-1}(Z).
+\]
+Two submanifolds $A,B\subset Y$ are transverse if $T_yA+T_yB=T_yY$ for all $y\in A\cap B$.
+\end{definition}
+
+When $Z$ is a point, $F\pitchfork Z$ means that $Z$ is a regular value. The regular value theorem generalizes:
+
+\begin{theorem}\label{thm:c6-preimage}
+If $F\pitchfork Z$, then $F^{-1}(Z)$ is a submanifold of $X$ of codimension $\operatorname{codim}_YZ$, with
+$T_xF^{-1}(Z)=dF_x^{-1}(T_{F(x)}Z)$. If $A\pitchfork B$, then $A\cap B$ is a submanifold of codimension
+$\operatorname{codim}A+\operatorname{codim}B$.
+\end{theorem}
+
+\begin{proof}[Idea]
+Locally $Z$ is the zero set of a submersion $\pi\colon Y\supset V\to\R^c$; transversality says exactly that $0$ is a
+regular value of $\pi\circ F$.
+\end{proof}
+
+\subsubsection{Morse functions are transverse sections}
+A function $f$ gives a section $df\colon M\to T^*M$ of the cotangent bundle. Let $O\subset T^*M$ be the zero section.
+The critical points of $f$ are $(df)^{-1}(O)$.
+
+\begin{proposition}\label{prop:c6-morse-transverse}
+$f$ is Morse iff $df\pitchfork O$.
+\end{proposition}
+
+\begin{proof}
+In coordinates $T^*M|_U\cong U\times\R^n$ and $df(x)=(x,\nabla f(x))$, where $\nabla f=(\partial_1f,\dots,\partial_nf)$. At a
+critical point $p$, $d(df)_p(v)=(v,Hv)$ with $H$ the Hessian matrix, and $T_{(p,0)}O=\R^n\times0$. The sum
+$\{(v,Hv)\}+\R^n\times0$ is all of $\R^n\times\R^n$ iff $H$ is surjective, i.e.\ invertible.
+\end{proof}
+
+So Morse functions are those whose differential meets the zero section transversely. Since transverse intersections
+are ``stable and generic'', we expect Morse functions to be so too.
+
+\subsubsection{Parametric transversality}
+\begin{theorem}[Parametric transversality]\label{thm:c6-param}
+Let $F\colon X\times S\to Y$ be smooth with $F\pitchfork Z$. Then for almost every $s\in S$ the map
+$F_s=F(\cdot,s)\colon X\to Y$ is transverse to $Z$.
+\end{theorem}
+
+\begin{proof}
+$W=F^{-1}(Z)$ is a submanifold of $X\times S$. Let $\pi\colon W\to S$ be the projection. A linear algebra check shows that
+$s$ is a regular value of $\pi$ iff $F_s\pitchfork Z$. By Sard, almost every $s$ is a regular value of $\pi$.
+\end{proof}
+
+\begin{theorem}\label{thm:c6-dense}
+Let $M$ be a compact manifold and $f\colon M\to\R$ smooth. Choose an embedding $x=(x_1,\dots,x_N)\colon M\to\R^N$. Then
+\[
+  f_a=f+a_1x_1+\dots+a_Nx_N
+\]
+is a Morse function for almost every $a\in\R^N$. Consequently Morse functions are dense in $C^\infty(M)$ (in the
+$C^k$ topology for every $k$). They are also open in the $C^2$ topology; thus Morse functions are \emph{generic}.
+\end{theorem}
+
+\begin{proof}
+Consider $\Phi\colon M\times\R^N\to T^*M$, $\Phi(q,a)=d(f_a)_q=df_q+\sum_ia_i\,(dx_i)_q$. For fixed $q$, varying $a$ sweeps out
+all of $T_q^*M$, because $x$ is an immersion and so the covectors $(dx_i)_q$ span $T^*_qM$. Hence $\Phi$ is a submersion
+onto the fibres, in particular $\Phi\pitchfork O$. By Theorem~\ref{thm:c6-param}, $d(f_a)\pitchfork O$ for almost every $a$, and
+$f_a$ is Morse by Proposition~\ref{prop:c6-morse-transverse}. Taking $a$ small gives density.
+
+For openness: if $f$ is Morse, the continuous function $q\mapsto\abs{df_q}+\abs{\det\Hess f(q)}$ (in charts of a finite
+atlas) is bounded below by some $\delta>0$ on $M$. Any $g$ with $\norm{g-f}_{C^2}$ small enough has
+$\abs{dg}+\abs{\det\Hess g}>0$ as well, so every critical point of $g$ is nondegenerate.
+\end{proof}
+
+\begin{example}
+On $\R^2$, $f(x,y)=x^2+y^3$ has a degenerate critical point at $0$. The perturbation $f+ax+by$ has critical points
+where $2x+a=0$ and $3y^2+b=0$: two nondegenerate ones (indices $0$ and $1$) if $b<0$, none if $b>0$. The degenerate
+case $b=0$ is a measure-zero set of parameters.
+\end{example}
+
+\subsubsection{Further genericity}
+\begin{itemize}
+  \item \emph{Distinct critical values.} If $p_1,\dots,p_m$ are the critical points of a Morse function, adding
+        $\sum_i\eps_i\chi_i$, with $\chi_i$ a bump function equal to $1$ near $p_i$ and with small disjoint supports, does
+        not create critical points for small $\eps_i$, and separates the critical values.
+  \item \emph{Families.} In a generic one-parameter family $f_t$, Morse functions fail only at isolated times, where a
+        \emph{birth--death} singularity $x_1^3\pm tx_1+Q(x_2,\dots,x_n)$ creates or cancels a pair of critical points of
+        adjacent indices (Cerf theory). Generic two-parameter families have more complicated singularities.
+  \item \emph{Transverse intersections.} If $A,B\subset Y$ are submanifolds, then for almost every diffeomorphism $\phi$ in a
+        suitable finite-dimensional family close to the identity, $\phi(A)\pitchfork B$. This is how the Morse--Smale
+        condition is achieved in \S\ref{sec:c6-stable}.
+\end{itemize}
+
+\begin{remark}
+These are special cases of Thom's jet transversality theorem: for a generic smooth map, the jets $j^kf$ are
+transverse to any given submanifold of the jet space. The Morse condition is transversality of $j^1f$ to the set of $1$-jets with vanishing derivative; the
+condition that critical values are distinct and the birth--death classification come from higher jets and multijets.
+\end{remark}
+
+\begin{example}[Curves and surfaces in $\R^3$]
+Let $C_1,C_2\subset\R^3$ be curves and $F\colon C_1\times C_2\to\R^3$, $F(x,y)=y-x$. Then $(C_1+v)\cap C_2\neq\emptyset$ iff $v\in F(C_1\times C_2)$. Since
+$\dim C_1\times C_2=2<3$, the image has measure zero (Sard), so arbitrarily small translations $v$ make the curves disjoint. For surfaces
+$S_1,S_2$ the same map has a $4$-dimensional domain. By Sard almost every $v$ is a regular value, which means exactly that $S_1+v$ meets
+$S_2$ transversally, in the $1$-manifold $F^{-1}(v)$: a union of curves. In general they cannot be made disjoint; a sphere and a plane
+through its centre still meet after any small translation.
+\end{example}
+\begin{example}[Morse functions are not $C^0$-open]
+Choose $s\colon\R\to\R$ smooth with $s(t)=t^3$ near $0$, $s(t)=t$ for $\abs t\ge1$ and $\abs{s(t)-t}\le1$ (for instance
+$s(t)=t+(t^3-t)\beta(t)$ with $\beta$ a bump function equal to $1$ near $0$ and supported in $(-1,1)$). For $\eps>0$ the function
+$g_\eps(x)=\eps s(x/\eps)$ satisfies $\abs{g_\eps(x)-x}\le\eps$ for all $x$, yet $g_\eps(x)=x^3/\eps^2$ near $0$ has a degenerate critical point.
+So every $C^0$-neighbourhood of the Morse function $f(x)=x$ contains non-Morse functions. Openness of the set of Morse functions
+requires control of two derivatives (the $C^2$ topology).
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{Stable and unstable manifolds; the Morse--Smale condition}{\cite[\S\S4--6]{BanyagaHurtubise}, \cite[Ch.~2]{AudinDamian}, \cite{Smale}}
+\label{sec:c6-stable}
+
+The critical points of a Morse function give the cells of a CW structure, but the counts alone do not tell us how the
+cells are attached. The extra information is carried by the gradient flow: which points flow into, and out of, each
+critical point. This section introduces the stable and unstable manifolds of the critical points, and the transversality
+condition, due to Smale, under which they intersect in manifolds of the expected dimension. This condition is
+what makes Morse homology (Chapter~\ref{ch:morse-homology}) work.
+
+Throughout, $M$ is closed, $f$ is Morse, $g$ is a Riemannian metric, and $\varphi_t$ is the flow of $-\grad f$.
+
+\subsubsection{Definitions}
+\begin{definition}
+For a critical point $p$, the \emph{unstable} and \emph{stable manifolds} are
+\begin{align*}
+  W^u(p)&=\{x\in M:\textstyle\lim_{t\to-\infty}\varphi_t(x)=p\},\\
+  W^s(p)&=\{x\in M:\textstyle\lim_{t\to+\infty}\varphi_t(x)=p\}.
+\end{align*}
+\end{definition}
+
+$W^u(p)$ consists of the points that flow \emph{out of} $p$ (the ``descending'' manifold), and $W^s(p)$ of the points that
+flow \emph{into} $p$ (the ``ascending'' manifold). By Proposition~\ref{prop:c3-limits} every flow line has a limit at both
+ends, so
+\[
+  M=\bigsqcup_{p\in\Crit f}W^u(p)=\bigsqcup_{p\in\Crit f}W^s(p).
+\]
+Note that $W^s_{-f}(p)=W^u_f(p)$: reversing $f$ swaps the two families.
+
+\subsubsection{The stable manifold theorem}
+Call $g$ \emph{adapted to $f$} if near each critical point there are Morse coordinates in which $g$ is the Euclidean
+metric. Adapted metrics exist: patch Euclidean metrics in Morse charts with an arbitrary metric using a partition of
+unity which is $1$ near the critical points. For an adapted metric, the flow near $p$ is linear:
+\[
+  \varphi_t(x,y)=(e^{2t}x,\,e^{-2t}y),\qquad x\in\R^\lambda,\ y\in\R^{n-\lambda},\quad \lambda=\ind(p).
+\]
+A point whose backward orbit stays near $p$ and converges to $p$ must have $y=0$, since otherwise $\abs{y}$ grows as
+$t\to-\infty$. So, locally, $W^u(p)$ is the disk $\{y=0\}$ and $W^s(p)$ is the disk $\{x=0\}$.
+
+\begin{theorem}[Stable manifold theorem]\label{thm:c6-stable-mfd}
+$W^u(p)$ is an embedded open disk of dimension $\ind(p)$, and $W^s(p)$ is an embedded open disk of dimension
+$n-\ind(p)$. Their tangent spaces at $p$ are the negative and positive eigenspaces of the Hessian (with respect to $g$),
+and $W^u(p)\pitchfork W^s(p)=\{p\}$.
+\end{theorem}
+
+\begin{proof}[Proof for adapted metrics]
+Let $c=f(p)$ and fix $\delta>0$ small. The local unstable disk meets the level $f^{-1}(c-\delta)$ in a sphere
+$S^u_p=\{\abs{x}^2=\delta,\ y=0\}\cong S^{\lambda-1}$. Every $x\in W^u(p)\setminus\{p\}$ has a backward orbit that eventually
+lies in the local disk, so its orbit crosses $f^{-1}(c-\delta)$, exactly once since $f$ is strictly decreasing along
+flow lines. Hence
+\[
+  S^u_p\times\R\to W^u(p)\setminus\{p\},\qquad(\sigma,t)\mapsto\varphi_t(\sigma),
+\]
+is a bijection, and an immersion because the flow is transverse to the level set. Gluing in the linear disk near
+$p$ shows that $W^u(p)$ is the image of an injective immersion of $\R^\lambda$ (the open cone on $S^{\lambda-1}$). That
+this immersion is an embedding uses that $f$ decreases along flow lines; see~\cite[Thm.~4.2]{BanyagaHurtubise}. Replacing $f$
+by $-f$ gives the statement for $W^s(p)$.
+\end{proof}
+
+For a general metric the local statement is the Hadamard--Perron stable manifold theorem for hyperbolic fixed points:
+the linearization $-\nabla\grad f$ at $p$ is self-adjoint with no zero eigenvalues, and the unstable manifold is
+tangent to its positive eigenspace.
+
+\begin{example}
+For the height on the round $S^n$: $W^u(N)=S^n\setminus\{S\}$ and $W^s(N)=\{N\}$, while $W^u(S)=\{S\}$ and
+$W^s(S)=S^n\setminus\{N\}$.
+\end{example}
+
+\subsubsection{The space of flow lines}
+For critical points $p\neq q$ let
+\[
+  \M(p,q)=W^u(p)\cap W^s(q),
+\]
+the set of points on flow lines from $p$ to $q$. The flow gives a free $\R$-action on it, and the quotient
+$\Mhat(p,q)=\M(p,q)/\R$ is the set of \emph{unparametrized flow lines} from $p$ to $q$. If $a$ is a regular value with
+$f(q)<a<f(p)$, every flow line from $p$ to $q$ crosses $f^{-1}(a)$ exactly once, so $\Mhat(p,q)\cong\M(p,q)\cap f^{-1}(a)$.
+
+\subsubsection{The Morse--Smale condition}
+\begin{definition}
+The pair $(f,g)$ is \emph{Morse--Smale} if $W^u(p)\pitchfork W^s(q)$ for all critical points $p,q$.
+\end{definition}
+
+\begin{proposition}\label{prop:c6-dimension}
+If $(f,g)$ is Morse--Smale, then $\M(p,q)$ is a smooth manifold of dimension $\ind(p)-\ind(q)$, and
+$\Mhat(p,q)$ is a smooth manifold of dimension $\ind(p)-\ind(q)-1$. In particular, if $\M(p,q)\neq\varnothing$ and $p\neq q$,
+then $\ind(p)>\ind(q)$: \emph{the index strictly decreases along flow lines.}
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:c6-preimage} the transverse intersection has dimension
+$\ind(p)+(n-\ind(q))-n$. The $\R$-action is free and proper (it moves $f$-values), so the quotient is a manifold of one
+dimension less, which must be $\ge0$ if it is nonempty.
+\end{proof}
+
+In terms of a level set $\Sigma=f^{-1}(a)$ between $f(q)$ and $f(p)$: the \emph{descending sphere}
+$S^u_p(a)=W^u(p)\cap\Sigma$ and the \emph{ascending sphere} $S^s_q(a)=W^s(q)\cap\Sigma$ have dimensions $\ind(p)-1$ and
+$n-\ind(q)-1$ in the $(n-1)$-manifold $\Sigma$, and the Morse--Smale condition says they meet transversely in $\Sigma$, in the
+manifold $\Mhat(p,q)$.
+
+\begin{example}[The upright torus is not Morse--Smale]
+Return to the upright torus of Figure~\ref{fig:torus-ms} with the induced metric. By the reflection symmetry through the
+plane of the hole, the inner circle is invariant under the flow. The two flow lines leaving the upper saddle $r$ run
+down the inner circle, one on each side, and both arrive at the lower saddle $q$. Thus $W^u(r)\cap W^s(q)$ consists of
+two flow lines, a $1$-dimensional set, whereas Morse--Smale would force dimension $\ind(r)-\ind(q)=0$. At a point $x$ on
+one of these flow lines, $T_xW^u(r)=T_xW^s(q)$ is the tangent line, so the sum is not $T_xT^2$. Tilting the torus
+slightly breaks the symmetry: the flow lines from $r$ now miss $q$ and go to the minimum $p$, and the resulting pair is
+Morse--Smale.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.8,>=Stealth,
+    flow/.style={very thick,blue!60!black,decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}},postaction={decorate}}]
+  \torusbase
+  \draw[flow] (0,1.25) arc[start angle=90,end angle=270,x radius=0.5,y radius=1.25];
+  \draw[flow] (0,1.25) arc[start angle=90,end angle=-90,x radius=0.5,y radius=1.25];
+\end{tikzpicture}
+\caption{On the upright torus, both flow lines leaving the saddle $r$ end at the saddle $q$: a non-transverse
+intersection of $W^u(r)$ and $W^s(q)$.}
+\label{fig:torus-ms}
+\end{figure}
+
+\subsubsection{Morse--Smale pairs are generic}
+\begin{theorem}[Smale~\cite{Smale}; Kupka--Smale]\label{thm:c6-smale}
+Given a Morse function $f$ and an adapted metric $g_0$, there are metrics $g$ arbitrarily close to $g_0$ and equal to $g_0$
+near the critical points such that $(f,g)$ is Morse--Smale.
+\end{theorem}
+
+\begin{proof}[Sketch]
+Order the critical values $c_1<\dots<c_m$ and choose regular levels $\Sigma_i=f^{-1}(a_i)$ with $c_i<a_i<c_{i+1}$. Work
+downward. In $\Sigma_i$, the descending spheres $S^u_p$ of critical points above and the ascending spheres $S^s_q$ of
+critical points below are submanifolds; by the transversality theorem there is a diffeomorphism $\psi$ of $\Sigma_i$,
+isotopic to the identity and arbitrarily close to it, with $\psi(S^u_p)\pitchfork S^s_q$ for all such $p,q$. Realize $\psi$ by
+modifying the gradient-like vector field in a thin collar $f^{-1}[a_i-\eta,a_i]$: replace $-\grad f$ there by a field
+whose time-$\eta$ map from $\Sigma_i$ to $f^{-1}(a_i-\eta)$ is the old map composed with $\psi$. The new field is still
+gradient-like, hence the gradient of $f$ for a nearby metric. Transversality is an open condition, so later modifications
+(in lower collars) do not destroy it~\cite[\S5]{MilnorHcob},~\cite[Ch.~6]{BanyagaHurtubise}.
+\end{proof}
+
+\begin{remark}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item For Morse--Smale pairs, the closure of $W^u(p)$ is contained in $W^u(p)$ together with unstable manifolds of
+        critical points of lower index; the unstable manifolds then behave like the open cells of a CW structure on $M$,
+        refining Theorem~\ref{thm:c4-cw}.
+  \item Morse--Smale also allows \emph{rearrangement}: $f$ can be modified, without changing its critical points or the
+        flow lines, so that $f(p)>f(q)$ whenever $\ind(p)>\ind(q)$, and even so that $f(p)=\ind(p)$ (a self-indexing Morse
+        function)~\cite[\S4]{MilnorHcob}.
+  \item When $\ind(p)-\ind(q)=1$, $\Mhat(p,q)$ is a $0$-manifold. It is compact (\S\ref{sec:c7-differential}), hence finite,
+        and the number of its points (with signs) is the coefficient of the Morse differential.
+\end{enumerate}
+\end{remark}
+
+\begin{example}[Stable and unstable manifolds on the torus]
+Take the torus of Figure~\ref{fig:torus-ms} slightly tilted, or $\cos\theta+\cos\varphi$ with a generic metric, so that the pair is
+Morse--Smale. Call the critical points $p$ (minimum), $q,r$ (saddles) and $s$ (maximum). Then:
+\begin{itemize}
+  \item $W^u(p)=\{p\}$; $W^u(q)$ and $W^u(r)$ are open arcs, each made of $q$ (or $r$) and two flow lines descending to $p$; $W^u(s)$ is an
+        open $2$-disk, the complement of the two circles $\overline{W^u(q)}\cup\overline{W^u(r)}$ (the $1$-skeleton $S^1\vee S^1$).
+  \item Dually, $W^s(s)=\{s\}$; $W^s(q)$ and $W^s(r)$ are arcs of two flow lines coming down from $s$; $W^s(p)$ is an open disk.
+\end{itemize}
+Hence $\Mhat(s,q)$, $\Mhat(s,r)$, $\Mhat(q,p)$ and $\Mhat(r,p)$ each consist of two points, of dimension $0=1-1$. $\Mhat(s,p)$ is
+$1$-dimensional, a disjoint union of open intervals of flow lines, as $2-0-1=1$. And $\Mhat(q,r)=\Mhat(r,q)=\emptyset$, as dimension $-1$ requires.
+For the upright torus, by contrast, $\Mhat(r,q)$ contains the two flow lines along the inner circle, which is exactly the failure of
+the Morse--Smale condition.
+\end{example}
+\begin{example}[The Morse--Smale condition on surfaces]
+On a closed surface, $W^u(x)\cap W^s(y)$ consists of flow lines from $x$ to $y$, so it is empty unless $\ind x>\ind y$ or $x=y$. At $x=y$
+the intersection is transverse by nondegeneracy ($T_xW^u\oplus T_xW^s=T_xM$). If $x$ is a maximum or $y$ a minimum, the corresponding
+manifold is open in $M$, and the intersection is automatically transverse. The only remaining case is $x$ and $y$ both saddles.
+There, if a flow line from $x$ to $y$ exists, the $1$-manifolds $W^u(x)$ and $W^s(y)$ share it and are tangent along it, so they are
+not transverse. Hence the pair is Morse--Smale iff there are no flow lines between distinct saddles.
+\end{example}

@@ -1,0 +1,401 @@
+%% ==================================================================
+%%  Chapter 2: The local theory
+%% ==================================================================
+
+%% ------------------------------------------------------------------
+\chap{The local theory}\label{ch:local}
+
+\talk{The Hessian and the Morse index}{Milnor \S2}
+\label{sec:c2-hessian}
+
+At a critical point the first derivative of $f$ vanishes, so the first interesting information is in the second
+derivative. This section shows that the second derivative is a well-defined symmetric bilinear form on $T_pM$, the
+\emph{Hessian}, and extracts from it the two numbers that govern everything later: nondegeneracy and the index.
+
+\subsubsection{The Hessian at a critical point}
+Let $p$ be a critical point of $f\colon M\to\R$. In local coordinates $(x_1,\dots,x_n)$ around $p$ consider the
+matrix of second partials $H=\big(\partial^2 f/\partial x_i\partial x_j(p)\big)$.
+
+\begin{lemma}\label{lem:c2-coord-change}
+If $(y_1,\dots,y_n)$ is another coordinate system and $J=\big(\partial x_k/\partial y_i(p)\big)$, then the matrix of
+second partials in the $y$-coordinates is $J^{\mathsf T}HJ$. Hence $H$ defines a symmetric bilinear form on $T_pM$
+that does not depend on the coordinates.
+\end{lemma}
+
+\begin{proof}
+By the chain rule,
+\[
+  \frac{\partial^2 f}{\partial y_i\partial y_j}
+  =\sum_{k,l}\frac{\partial^2 f}{\partial x_k\partial x_l}\frac{\partial x_k}{\partial y_i}\frac{\partial x_l}{\partial y_j}
+  +\sum_k \pd{f}{x_k}\frac{\partial^2 x_k}{\partial y_i\partial y_j}.
+\]
+At $p$ the second sum vanishes because $\partial f/\partial x_k(p)=0$.
+\end{proof}
+
+The second sum is exactly why the Hessian is only defined at critical points: at a regular point it has no
+invariant meaning (for $f(x)=x$ on $\R$, the coordinate $x=y+y^2$ gives $f''(y)=2\neq0$).
+
+A coordinate-free description: for $v,w\in T_pM$ choose vector fields $\tilde v,\tilde w$ with $\tilde v_p=v$,
+$\tilde w_p=w$, and set $f_{**}(v,w)=v(\tilde wf)$. Then
+\[
+  v(\tilde wf)-w(\tilde vf)=[\tilde v,\tilde w]_pf=df_p\big([\tilde v,\tilde w]_p\big)=0 .
+\]
+The left-hand term $v(\tilde wf)$ only involves $\tilde v$ through its value $v$ at $p$, and the right-hand term
+$w(\tilde vf)$ only involves $\tilde w$ through $w$; since they are equal, $f_{**}(v,w)$ depends on neither
+extension, and it is symmetric. In coordinates $f_{**}(\partial_i,\partial_j)=\partial^2f/\partial x_i\partial x_j(p)$. Another useful formula: if
+$\gamma$ is any curve with $\gamma(0)=p$ and $\dot\gamma(0)=v$, then
+\begin{equation}\label{eq:c2-hess-curve}
+  f_{**}(v,v)=\frac{d^2}{dt^2}\Big|_{t=0} f(\gamma(t)),
+\end{equation}
+since the term involving $\ddot\gamma(0)$ is multiplied by $df_p=0$. We write $\Hess_p f$ or $f_{**}$
+interchangeably.
+
+\subsubsection{Index and nullity}
+\begin{definition}\label{def:c2-index}
+Let $B$ be a symmetric bilinear form on a finite-dimensional real vector space $V$.
+\begin{itemize}
+  \item The \emph{null space} of $B$ is $\{v\in V: B(v,w)=0\text{ for all }w\}$; its dimension is the
+        \emph{nullity}. $B$ is \emph{nondegenerate} if the nullity is zero, i.e.\ its matrix is invertible.
+  \item The \emph{index} of $B$ is the maximal dimension of a subspace of $V$ on which $B$ is negative definite.
+\end{itemize}
+A critical point $p$ of $f$ is \emph{nondegenerate} if $f_{**}$ is nondegenerate on $T_pM$; its \emph{index}
+$\ind(p)=\lambda$ is the index of $f_{**}$. A smooth function all of whose critical points are nondegenerate is a
+\emph{Morse function}.
+\end{definition}
+
+\begin{theorem}[Sylvester's law of inertia]\label{thm:c2-sylvester}
+For a symmetric bilinear form $B$ on $V$ there is a basis in which the matrix of $B$ is
+$\operatorname{diag}(-1,\dots,-1,+1,\dots,+1,0,\dots,0)$. The number of $-1$'s is the index and the number of $0$'s is
+the nullity; in particular these numbers do not depend on the basis.
+\end{theorem}
+
+\begin{proof}[Sketch]
+Diagonalize the symmetric matrix by an orthogonal change of basis (spectral theorem) and rescale the basis vectors
+by $\abs{\mu_i}^{-1/2}$ for the nonzero eigenvalues $\mu_i$. If $V_-$ is spanned by the vectors with $-1$ and
+$V_{\ge0}$ by the others, then any subspace $W$ on which $B$ is negative definite satisfies $W\cap V_{\ge0}=0$, so
+$\dim W\le\dim V_-$. The zeros span the null space.
+\end{proof}
+
+So $\ind(p)$ is the number of negative eigenvalues of the matrix $H$ in any coordinates, and $p$ is nondegenerate
+iff $\det H\neq0$. Choosing a metric with $g_{ij}(p)=\delta_{ij}$, the index is the dimension of the span of the
+directions in which $f$ curves downward: by \eqref{eq:c2-hess-curve}, $f$ restricted to a curve tangent to a
+negative eigenvector has a strict local maximum at $p$.
+
+\begin{example}\label{ex:c2-basic}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item $f(x,y)=x^2+y^2$, $x^2-y^2$, $-x^2-y^2$ on $\R^2$: nondegenerate critical points at $0$ of index $0,1,2$
+        (minimum, saddle, maximum).
+  \item $f(x,y)=x^2+y^3$ and the ``monkey saddle'' $x^3-3xy^2$ have degenerate critical points at the origin;
+        so does $x\mapsto x^4$, although it has a strict minimum.
+  \item The height function $x_{n+1}$ on $S^n$: near the north pole $N$ use $(x_1,\dots,x_n)$ as coordinates, so
+        $f=\sqrt{1-\sum x_i^2}=1-\tfrac12\sum x_i^2+O(\abs{x}^4)$; $N$ has index $n$, and similarly the south pole
+        has index $0$.
+  \item On the upright torus of Figure~\ref{fig:torus}, write the height as
+        $h(\theta,\varphi)=(R+r\cos\varphi)\cos\theta$, $0<r<R$. Then $dh=0$ iff $\sin\theta=\sin\varphi=0$,
+        giving four critical points; at $(\theta,\varphi)=(0,\pi)$ one finds $h_{\theta\theta}=-(R-r)$,
+        $h_{\varphi\varphi}=r$, $h_{\theta\varphi}=0$, so this is the index-$1$ point $r$ of the figure.
+\end{enumerate}
+\end{example}
+
+\begin{example}[Real projective space]\label{ex:c2-RPn}
+Let $c_0<c_1<\dots<c_n$ and define $f\colon\RP^n\to\R$ by
+$f[x_0:\dots:x_n]=\big(\sum_i c_ix_i^2\big)/\big(\sum_i x_i^2\big)$. In the chart $x_k=1$, with coordinates
+$u_i=x_i/x_k$ ($i\neq k$),
+\[
+  f=\frac{c_k+\sum_{i\ne k}c_iu_i^2}{1+\sum_{i\neq k}u_i^2}=c_k+\sum_{i\ne k}(c_i-c_k)\,u_i^2+O(\abs{u}^4).
+\]
+So the point $p_k=[e_k]$ is a nondegenerate critical point of index $\#\{i:c_i<c_k\}=k$. One checks (Lagrange
+multipliers on $S^n$) that $p_0,\dots,p_n$ are the only critical points, so $f$ is a Morse function with exactly one
+critical point of each index $0,1,\dots,n$.
+\end{example}
+
+\subsubsection{Nondegenerate critical points are isolated}
+\begin{proposition}\label{prop:c2-isolated}
+A nondegenerate critical point $p$ has a neighbourhood containing no other critical point. Consequently a Morse
+function on a compact manifold has finitely many critical points.
+\end{proposition}
+
+\begin{proof}
+In coordinates centred at $p$ consider the map
+\[
+  G=(\partial f/\partial x_1,\dots,\partial f/\partial x_n)\colon U\to\R^n .
+\]
+Its
+Jacobian at $p$ is $H$, which is invertible, so by the inverse function theorem $G$ is injective near $p$. Since
+critical points are the zeros of $G$, $p$ is the only one nearby. On a compact $M$, an infinite set of critical
+points would accumulate at a point which is critical (by continuity of $df$) but not isolated.
+\end{proof}
+
+\begin{remark}
+If $M$ carries a Riemannian metric, the Hessian extends to all points as the covariant Hessian
+$\nabla^2 f(X,Y)=X(Yf)-(\nabla_XY)f$ (\S\ref{sec:c8-connections}). At a critical point the second term vanishes,
+recovering $f_{**}$. Equivalently, $\ip{\nabla_v\grad f}{w}=f_{**}(v,w)$ at $p$, so the linearization of $\grad f$ at
+a critical point is the self-adjoint operator associated with the Hessian; this links the index to the dynamics of
+the gradient flow (\S\ref{sec:c3-flows}).
+\end{remark}
+
+\begin{example}[Degenerate critical points]
+The functions $x^2+y^3$ and $x^2+y^4$ on $\R^2$ have the same Hessian $\operatorname{diag}(2,0)$ at the origin, of nullity $1$. The
+second has a strict local minimum there, while the first takes negative values arbitrarily close to $0$ (along the negative
+$y$-axis) and positive ones too, so it has no extremum. Thus at a degenerate critical point the Hessian does not determine
+the local behaviour of $f$. The Morse lemma of the next section shows that at a \emph{nondegenerate} one it does.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{The Morse lemma}{Milnor \S2, Lemmas 2.1--2.2}
+\label{sec:c2-morse-lemma}
+
+The Hessian is the quadratic part of $f$ at $p$. The Morse lemma says that at a nondegenerate critical point there
+is nothing else: in suitable coordinates $f$ \emph{equals} its quadratic part. So every nondegenerate critical point
+of index $\lambda$ looks, up to a change of coordinates, exactly like the standard model
+$-x_1^2-\dots-x_\lambda^2+x_{\lambda+1}^2+\dots+x_n^2$.
+
+\subsubsection{A division lemma}
+\begin{lemma}[Hadamard; Milnor Lemma 2.1]\label{lem:c2-hadamard}
+Let $f$ be smooth on a convex neighbourhood $V$ of $0\in\R^n$ with $f(0)=0$. Then there are smooth functions
+$g_1,\dots,g_n$ on $V$ with
+\[
+  f(x)=\sum_{i=1}^n x_i\,g_i(x),\qquad g_i(0)=\pd{f}{x_i}(0).
+\]
+\end{lemma}
+
+\begin{proof}
+By the fundamental theorem of calculus and the chain rule,
+\[
+  f(x)=\int_0^1\frac{d}{dt}f(tx)\,dt=\sum_i x_i\int_0^1\pd{f}{x_i}(tx)\,dt,
+\]
+so take $g_i(x)=\int_0^1\partial_i f(tx)\,dt$, which is smooth by differentiation under the integral sign.
+\end{proof}
+
+If moreover $0$ is a critical point, then $g_i(0)=0$, and applying the lemma to each $g_i$ gives
+\begin{equation}\label{eq:c2-hij}
+  f(x)=f(0)+\sum_{i,j}x_ix_j\,h_{ij}(x),\qquad h_{ij}=h_{ji},\qquad h_{ij}(0)=\frac12\frac{\partial^2f}{\partial x_i\partial x_j}(0),
+\end{equation}
+where we symmetrized by replacing $h_{ij}$ with $\frac12(h_{ij}+h_{ji})$; the value at $0$ follows by differentiating
+twice.
+
+\subsubsection{The lemma}
+\begin{theorem}[Morse lemma; Milnor Lemma 2.2]\label{thm:c2-morse-lemma}
+Let $p$ be a nondegenerate critical point of $f\colon M\to\R$. Then there are local coordinates
+$(u_1,\dots,u_n)$ centred at $p$ such that
+\[
+  f=f(p)-u_1^2-\dots-u_\lambda^2+u_{\lambda+1}^2+\dots+u_n^2
+\]
+throughout their domain. Here $\lambda$ is necessarily the index of $f$ at $p$.
+\end{theorem}
+
+\begin{proof}
+If such coordinates exist, the matrix of second partials at $p$ is $\operatorname{diag}(-2,\dots,-2,2,\dots,2)$,
+which has index $\lambda$; so $\lambda=\ind(p)$ by Sylvester's law. For existence, assume $p=0\in\R^n$, $f(0)=0$,
+and write $f=\sum x_ix_jh_{ij}$ as in~\eqref{eq:c2-hij}. Since $(h_{ij}(0))$ is half the Hessian, it is invertible.
+
+We show by induction on $r$ that there are coordinates $u_1,\dots,u_n$ near $0$ in which
+\begin{equation}\label{eq:c2-induction}
+  f=\pm u_1^2\pm\dots\pm u_{r-1}^2+\sum_{i,j\ge r}u_iu_j\,H_{ij}(u),\qquad H_{ij}=H_{ji}\ \text{smooth}.
+\end{equation}
+For $r=1$ this is~\eqref{eq:c2-hij}. Suppose~\eqref{eq:c2-induction} holds for $r$. The matrix $(H_{ij}(0))_{i,j\ge r}$
+is invertible (the Hessian at $0$ is block diagonal with an invertible upper block, and it is invertible), so
+after a linear change of the coordinates $u_r,\dots,u_n$ we may assume $H_{rr}(0)\neq0$. Let
+$g(u)=\sqrt{\abs{H_{rr}(u)}}$, smooth and nonzero near $0$, and define
+\[
+  v_r=g(u)\Big(u_r+\sum_{i>r}u_i\frac{H_{ir}(u)}{H_{rr}(u)}\Big),\qquad v_i=u_i\ (i\neq r).
+\]
+The Jacobian of $u\mapsto v$ at $0$ is triangular with diagonal entries $1,\dots,1,g(0),1,\dots,1$, so by the
+inverse function theorem the $v_i$ are coordinates near $0$. Completing the square,
+\begin{align*}
+  \sum_{i,j\ge r}u_iu_jH_{ij}
+  &=H_{rr}\Big(u_r+\sum_{i>r}u_i\frac{H_{ir}}{H_{rr}}\Big)^2+\sum_{i,j>r}u_iu_j\Big(H_{ij}-\frac{H_{ir}H_{jr}}{H_{rr}}\Big)\\
+  &=\pm v_r^2+\sum_{i,j>r}v_iv_jH'_{ij},
+\end{align*}
+with the sign of $H_{rr}(0)$ and $H'_{ij}$ smooth and symmetric. This is~\eqref{eq:c2-induction} for $r+1$. After
+$n$ steps $f=\sum\pm u_i^2$, and reordering the coordinates puts the minus signs first.
+\end{proof}
+
+\begin{corollary}[Milnor Cor.~2.3]
+Nondegenerate critical points are isolated.
+\end{corollary}
+
+Indeed, in Morse coordinates $df=2(-u_1\,du_1-\dots+u_n\,du_n)$ vanishes only at $u=0$. (This reproves
+Proposition~\ref{prop:c2-isolated}.)
+
+\begin{example}\label{ex:c2-explicit-morse}
+Let $f(x,y)=x^2+x^3-y^2$ near $0$. Then $f=\big(x\sqrt{1+x}\big)^2-y^2$, and $u=x\sqrt{1+x}$, $v=y$ are coordinates
+near $0$ ($\partial u/\partial x(0)=1$) in which $f=u^2-v^2$. Note that the coordinates exist only locally:
+$f$ has a second critical point at $(-\tfrac23,0)$, a local maximum.
+\end{example}
+
+\begin{remark}[Why nondegeneracy matters]
+The lemma fails for degenerate points: $x^3$ and $x^4$ are not equivalent to any quadratic form, since a
+diffeomorphism fixing $0$ preserves the order of vanishing. A degenerate critical point can usually be destroyed or
+split by a small perturbation ($x^3-\eps x$ has two critical points or none, depending on the sign of $\eps$),
+whereas a nondegenerate one is stable: every $C^2$-small perturbation of $f$ has exactly one critical point near $p$,
+of the same index. This stability is behind the genericity results of \S\ref{sec:c6-transversality}.
+\end{remark}
+
+\begin{remark}[Other proofs and extensions]
+A slicker proof uses the ``Moser path method'': interpolate $f_t=(1-t)Q+tf$ between $f$ and its quadratic part $Q$
+and find a time-dependent vector field whose flow carries $Q$ to $f$. The same method proves the \emph{Morse lemma
+with parameters} (smooth dependence of the coordinates on $f$) and the \emph{Morse--Bott lemma}: if the critical
+set is a submanifold $C$ and the Hessian is nondegenerate on the normal bundle, then near $C$,
+$f=f(C)-\abs{x}^2+\abs{y}^2$ with $(x,y)$ coordinates on the normal fibres.
+\end{remark}
+
+\begin{example}[Explicit normal forms for $\cos x+\cos y$]
+For a single variable, $\cos x=1-2\sin^2(x/2)$ and $\cos x=-1+2\sin^2\big((x-\pi)/2\big)$. Put $u=\sqrt2\sin(x/2)$ near $x=0$ and
+$u=\sqrt2\sin\big((x-\pi)/2\big)$ near $x=\pi$, and similarly $v$ in terms of $y$; these are coordinates near the respective points,
+since their derivatives there are $\pm1/\sqrt2\neq0$. Then $f(x,y)=\cos x+\cos y$ takes the exact normal forms
+\begin{alignat*}{2}
+  f&=2-u^2-v^2&\quad&\text{at }(0,0),\qquad\qquad f=-u^2+v^2\quad\text{at }(0,\pi),\\
+  f&=-2+u^2+v^2&&\text{at }(\pi,\pi),\qquad\quad\ \ f=u^2-v^2\quad\text{at }(\pi,0),
+\end{alignat*}
+with indices $2,1,1,0$. Here the Morse coordinates can be written down in closed form; the lemma guarantees they always exist.
+\end{example}
+\begin{example}[The one-variable Morse lemma]
+Let $f(0)=f'(0)=0\neq f''(0)$. Taylor's formula with integral remainder gives $f(x)=x^2g(x)$ with
+$g(x)=\int_0^1(1-t)f''(tx)\,dt$ smooth and $g(0)=f''(0)/2\neq0$. Near $0$, $g$ has constant sign $\sigma=\operatorname{sign}g(0)$, and
+$u=x\sqrt{\abs{g(x)}}$ is smooth with $u'(0)=\sqrt{\abs{g(0)}}\neq0$, hence a coordinate near $0$. Then $f=\sigma u^2$, and
+$u=\operatorname{sign}(x)\sqrt{\abs{f(x)}}$. In several variables the same idea is applied one coordinate at a time, which is the
+induction in the proof of Theorem~\ref{thm:c2-morse-lemma}.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{The geometry of the normal form}{Milnor \S\S2--3; \cite[\S3]{MilnorHcob}, \cite[Ch.~2]{Matsumoto}}
+\label{sec:c2-normal-form}
+
+By the Morse lemma, every nondegenerate critical point of index $\lambda$ looks locally like the origin for
+\[
+  Q_\lambda(x,y)=-\abs{x}^2+\abs{y}^2,\qquad x\in\R^\lambda,\ y\in\R^{n-\lambda}.
+\]
+This section studies the level and sublevel sets of $Q_\lambda$. They contain the whole local story of Morse theory:
+a sublevel set gains a $\lambda$-handle, and a level set undergoes a surgery.
+
+\subsubsection{Level sets of the model}
+For $c\neq0$ the level set $Q_\lambda^{-1}(c)$ is a smooth hypersurface (the only critical point is $0$):
+\[
+  Q_\lambda^{-1}(c)\cong
+  \begin{cases}
+    S^{\lambda-1}\times\R^{n-\lambda} & c<0,\quad (x,y)\mapsto\big(x/\abs{x},\,y\big),\\
+    \R^\lambda\times S^{n-\lambda-1} & c>0,\quad (x,y)\mapsto\big(x,\,y/\abs{y}\big).
+  \end{cases}
+\]
+The critical level $Q_\lambda^{-1}(0)=\{\abs{x}=\abs{y}\}$ is a cone over $S^{\lambda-1}\times S^{n-\lambda-1}$ with
+vertex $0$: it is singular exactly at the critical point. For $n=2,\lambda=1$ these are the familiar hyperbolas
+$y^2-x^2=c$ and the cross $\abs{x}=\abs{y}$; see Figure~\ref{fig:saddle}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+  \def\e{0.45}
+  \fill[gray!22] plot[domain=-1.5:1.5,smooth,variable=\t] ({sqrt(\e+\t*\t)},{\t}) -- (2.3,1.5) -- (2.3,-1.5) -- cycle;
+  \fill[gray!22] plot[domain=-1.5:1.5,smooth,variable=\t] ({-sqrt(\e+\t*\t)},{\t}) -- (-2.3,1.5) -- (-2.3,-1.5) -- cycle;
+  \draw[thick] plot[domain=-1.5:1.5,smooth,variable=\t] ({sqrt(\e+\t*\t)},{\t});
+  \draw[thick] plot[domain=-1.5:1.5,smooth,variable=\t] ({-sqrt(\e+\t*\t)},{\t});
+  \draw[densely dashed] plot[domain=-1.8:1.8,smooth,variable=\t] ({\t},{sqrt(\e+\t*\t)});
+  \draw[densely dashed] plot[domain=-1.8:1.8,smooth,variable=\t] ({\t},{-sqrt(\e+\t*\t)});
+  \draw[gray] (-1.5,-1.5) -- (1.5,1.5) (-1.5,1.5) -- (1.5,-1.5);
+  \draw[line width=1.6pt] ({-sqrt(\e)},0) -- ({sqrt(\e)},0);
+  \fill (0,0) circle (1.5pt);
+  \node[below] at (0,-0.02) {\small $e^1$};
+  \node at (1.85,0.95) {\small $Q\le-\eps$};
+  \node at (-1.85,0.95) {\small $Q\le-\eps$};
+  \node[above] at (0,{sqrt(\e)}) {\small $Q=\eps$};
+  \draw[->,gray] (-2.4,0) -- (2.5,0) node[right,black] {\small $x$};
+  \draw[->,gray] (0,-1.9) -- (0,2.0) node[above,black] {\small $y$};
+\end{tikzpicture}
+\caption{The model $Q_1(x,y)=-x^2+y^2$. Shaded: $\{Q\le-\eps\}$. The region $\{Q\le\eps\}$ lies between the dashed
+hyperbolas; up to homotopy it is the shaded region together with the segment $e^1$.}
+\label{fig:saddle}
+\end{figure}
+
+\subsubsection{Sublevel sets: attaching a handle}
+\begin{definition}\label{def:c2-handle}
+An \emph{$n$-dimensional $\lambda$-handle} is $h^\lambda=D^\lambda\times D^{n-\lambda}$. Its \emph{core} is
+$D^\lambda\times0$, its \emph{cocore} is $0\times D^{n-\lambda}$, and it is attached to an $n$-manifold with boundary
+$N$ along its \emph{attaching region} $\partial D^\lambda\times D^{n-\lambda}$ via an embedding
+$\phi\colon S^{\lambda-1}\times D^{n-\lambda}\hookrightarrow\partial N$. The image of $S^{\lambda-1}\times0$ is the
+\emph{attaching sphere}, and $0\times S^{n-\lambda-1}\subset\partial(N\cup h^\lambda)$ is the \emph{belt sphere}.
+\end{definition}
+
+Since $D^\lambda\times D^{n-\lambda}$ deformation retracts onto $D^\lambda\times0\cup\partial D^\lambda\times D^{n-\lambda}$,
+attaching a $\lambda$-handle is, up to homotopy, attaching a $\lambda$-cell along the attaching sphere:
+$N\cup_\phi h^\lambda\simeq N\cup e^\lambda$.
+
+\begin{proposition}\label{prop:c2-local-handle}
+Fix $\eps>0$ and let $e^\lambda=\{(x,0):\abs{x}^2\le\eps\}$. Inside the region
+$U=\{\abs{x}^2\le 2\eps,\ \abs{y}^2\le\eps\}$ (or any region of this shape),
+\begin{enumerate}[label=(\alph*)]
+  \item $\{Q_\lambda\le\eps\}\cap U$ is obtained from $\{Q_\lambda\le-\eps\}\cap U$ by adding the set
+        $H=\{Q_\lambda\le\eps,\ \abs{x}^2\le\eps+\abs{y}^2\}\cap U$, which is homeomorphic to a $\lambda$-handle attached along
+        $\{\abs{x}^2=\eps+\abs{y}^2\}$;
+  \item $\{Q_\lambda\le-\eps\}\cup e^\lambda$ is a deformation retract of $\{Q_\lambda\le\eps\}$ (within $U$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Idea]
+For (a), note that $Q_\lambda\le\eps$ holds automatically on $U$, so each slice $y=\text{const}$ of $H$ is the disk
+$\abs{x}^2\le\eps+\abs{y}^2$; rescaling $x$ by
+$(\eps+\abs{y}^2)^{-1/2}$ identifies $H$ with $D^\lambda\times\{\abs{y}^2\le\eps\}$, attached along $\partial
+D^\lambda\times D^{n-\lambda}$. For (b), push $y$ radially to $0$ at points with $\abs{x}^2\le\eps$, and push points
+with $\abs{x}^2\ge\eps$ along $y\mapsto sy$ only until they reach the level $-\eps$. This is the deformation
+written out explicitly in the proof of Theorem~\ref{thm:c3-crossing}; for $n=2$ it is visible in
+Figure~\ref{fig:saddle}.
+\end{proof}
+
+Thus locally, crossing the critical level adds a $\lambda$-handle, and up to homotopy a $\lambda$-cell. The global
+version (Theorem~\ref{thm:c3-crossing}) requires only gluing this local picture to the trivial picture away from
+the critical point, which is what the gradient flow of \S\ref{sec:c3-flows} does.
+
+\subsubsection{Level sets: surgery}
+Comparing the two descriptions of the level sets above: near the critical point, the level $Q=-\eps$ contains a
+copy of $S^{\lambda-1}\times D^{n-\lambda}$ (the points with $\abs{y}$ small), and the level $Q=+\eps$ contains a copy of
+$D^\lambda\times S^{n-\lambda-1}$ in its place, while away from the critical point the two levels are identified by
+following the gradient. Hence:
+
+\begin{proposition}\label{prop:c2-surgery}
+If $[c-\eps,c+\eps]$ contains a single critical value $c$, coming from a single nondegenerate critical point of index
+$\lambda$, then $f^{-1}(c+\eps)$ is obtained from $f^{-1}(c-\eps)$ by \emph{surgery}: remove an embedded
+$S^{\lambda-1}\times D^{n-\lambda}$ and glue in $D^\lambda\times S^{n-\lambda-1}$ along the common boundary
+$S^{\lambda-1}\times S^{n-\lambda-1}$.
+\end{proposition}
+
+\begin{example}[Surfaces]
+For $n=2$: at an index-$0$ point a new circle is born ($S^{-1}=\varnothing$, so we glue in $D^0\times S^1$); at an
+index-$2$ point a circle dies. At an index-$1$ point we remove two arcs $S^0\times D^1$ and glue in two arcs
+$D^1\times S^0$, which either joins two circles into one or splits one circle into two. For the torus of
+Figure~\ref{fig:torus} the level sets go: empty, point, circle, two circles (after $q$), one circle (after $r$),
+point, empty.
+\end{example}
+
+\subsubsection{Local homology and the meaning of the index}
+The index is a topological invariant of the critical point, not just of the chosen coordinates. One way to see
+this: with $U$ a small Morse neighbourhood and $c=f(p)$,
+\[
+  H_k\big(\{f\le c\}\cap U,\ \{f\le c\}\cap U\setminus\{p\}\big)\cong H_k(D^\lambda,S^{\lambda-1})\cong
+  \begin{cases}\Z & k=\lambda,\\ 0&\text{otherwise,}\end{cases}
+\]
+because $\{Q\le0\}\setminus\{0\}$ deformation retracts onto $\{Q\le 0,\ \abs{x}=1\}\simeq S^{\lambda-1}$ while
+$\{Q\le 0\}$ is contractible (homology is reviewed in \S\ref{sec:c5-homology}). These ``critical groups'' are the
+local building blocks of the Morse inequalities and of Morse homology.
+
+\begin{example}[Morse functions on a circle, and level sets of surfaces]
+A Morse function on $S^1$ has finitely many critical points (they are isolated, and $S^1$ is compact). Between consecutive critical
+points $f$ is strictly monotone, and $f'$ changes sign at each nondegenerate critical point, so local maxima and minima alternate
+around the circle. Hence there are equally many of each.
+
+On a surface, crossing a critical point of index $1$ changes the level curve locally from $\{u^2-v^2=-\eps\}$ (two arcs) to
+$\{u^2-v^2=\eps\}$ (the two arcs reconnected the other way). Globally there are three possibilities: one circle splits into two;
+two circles merge into one; or the two arcs lie on the same circle and the result is again one circle. In the last case the band
+attached across the critical point is twisted, so the surface contains a M\"obius band; this can only happen on a non-orientable
+surface.
+\end{example}
+\begin{example}[Handles in dimension three]
+For $n=3$ and index $1$, $f=-u_1^2+u_2^2+u_3^2$: the level $f=-\eps$ is a two-sheeted hyperboloid (two disks) and $f=\eps$ a
+one-sheeted hyperboloid (a tube). Crossing the critical value connects two pieces of the level surface by a tube. For index $2$,
+$f=-u_1^2-u_2^2+u_3^2$, the picture is reversed and a tube is pinched off.
+
+Attaching a $1$-handle $D^1\times D^2$ to the ball $D^3$ along two disjoint disks $S^0\times D^2\subset\partial D^3$ gives a solid torus
+$S^1\times D^2$, provided the two disks are glued with compatible orientations (otherwise the result is a solid Klein bottle).
+Indeed $D^3\cong D^1\times D^2$ is itself a thickened arc, and joining two thickened arcs end to end along both pairs of end disks
+gives a thickened circle.
+\end{example}

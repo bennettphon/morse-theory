@@ -1,0 +1,375 @@
+%% ==================================================================
+%%  Chapter 9: Jacobi fields and the index theorem
+%% ==================================================================
+
+%% ------------------------------------------------------------------
+\chap{Jacobi fields and the index theorem}\label{ch:jacobi}
+
+\talk{First and second variation of energy}{Milnor \S\S12--13, parts of \S9}
+\label{sec:c9-variation}
+
+We compute the first and second derivatives of the energy $E$ along variations of a path. The first variation formula
+shows that the critical paths of $E$ are exactly the geodesics. The second variation formula gives the Hessian $E_{**}$ at a
+geodesic, the analogue of $f_{**}$. Curvature enters through the second variation.
+
+\subsubsection{The curvature tensor}
+\begin{definition}
+The \emph{curvature tensor} of the Levi-Civita connection is
+\[
+  R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z .
+\]
+It is $C^\infty$-linear in each argument, so $R(X,Y)Z$ at $p$ depends only on $X_p,Y_p,Z_p$. (Milnor uses the opposite sign.)
+\end{definition}
+
+\begin{proposition}[Symmetries]
+$R(X,Y)=-R(Y,X)$; $\ip{R(X,Y)Z}{W}=-\ip{R(X,Y)W}{Z}$; $R(X,Y)Z+R(Y,Z)X+R(Z,X)Y=0$ (Bianchi); and
+$\ip{R(X,Y)Z}{W}=\ip{R(Z,W)X}{Y}$.
+\end{proposition}
+
+For linearly independent $X,Y\in T_pM$, the \emph{sectional curvature} of the plane they span is
+\[
+  K(X,Y)=\frac{\ip{R(X,Y)Y}{X}}{\abs{X}^2\abs{Y}^2-\ip{X}{Y}^2}.
+\]
+Sectional curvatures determine $R$. A space of \emph{constant curvature} $K$ has $R(X,Y)Z=K\big(\ip{Y}{Z}X-\ip{X}{Z}Y\big)$; examples
+are $\R^n$ ($K=0$), the round unit sphere ($K=1$) and hyperbolic space ($K=-1$).
+
+\begin{lemma}[Milnor Lemma 9.1]\label{lem:c9-commute}
+For a smooth map $c(s,t)$ and a vector field $V$ along it,
+\[
+  \frac{D}{\partial s}\frac{D}{\partial t}V-\frac{D}{\partial t}\frac{D}{\partial s}V=R\Big(\pd{c}{s},\pd{c}{t}\Big)V .
+\]
+\end{lemma}
+
+This is the definition of $R$ applied to coordinate fields, which commute; it is how curvature appears below.
+
+\subsubsection{The first variation formula}
+Let $\omega\in\Omega$, smooth on $[t_{i-1},t_i]$, and write $V_t=\dot\omega(t)$, $A_t=\frac{D}{dt}V_t$ (acceleration), and
+$\Delta_tV=V_{t^+}-V_{t^-}$ (the jump in velocity at a break point).
+
+\begin{theorem}[First variation formula; Milnor Thm.~12.2]\label{thm:c9-first-variation}
+For a variation $\bar\alpha$ of $\omega$ with variation field $W$,
+\[
+  \frac12\frac{d}{du}E(\bar\alpha_u)\Big|_{u=0}=-\sum_i\ip{W(t_i)}{\Delta_{t_i}V}-\int_0^1\ip{W}{A_t}\,dt .
+\]
+\end{theorem}
+
+\begin{proof}
+Differentiating under the integral and using Lemma~\ref{lem:c8-symmetry},
+\[
+  \frac{\partial}{\partial u}\Big\langle\pd{\bar\alpha}{t},\pd{\bar\alpha}{t}\Big\rangle=2\Big\langle\frac{D}{\partial u}\pd{\bar\alpha}{t},\pd{\bar\alpha}{t}\Big\rangle
+  =2\Big\langle\frac{D}{\partial t}\pd{\bar\alpha}{u},\pd{\bar\alpha}{t}\Big\rangle .
+\]
+On each interval, $\ip{\frac{D}{\partial t}\partial_u\bar\alpha}{\partial_t\bar\alpha}=\partial_t\ip{\partial_u\bar\alpha}{\partial_t\bar\alpha}-\ip{\partial_u\bar\alpha}{\frac{D}{\partial t}\partial_t\bar\alpha}$. Integrate,
+set $u=0$, and collect the boundary terms at the $t_i$; those at $t=0,1$ vanish because $W(0)=W(1)=0$.
+\end{proof}
+
+\begin{corollary}[Milnor Cor.~12.3]\label{cor:c9-geodesics}
+$\omega$ is a critical path of $E$ iff $\omega$ is a geodesic (in particular, smooth and unbroken).
+\end{corollary}
+
+\begin{proof}
+A geodesic has $A=0$ and no breaks. Conversely, let $\omega$ be critical. Take $W(t)=\phi(t)A_t$ with $\phi>0$ on each open
+interval $(t_{i-1},t_i)$ and $\phi(t_i)=0$: then $0=-\int\phi\abs{A}^2$, so $A\equiv0$ and each piece is a geodesic. Next take $W$
+with $W(t_i)=\Delta_{t_i}V$: then $0=-\sum\abs{\Delta_{t_i}V}^2$, so there are no breaks in velocity, and by uniqueness of geodesics the
+pieces fit into one smooth geodesic.
+\end{proof}
+
+\subsubsection{The second variation formula}
+Let $\gamma$ be a geodesic from $p$ to $q$ and $\bar\alpha(u_1,u_2,t)$ a two-parameter variation with $\partial\bar\alpha/\partial u_i=W_i$ at
+$u=0$. Write $W'=\frac{D}{dt}W$, $V=\dot\gamma$.
+
+\begin{theorem}[Second variation formula; Milnor Thm.~13.1]\label{thm:c9-second-variation}
+\[
+  \frac12\frac{\partial^2E}{\partial u_1\partial u_2}\Big|_{0}=-\sum_t\ip{W_2(t)}{\Delta_tW_1'}-\int_0^1\big\langle W_2,\,W_1''+R(W_1,V)V\big\rangle\,dt,
+\]
+where $\Delta_tW_1'$ is the jump of $W_1'$ at a break point of $W_1$. Equivalently, integrating by parts,
+\[
+  \frac12\frac{\partial^2E}{\partial u_1\partial u_2}\Big|_{0}=\int_0^1\Big(\ip{W_1'}{W_2'}-\big\langle R(W_1,V)V,W_2\big\rangle\Big)\,dt .
+\]
+\end{theorem}
+
+\begin{proof}
+Differentiate the first variation formula (for the variation in $u_2$) with respect to $u_1$ at $0$. Since $\gamma$ is a geodesic,
+$\Delta_tV=0$ and $A=0$, so the terms in which $\partial/\partial u_1$ falls on $\partial\bar\alpha/\partial u_2$ vanish. What remains is
+\[
+  -\sum_t\Big\langle W_2,\frac{D}{\partial u_1}\Delta_t\pd{\bar\alpha}{t}\Big\rangle-\int_0^1\Big\langle W_2,\frac{D}{\partial u_1}\frac{D}{\partial t}\pd{\bar\alpha}{t}\Big\rangle dt .
+\]
+By the symmetry lemma $\frac{D}{\partial u_1}\partial_t\bar\alpha=\frac{D}{\partial t}\partial_{u_1}\bar\alpha=W_1'$ at $u=0$, which gives the jump term. By
+Lemma~\ref{lem:c9-commute}, $\frac{D}{\partial u_1}\frac{D}{\partial t}\partial_t\bar\alpha=\frac{D}{\partial t}\frac{D}{\partial u_1}\partial_t\bar\alpha+R(W_1,V)V=W_1''+R(W_1,V)V$.
+\end{proof}
+
+The right side depends only on $W_1,W_2$ and is symmetric (by the second form and the curvature symmetries). So it
+defines a symmetric bilinear form $E_{**}$ on $T_\gamma\Omega$, the \emph{Hessian} of $E$ at $\gamma$:
+$E_{**}(W_1,W_2)=\partial^2E/\partial u_1\partial u_2|_0$. As in finite dimensions, the \emph{index} of $E_{**}$ is the maximal dimension of a
+subspace of $T_\gamma\Omega$ on which $E_{**}$ is negative definite, and the \emph{nullity} is the dimension of its null space. A
+priori these could be infinite; we will see they are finite.
+
+\begin{example}[Flat space]
+In $\R^n$, $\frac12E_{**}(W,W)=\int_0^1\abs{W'}^2\,dt>0$ for $W\neq0$. So every geodesic has index $0$ and nullity $0$.
+\end{example}
+
+\begin{example}[Long geodesics on the sphere]\label{ex:c9-sphere}
+Let $\gamma$ be a great-circle arc of length $L$ on the unit sphere $S^n$, parametrized on $[0,1]$ with speed $L$. For a unit
+parallel field $U\perp V$, $R(U,V)V=\abs{V}^2U=L^2U$. Take $W=\sin(\pi t)U$:
+\[
+  \frac12E_{**}(W,W)=\int_0^1\big(\pi^2\cos^2\pi t-L^2\sin^2\pi t\big)\,dt=\frac{\pi^2-L^2}{2}.
+\]
+If $L>\pi$, this is negative for each of the $n-1$ orthonormal choices of $U$, and these fields span an $(n-1)$-dimensional
+negative definite subspace. So a geodesic longer than $\pi$ has index $\ge n-1$, and in particular is not minimal: it can
+be shortened by pushing it off the great circle. The index theorem will show the index is exactly $n-1$ for
+$\pi<L<2\pi$.
+\end{example}
+
+\begin{remark}
+Curvature is what makes $E_{**}$ indefinite: the term $\int\abs{W'}^2$ is always positive, and positive sectional curvature
+along $\gamma$ makes $-\int\ip{R(W,V)V}{W}$ negative. This is the mechanism behind the Bonnet--Myers theorem
+(\S\ref{sec:c10-myers}) and, with the opposite sign, the Cartan--Hadamard theorem (\S\ref{sec:c11-cartan}).
+\end{remark}
+
+\begin{example}[Symmetry of the second variation]
+In the first form of Theorem~\ref{thm:c9-second-variation} symmetry in $W_1,W_2$ is not visible, since $W_1$ is differentiated twice
+and $W_2$ not at all. The second form makes it evident: $\ip{W_1'}{W_2'}$ is symmetric, and
+$\ip{R(W_1,V)V}{W_2}=\ip{R(W_2,V)V}{W_1}$ by the pair symmetry $\ip{R(X,Y)Z}{T}=\ip{R(Z,T)X}{Y}$ of the curvature tensor. So $E_{**}$ is a
+symmetric bilinear form on $T_\gamma\Omega$, as a Hessian should be. The integration by parts that relates the two forms is the
+analogue of the symmetry of mixed partial derivatives.
+\end{example}
+\begin{example}[The first variation of length]
+Let $\omega$ be a regular path ($\dot\omega\neq0$) and reparametrize it by arc length, which does not change $L$; then $\abs{\dot\omega}=L$ is
+constant on $[0,1]$. Differentiating $L(\bar\alpha_u)=\int\abs{\partial_t\bar\alpha}\,dt$ under the integral gives
+$\frac{dL}{du}\big|_0=\frac1L\int_0^1\ip{W'}{V}\,dt$, which is $\frac1{2L}$ times the first variation of $E$. So by
+Theorem~\ref{thm:c9-first-variation} a regular path is critical for $L$ iff its constant-speed reparametrization is a geodesic. The
+critical points of $L$ are thus the geodesics up to reparametrization, each lying in an infinite-dimensional family, which is why we
+work with $E$.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{Jacobi fields, conjugate points, and degeneracy of the Hessian}{Milnor \S14}
+\label{sec:c9-jacobi}
+
+The null space of $E_{**}$ consists of the solutions of a linear ODE, the Jacobi equation. Its solutions describe how
+nearby geodesics spread apart, and $E_{**}$ is degenerate exactly when the endpoints are \emph{conjugate}, the analogue
+of focal points in Chapter~\ref{ch:generic}.
+
+\subsubsection{Jacobi fields}
+\begin{definition}
+A vector field $J$ along a geodesic $\gamma$ with $V=\dot\gamma$ is a \emph{Jacobi field} if
+\[
+  J''+R(J,V)V=0,\qquad J'=\frac{D}{dt}J .
+\]
+\end{definition}
+
+In a parallel orthonormal frame along $\gamma$, this is a linear system of second-order ODEs. So a Jacobi field is determined by
+$J(0)$ and $J'(0)$, which may be chosen freely: the Jacobi fields along $\gamma$ form a $2n$-dimensional vector space.
+
+Two families are always present: $J=V$ and $J=tV$ (since $V'=0$ and $R(V,V)=0$). More generally, every Jacobi field splits as
+$J=(a+bt)V+J^\perp$ with $J^\perp$ a Jacobi field perpendicular to $V$, since $\ip{J}{V}''=\ip{J''}{V}=-\ip{R(J,V)V}{V}=0$.
+
+\begin{proposition}[Jacobi fields from geodesic variations]\label{prop:c9-geodesic-variation}
+If $\bar\alpha(u,t)$ is a variation of $\gamma$ through geodesics (each $t\mapsto\bar\alpha(u,t)$ a geodesic), then
+$J=\partial\bar\alpha/\partial u|_{u=0}$ is a Jacobi field. Conversely, on a complete manifold every Jacobi field arises this way.
+\end{proposition}
+
+\begin{proof}
+$0=\frac{D}{\partial u}\frac{D}{\partial t}\partial_t\bar\alpha=\frac{D}{\partial t}\frac{D}{\partial u}\partial_t\bar\alpha+R(\partial_u\bar\alpha,\partial_t\bar\alpha)\partial_t\bar\alpha
+=\frac{D}{\partial t}\frac{D}{\partial t}\partial_u\bar\alpha+R(\partial_u\bar\alpha,\partial_t\bar\alpha)\partial_t\bar\alpha$, by Lemma~\ref{lem:c9-commute} and the symmetry lemma.
+At $u=0$ this is the Jacobi equation. For the converse, given $J(0)=v$ and $J'(0)=w$, take a curve $\beta$ with $\beta'(0)=v$, parallel
+fields $X(u),Y(u)$ along $\beta$ with $X(0)=V(0)$, $Y(0)=w$, and the geodesic variation $\bar\alpha(u,t)=\exp_{\beta(u)}\big(t(X(u)+uY(u))\big)$.
+\end{proof}
+
+\subsubsection{Conjugate points}
+\begin{definition}
+Points $\gamma(a),\gamma(b)$, $a\neq b$, are \emph{conjugate along $\gamma$} if there is a nonzero Jacobi field vanishing at $t=a$ and
+$t=b$. The \emph{multiplicity} of the conjugate pair is the dimension of the space of such Jacobi fields.
+\end{definition}
+
+The Jacobi fields vanishing at $a$ form an $n$-dimensional space containing $(t-a)V$, which vanishes nowhere else. So the
+multiplicity is at most $n-1$.
+
+\begin{proposition}\label{prop:c9-exp}
+Let $\gamma(t)=\exp_p(tv)$. For $w\in T_pM$, $J(t)=d(\exp_p)_{tv}(tw)$ is the Jacobi field along $\gamma$ with $J(0)=0$, $J'(0)=w$. Hence
+$\exp_p(v)$ is conjugate to $p$ along $\gamma$ iff $v$ is a critical point of $\exp_p$, and the multiplicity is the nullity of
+$d(\exp_p)_v$.
+\end{proposition}
+
+\begin{proof}
+$J$ is the variation field of the geodesic variation $(u,t)\mapsto\exp_p(t(v+uw))$, so it is Jacobi, with $J(0)=0$ and
+$J'(0)=\frac{D}{dt}\big(t\,d(\exp_p)_{tv}(w)\big)|_{t=0}=w$. Every Jacobi field with $J(0)=0$ is of this form, and $J(1)=d(\exp_p)_v(w)$
+vanishes iff $w\in\ker d(\exp_p)_v$.
+\end{proof}
+
+So conjugate points are where the exponential map fails to be a local diffeomorphism: geodesics from $p$ ``refocus''.
+This is the Riemannian version of Lemma~\ref{lem:c6-focal}.
+
+\begin{example}[Constant curvature]\label{ex:c9-constant}
+Let $\gamma$ have unit speed in a space of constant curvature $K$, and let $U$ be a parallel unit field perpendicular to $\gamma$.
+Then $R(U,V)V=KU$, and the Jacobi fields vanishing at $0$ and perpendicular to $\gamma$ are $J=\operatorname{sn}_K(t)U$ with
+\[
+  \operatorname{sn}_K(t)=\begin{cases}\sin(\sqrt Kt)/\sqrt K & K>0,\\ t&K=0,\\ \sinh(\sqrt{-K}t)/\sqrt{-K}&K<0.\end{cases}
+\]
+For $K>0$, the points $\gamma(k\pi/\sqrt K)$, $k=1,2,\dots$, are conjugate to $\gamma(0)$ with multiplicity $n-1$: on the unit sphere, the
+antipodal point and then the starting point again. For $K\le0$ there are no conjugate points.
+\end{example}
+
+\begin{proposition}\label{prop:c9-nonpositive}
+If all sectional curvatures are $\le0$, no two points are conjugate along any geodesic.
+\end{proposition}
+
+\begin{proof}
+For a Jacobi field $J$, $\frac12\frac{d^2}{dt^2}\abs{J}^2=\abs{J'}^2+\ip{J''}{J}=\abs{J'}^2-\ip{R(J,V)V}{J}\ge0$. So $\abs{J}^2$ is convex;
+if it vanishes at $a$ and $b$ it vanishes on $[a,b]$, and then $J\equiv0$.
+\end{proof}
+
+\subsubsection{The null space of the Hessian}
+\begin{theorem}[Milnor Thm.~14.1]\label{thm:c9-nullspace}
+Let $\gamma\in\Omega(M;p,q)$ be a geodesic. A field $W\in T_\gamma\Omega$ lies in the null space of $E_{**}$ iff $W$ is a Jacobi field.
+Hence $E_{**}$ is degenerate iff $p$ and $q$ are conjugate along $\gamma$, and its nullity equals the multiplicity.
+\end{theorem}
+
+\begin{proof}
+If $W_1$ is Jacobi (smooth, vanishing at the ends), the second variation formula gives $E_{**}(W_1,W_2)=0$ for all $W_2$.
+Conversely, suppose $W_1$ is in the null space, smooth on each $[t_{i-1},t_i]$. Let $\phi$ be positive on each open interval and
+zero at the $t_i$, and take $W_2=\phi(t)\big(W_1''+R(W_1,V)V\big)$. Then
+$0=\frac12E_{**}(W_1,W_2)=-\int\phi\,\abs{W_1''+R(W_1,V)V}^2$, so $W_1$ is Jacobi on each interval. Next take $W_2$ with
+$W_2(t_i)=\Delta_{t_i}W_1'$: then $0=-\sum\abs{\Delta_{t_i}W_1'}^2$, so $W_1'$ has no jumps. Since $W_1$ and $W_1'$ are continuous at each
+$t_i$, uniqueness for the Jacobi equation shows the pieces form one smooth Jacobi field.
+\end{proof}
+
+\begin{example}
+On the unit sphere, a great-circle arc from $p$ to $-p$ (length $\pi$) has nullity $n-1$: the Jacobi fields $\sin(\pi t)U$ (in
+the $[0,1]$ parametrization). This degeneracy reflects the $(n-1)$-sphere of minimal geodesics from $p$ to $-p$: the
+critical points of $E$ are not isolated. Such ``nondegenerate critical manifolds'' reappear in the Bott periodicity
+theorem.
+\end{example}
+
+\begin{example}[Normal Jacobi fields stay normal]
+If $J$ is a Jacobi field, then $f(t)=\ip{J}{V}$ satisfies $f''=\ip{J''}{V}=-\ip{R(J,V)V}{V}=0$ by skew-symmetry of $\ip{R(\cdot,\cdot)V}{V}$ in
+the last two slots. So $f$ is linear, $f(t)=f(a)+(t-a)\ip{J'(a)}{V}$. If $J(a)=0$ and $J'(a)\perp V$, then $f\equiv0$ and $J\perp V$ everywhere. The
+tangential Jacobi fields are exactly $(\alpha+\beta t)V$, so all the interesting Jacobi fields are normal.
+\end{example}
+\begin{example}[No conjugate points on the flat torus]
+On the flat torus $R=0$, so Jacobi fields satisfy $J''=0$; in a parallel frame $J(t)=A+tB$. If $J(0)=0$ and $J(1)=0$ then $A=B=0$. Hence no
+two points are conjugate along any geodesic, and every geodesic has index $0$. Nevertheless there are infinitely many geodesics
+between any two points: the images of the segments from $\tilde p$ to $\tilde q+2\pi(m,n)$ in $\R^2$. They are the critical points of $E$, one
+in each path component of $\Omega(T^2;p,q)$.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{The Morse index theorem}{Milnor \S15}
+\label{sec:c9-index}
+
+We now prove the central result of Part III of Milnor: the index of a geodesic, as a critical point of the energy, is the
+number of conjugate points along it. In particular it is finite, which is not obvious since $T_\gamma\Omega$ is
+infinite-dimensional.
+
+\begin{theorem}[Morse index theorem; Milnor Thm.~15.1]\label{thm:c9-index}
+The index $\lambda$ of $E_{**}$ at a geodesic $\gamma\colon[0,1]\to M$ from $p$ to $q$ equals the number of points $\gamma(t)$, $0<t<1$, that are
+conjugate to $p$ along $\gamma$, each counted with its multiplicity. This number is finite.
+\end{theorem}
+
+\subsubsection{Reduction to finite dimensions}
+Choose a subdivision $0=t_0<t_1<\dots<t_k=1$ so fine that each $\gamma|_{[t_{i-1},t_i]}$ lies in a uniformly normal neighbourhood
+(Theorem~\ref{thm:c8-uniform}). Then each segment is the unique minimal geodesic between its endpoints, and contains no pair of
+conjugate points. Define
+\begin{align*}
+  T_\gamma\Omega(t_0,\dots,t_k)&=\{W\in T_\gamma\Omega:\ W|_{[t_{i-1},t_i]}\text{ is a Jacobi field for each }i\},\\
+  T'&=\{W\in T_\gamma\Omega:\ W(t_i)=0\text{ for all }i\}.
+\end{align*}
+A ``broken Jacobi field'' in the first space is determined by its values $W(t_1),\dots,W(t_{k-1})$, which may be prescribed
+arbitrarily: on each segment there is a unique Jacobi field with given endpoint values, because the linear map
+$J\mapsto(J(t_{i-1}),J(t_i))$ is injective (no conjugate points) between spaces of the same dimension $2n$. So
+$T_\gamma\Omega(t_0,\dots,t_k)\cong\bigoplus_{i=1}^{k-1}T_{\gamma(t_i)}M$ is finite-dimensional.
+
+\begin{lemma}[Milnor Lemma 15.3]\label{lem:c9-split}
+$T_\gamma\Omega=T_\gamma\Omega(t_0,\dots,t_k)\oplus T'$; the two summands are orthogonal for $E_{**}$; and $E_{**}$ is positive definite on $T'$.
+\end{lemma}
+
+\begin{proof}
+Given $W$, let $W_1$ be the broken Jacobi field with $W_1(t_i)=W(t_i)$; then $W-W_1\in T'$, and the sum is direct since a broken
+Jacobi field vanishing at all $t_i$ vanishes identically. For $W_1$ broken Jacobi and $W_2\in T'$, the second variation formula
+gives $\frac12E_{**}(W_1,W_2)=-\sum\ip{W_2(t_i)}{\Delta_{t_i}W_1'}-0=0$. Finally, $W\in T'$ is a sum of fields supported on single
+segments and vanishing at their ends. On a segment the geodesic is the unique minimum of energy among nearby paths with the
+same endpoints (Lemma~\ref{lem:c8-energy-min}), so $E_{**}(W,W)\ge0$. If $E_{**}(W,W)=0$ for some $W\in T'$, then $W$ is in the null
+space of $E_{**}|_{T'}$ (a positive semidefinite form vanishing on a vector has it in its null space), hence by orthogonality
+in the null space of $E_{**}$, hence a Jacobi field (Theorem~\ref{thm:c9-nullspace}). As it vanishes at all $t_i$, $W=0$.
+\end{proof}
+
+\begin{corollary}
+The index (resp.\ nullity) of $E_{**}$ equals the index (resp.\ nullity) of its restriction to the finite-dimensional space
+$T_\gamma\Omega(t_0,\dots,t_k)$. In particular both are finite.
+\end{corollary}
+
+\subsubsection{Proof of the index theorem}
+For $0<\tau\le1$ let $\gamma_\tau=\gamma|_{[0,\tau]}$, a geodesic from $p$ to $\gamma(\tau)$, and let $\lambda(\tau)$ be the index of the Hessian $E^\tau_{**}$
+of the energy on $\Omega(M;p,\gamma(\tau))$ at $\gamma_\tau$. Let $\nu(\tau)$ be its nullity, which by Theorem~\ref{thm:c9-nullspace} is the multiplicity of
+$\gamma(\tau)$ as a conjugate point of $p$ (zero if not conjugate). We prove four assertions.
+
+\emph{(1) $\lambda$ is nondecreasing.} If $\tau<\tau'$, a negative definite space of fields along $\gamma_\tau$ vanishing at the ends,
+extended by zero, is negative definite for $E^{\tau'}_{**}$ (the integrand vanishes on $[\tau,\tau']$).
+
+\emph{(2) $\lambda(\tau)=0$ for small $\tau$.} For small $\tau$, $\gamma_\tau$ lies in a uniformly normal neighbourhood and Lemma~\ref{lem:c9-split}
+with the trivial subdivision shows $E^\tau_{**}$ is positive definite.
+
+For (3) and (4), fix $\tau$ and a subdivision as above with $t_{i-1}<\tau<t_i$. For $\tau'$ near $\tau$, use the subdivision
+$t_0<\dots<t_{i-1}<\tau'$ of $[0,\tau']$. The broken Jacobi fields are then parametrized by the fixed space
+$\Sigma=T_{\gamma(t_1)}M\oplus\dots\oplus T_{\gamma(t_{i-1})}M$, and $E^{\tau'}_{**}$ restricts to a quadratic form $H_{\tau'}$ on $\Sigma$ depending
+continuously on $\tau'$, with index $\lambda(\tau')$ and nullity $\nu(\tau')$. For continuous families of quadratic forms, the index is
+lower semicontinuous and index plus nullity is upper semicontinuous (negative definite and positive definite subspaces
+persist under small perturbation). So for $\tau'$ near $\tau$,
+\[
+  \lambda(\tau)\le\lambda(\tau')\le\lambda(\tau)+\nu(\tau).
+\]
+
+\emph{(3) $\lambda(\tau-\eps)=\lambda(\tau)$ for small $\eps>0$.} Combine the left inequality with (1).
+
+\emph{(4) $\lambda(\tau+\eps)=\lambda(\tau)+\nu(\tau)$ for small $\eps>0$.} It remains to show $\ge$. Let $W_1,\dots,W_\lambda$ span a negative
+definite space for $E^\tau_{**}$, and let $J_1,\dots,J_\nu$ be a basis of the Jacobi fields along $\gamma_\tau$ vanishing at $0$ and $\tau$.
+The vectors $J_h'(\tau)$ are linearly independent (a Jacobi field with $J(\tau)=J'(\tau)=0$ vanishes). Extend all these fields
+by zero to $[0,\tau+\eps]$, and choose fields $X_1,\dots,X_\nu$ along $\gamma_{\tau+\eps}$, vanishing at the ends, with
+$\ip{X_k(\tau)}{J_h'(\tau)}=\delta_{hk}$. By the second variation formula, for any $Y$ along $\gamma_{\tau+\eps}$ vanishing at the ends,
+$\frac12E^{\tau+\eps}_{**}(J_h,Y)=\ip{Y(\tau)}{J_h'(\tau)}$ (the only contribution is the jump of $J_h'$ at $\tau$). Hence
+$E_{**}(J_h,J_k)=0$, $E_{**}(J_h,W_i)=0$ and $\frac12E_{**}(J_h,X_k)=\delta_{hk}$. For $c>0$, the matrix of $\frac12E^{\tau+\eps}_{**}$ on
+$W_1,\dots,W_\lambda,\ c^{-1}J_1-cX_1,\dots,c^{-1}J_\nu-cX_\nu$ is
+\[
+  \begin{pmatrix}A & O(c)\\ O(c) & -2I+O(c^2)\end{pmatrix},\qquad A\text{ negative definite},
+\]
+which is negative definite for small $c$. So $\lambda(\tau+\eps)\ge\lambda+\nu$.
+
+\emph{Conclusion.} By (1)--(4), $\lambda$ is a step function, continuous from the left, jumping by $\nu(\tau)$ exactly at the conjugate
+points. Since $\lambda(1)<\infty$ there are finitely many jumps in $(0,1)$, and $\lambda(1)=\lambda(1^-)=\sum_{0<\tau<1}\nu(\tau)$. \qed
+
+\subsubsection{Consequences and examples}
+\begin{corollary}
+A geodesic segment contains only finitely many points conjugate to its initial point. A geodesic that passes a
+conjugate point in its interior is not minimizing, even locally in $\Omega$ (its index is positive).
+\end{corollary}
+
+\begin{example}
+On the unit sphere $S^n$, a great-circle arc of length $L$ passes the conjugate points at distances $\pi,2\pi,\dots$ from its
+start, each of multiplicity $n-1$. So its index is $(n-1)\cdot\#\{k\ge1:k\pi<L\}$, confirming Example~\ref{ex:c9-sphere}. If $M$ has
+sectional curvature $\le0$, every geodesic has index $0$ (Proposition~\ref{prop:c9-nonpositive}).
+\end{example}
+
+\begin{remark}
+The theorem generalizes to geodesics from a submanifold $P$ to a point, where conjugate points are replaced by
+\emph{focal points} of $P$; for $P$ a submanifold of $\R^n$ and paths of the form ``straight segment from $P$ to $e$'', this is
+exactly Lemma~\ref{lem:c6-index}. In this sense Chapter~\ref{ch:generic} and Chapter~\ref{ch:jacobi} prove the same theorem.
+\end{remark}
+
+\begin{example}[Indices of geodesics on a sphere]
+Let $p,q$ lie on a sphere $S^n$ of radius $r$, with $q\neq\pm p$, and $d=d(p,q)\in(0,\pi r)$. The geodesics from $p$ to $q$ run around the
+great circle through $p$ and $q$, in either direction, with lengths $d,\,2\pi r-d,\,2\pi r+d,\,4\pi r-d,\dots$, none of them a multiple of
+$\pi r$. By Example~\ref{ex:c9-constant}, conjugate points occur at distances $\pi r,2\pi r,\dots$ along each geodesic, with
+multiplicity $n-1$. By the index theorem the $k$-th geodesic in this list ($k=0,1,2,\dots$) has $k$ conjugate points in its interior,
+so its index is $k(n-1)$. These are the indices $0,n-1,2(n-1),\dots$ promised in \S\ref{sec:c8-path}.
+\end{example}
+\begin{example}[Positive curvature forces index]\label{ex:c9-positive}
+Let $M$ have sectional curvature $\ge\kappa>0$, and let $\gamma$ be a geodesic of length $L>\pi/\sqrt\kappa$, parametrized on $[0,1]$ with
+$\abs V=L$. For a parallel field $P$ along $\gamma$ perpendicular to $V$, set $W=\sin(\pi t)P$. By the second form of the second variation
+formula and $\ip{R(P,V)V}{P}\ge\kappa L^2\abs P^2$,
+\[
+  \tfrac12E_{**}(W,W)\le\abs P^2\int_0^1\big(\pi^2\cos^2\pi t-\kappa L^2\sin^2\pi t\big)\,dt=\tfrac12\abs P^2\big(\pi^2-\kappa L^2\big)<0 .
+\]
+This holds for every nonzero $P$ in the $(n-1)$-dimensional space of parallel normal fields, so $E_{**}$ is negative definite on the
+$(n-1)$-dimensional space of fields $\sin(\pi t)P$, and the index of $\gamma$ is at least $n-1$. This is the key step in
+\S\ref{sec:c10-myers}, where the hypothesis is weakened to a bound on Ricci curvature.
+\end{example}

@@ -1,0 +1,395 @@
+%% ==================================================================
+%%  Chapter 3: Gradient flows and sublevel sets
+%% ==================================================================
+
+%% ------------------------------------------------------------------
+\chap{Gradient flows and sublevel sets}\label{ch:flows}
+
+\talk{Gradient vector fields and flows}{Milnor \S2 (Lemma 2.4), \S3}
+\label{sec:c3-flows}
+
+The two main theorems compare sublevel sets $M^a$ and $M^b$. The tool for moving one onto the other is the flow of
+a vector field built from the gradient of $f$. This section sets up flows, proves that compactly supported vector
+fields can be integrated for all time, and records the basic properties of gradient flows.
+
+\subsubsection{Integral curves and one-parameter groups}
+Let $X$ be a smooth vector field on $M$. An \emph{integral curve} is a curve $\gamma$ with
+$\dot\gamma(t)=X_{\gamma(t)}$. In coordinates this is an autonomous system of ODEs $\dot x=X(x)$, so the standard
+theorems apply:
+
+\begin{theorem}[Existence, uniqueness, smooth dependence]\label{thm:c3-ode}
+For every $q\in M$ there are a neighbourhood $U$ of $q$, an $\eps>0$ and a smooth map
+$\varphi\colon(-\eps,\eps)\times U\to M$ such that $t\mapsto\varphi_t(x)$ is the unique integral curve through $x$ at
+$t=0$. Moreover $\varphi_{s+t}=\varphi_s\circ\varphi_t$ whenever both sides are defined.
+\end{theorem}
+
+\begin{definition}
+A \emph{one-parameter group of diffeomorphisms} is a smooth map $\varphi\colon\R\times M\to M$ with each
+$\varphi_t$ a diffeomorphism, $\varphi_0=\id$ and $\varphi_{s+t}=\varphi_s\circ\varphi_t$. It \emph{generates} the
+vector field $X_q=\frac{d}{dt}\big|_{t=0}\varphi_t(q)$, and then every $t\mapsto\varphi_t(q)$ is an integral curve of
+$X$.
+\end{definition}
+
+Not every vector field generates a one-parameter group: $X=x^2\,\partial_x$ on $\R$ has integral curves
+$x(t)=x_0/(1-tx_0)$ escaping to infinity in finite time. Compact support rules this out.
+
+\begin{lemma}[Milnor Lemma 2.4]\label{lem:c3-compact-support}
+A smooth vector field which vanishes outside a compact set $K\subset M$ generates a unique one-parameter group of
+diffeomorphisms of $M$. In particular every vector field on a compact manifold does.
+\end{lemma}
+
+\begin{proof}
+Cover $K$ by finitely many neighbourhoods $U$ as in Theorem~\ref{thm:c3-ode} and let $\eps_0>0$ be the smallest of
+the corresponding $\eps$'s. For $\abs{t}<\eps_0$ the local flows are defined near $K$ and agree on overlaps by
+uniqueness; outside $K$ set $\varphi_t(q)=q$ (the constant curve is an integral curve where $X=0$). This gives a
+smooth $\varphi_t$ for $\abs{t}<\eps_0$ with $\varphi_s\varphi_t=\varphi_{s+t}$ when $\abs{s},\abs{t},\abs{s+t}<\eps_0$.
+For general $t$ write $t=k(\eps_0/2)+r$ with $k\in\Z$ and $\abs{r}<\eps_0/2$ and set
+$\varphi_t=(\varphi_{\pm\eps_0/2})^{\abs{k}}\circ\varphi_r$. This is well defined and a one-parameter group; each
+$\varphi_t$ is a diffeomorphism with inverse $\varphi_{-t}$. Uniqueness follows from uniqueness of integral curves.
+\end{proof}
+
+\subsubsection{Gradient flows}
+Fix a Riemannian metric on $M$ (Chapter~\ref{ch:prelim}). Along any curve,
+\[
+  \frac{d}{dt}f(\gamma(t))=df(\dot\gamma)=\ip{\grad f}{\dot\gamma}.
+\]
+So along an integral curve of $-\grad f$ we have $\frac{d}{dt}f(\gamma)=-\abs{\grad f}^2\le0$, with equality only at
+critical points: \emph{$f$ strictly decreases along non-constant flow lines of $-\grad f$}. A consequence is that
+a flow line can never return to its starting point, so there are no periodic orbits.
+
+\begin{example}\label{ex:c3-flows}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item On $\R^n$ with the Euclidean metric and $f=Q_\lambda=-\abs{x}^2+\abs{y}^2$, $-\grad f=(2x,-2y)$, so the flow is
+        linear: $\varphi_t(x,y)=(e^{2t}x,\,e^{-2t}y)$. Points with $y=0$ flow out of the critical point, points with
+        $x=0$ flow into it, and the others follow the hyperbolas $\abs{x}\abs{y}=\text{const}$.
+  \item The height $h(x)=x_{n+1}$ on the round $S^n$: $\grad h$ is the tangential part of $e_{n+1}$, namely
+        $e_{n+1}-x_{n+1}x$. Flow lines of $-\grad h$ are meridians running from the north to the south pole.
+\end{enumerate}
+\end{example}
+
+\begin{proposition}\label{prop:c3-limits}
+Let $M$ be compact, $f$ Morse, and $\gamma\colon\R\to M$ a flow line of $-\grad f$. Then the limits
+$\gamma(\pm\infty)=\lim_{t\to\pm\infty}\gamma(t)$ exist and are critical points of $f$, with $f(\gamma(-\infty))>f(\gamma(+\infty))$ unless
+$\gamma$ is constant.
+\end{proposition}
+
+\begin{proof}
+Since $f$ is bounded and $\frac{d}{dt}f(\gamma)=-\abs{\grad f}^2$,
+\[
+  \int_{-\infty}^{\infty}\abs{\grad f(\gamma(t))}^2\,dt\le\max_M f-\min_M f<\infty .
+\]
+Hence there are $t_k\to\infty$ with $\grad f(\gamma(t_k))\to0$; by compactness a subsequence of $\gamma(t_k)$
+converges to some $z$, which is critical. The set $\omega(\gamma)$ of all such accumulation points as
+$t\to\infty$ is connected (a standard fact for limit sets of curves in a compact space), and it consists of
+critical points: if $z\in\omega(\gamma)$ were regular, the flow line would pass near $z$ infinitely often, each
+time losing a fixed amount of $f$, contradicting boundedness. Critical points are isolated, so the connected set
+$\omega(\gamma)$ is a single point. The same argument applies as $t\to-\infty$.
+\end{proof}
+
+\subsubsection{Index and linearization}
+At a critical point $p$ the linearization of the vector field $-\grad f$ is the linear map
+$A\colon T_pM\to T_pM$ with $\ip{Av}{w}=-f_{**}(v,w)$; it is self-adjoint, so it has real eigenvalues, and it is
+invertible iff $p$ is nondegenerate. The index $\lambda$ is the number of \emph{positive} eigenvalues of $A$,
+i.e.\ the number of independent directions in which the downward flow moves \emph{away} from $p$. In the model of
+Example~\ref{ex:c3-flows}(a) these are the $x$-directions. This dynamical description of the index is the starting
+point for stable and unstable manifolds (\S\ref{sec:c6-stable}).
+
+\subsubsection{Normalized gradient fields}
+Away from critical points we can rescale $\grad f$ so that $f$ changes at unit speed. If
+$\abs{\grad f}\neq0$ on a set $U$, the field $X=\grad f/\abs{\grad f}^2$ satisfies $Xf=1$ on $U$, so its flow
+$\varphi_t$ satisfies
+\[
+  f(\varphi_t(q))=f(q)+t
+\]
+as long as the curve stays in $U$. The flow of $X$ therefore carries level sets to level sets:
+$\varphi_t(f^{-1}(a))=f^{-1}(a+t)$. To get a globally defined flow we cut $X$ off with a bump function so that it
+has compact support; this is exactly the construction in the next section.
+
+\begin{remark}[Gradient-like vector fields]
+Only two properties of $-\grad f$ will really be used: $Xf<0$ away from the critical points, and near each
+critical point $X$ is the standard linear field $(2x,-2y)$ in Morse coordinates. A vector field with these
+properties is called \emph{gradient-like}~\cite[\S3]{MilnorHcob}. Every gradient-like field is the negative
+gradient of $f$ for some metric, and they are more flexible to construct by hand.
+\end{remark}
+
+\begin{example}[Flows preserve sublevel sets]
+Along a flow line of $-\grad f$, $\frac{d}{dt}f(\varphi_t(x))=-\abs{\grad f}^2\le0$, so $f$ is non-increasing and $\varphi_t(M^a)\subset M^a$ for
+$t\ge0$. For the height function on $S^n$ in Example~\ref{ex:c3-flows}(b), $-\grad h=x_{n+1}x-e_{n+1}$ lies in the plane spanned by
+$x$ and $e_{n+1}$, so each meridian (a half great circle from the north to the south pole) is invariant, and the flow lines are the
+open meridians. Writing $x_{n+1}=\cos\theta$ with $\theta$ the angle from the north pole, the speed along the meridian is
+$\abs{\grad h}=\sin\theta$ and $h$ decreases, so $\dot\theta=\sin\theta$, i.e.\ $\tan(\theta/2)=Ce^t$. The flow line comes out of the north pole as $t\to-\infty$ and converges
+exponentially to the south pole as $t\to+\infty$, reaching neither in finite time.
+\end{example}
+\begin{example}[Local minima attract nearby flow lines]
+Let $p$ be a nondegenerate critical point and fix any metric. If $p$ is a local minimum, the Morse lemma shows that for small
+$\eps>0$ the component $U_\eps$ of $M^{f(p)+\eps}$ containing $p$ is a small closed ball containing no other critical point. It is
+invariant under the flow for $t\ge0$, and the argument of Proposition~\ref{prop:c3-limits} applied inside the compact set $U_\eps$ shows
+that every flow line starting in $U_\eps$ converges to a critical point in $U_\eps$, i.e.\ to $p$. Conversely, if $p$ is not a local
+minimum (index $\ge1$), there are points $x$ arbitrarily close to $p$ with $f(x)<f(p)$. Since $f$ decreases along flow lines, the
+flow line of $x$ stays in $\{f<f(p)\}$ and cannot converge to $p$.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{The no critical values theorem}{Milnor \S3, Theorem 3.1; Reeb's theorem, Milnor \S4}
+\label{sec:c3-no-crit}
+
+This section proves the first fundamental theorem: the topology of the sublevel sets $M^a$ can change only at
+critical values. As an immediate application we prove Reeb's theorem, which characterizes spheres by the number of
+critical points.
+
+\begin{theorem}[Milnor Theorem 3.1]\label{thm:c3-no-crit}
+Let $f\colon M\to\R$ be smooth and $a<b$. Suppose $f^{-1}[a,b]$ is compact and contains no critical points of $f$.
+Then $M^a$ is diffeomorphic to $M^b$. Furthermore $M^a$ is a deformation retract of $M^b$, so the inclusion
+$M^a\hookrightarrow M^b$ is a homotopy equivalence.
+\end{theorem}
+
+\begin{proof}
+Choose a Riemannian metric. Let $\rho\colon M\to\R$ be a smooth function with compact support such that
+\[
+  \rho=\frac1{\abs{\grad f}^2}\ \text{on } f^{-1}[a,b].
+\]
+To build $\rho$, note $1/\abs{\grad f}^2$ is smooth on a neighbourhood $V$ of the compact set $f^{-1}[a,b]$ (where
+$\grad f\neq0$), take a compactly supported bump function $\chi\colon M\to[0,1]$ with $\operatorname{supp}\chi\subset V$
+and $\chi=1$ on $f^{-1}[a,b]$, and set $\rho=\chi/\abs{\grad f}^2$ on $V$, $\rho=0$ elsewhere.
+
+The vector field $X=\rho\,\grad f$ has compact support, so by Lemma~\ref{lem:c3-compact-support} it generates a
+one-parameter group $\varphi_t$. For $q\in M$ the function $t\mapsto f(\varphi_t(q))$ satisfies
+\[
+  \frac{d}{dt}f(\varphi_t(q))=\ip{\grad f}{X}=\rho\abs{\grad f}^2,
+\]
+which equals $1$ whenever $\varphi_t(q)\in f^{-1}[a,b]$, and is $\ge0$ everywhere. Hence:
+\begin{itemize}
+  \item if $f(q)=a$ then $f(\varphi_t(q))=a+t$ for $0\le t\le b-a$, so $\varphi_{b-a}$ maps $f^{-1}(a)$ onto
+        $f^{-1}(b)$;
+  \item $\varphi_{b-a}$ maps $M^a$ diffeomorphically onto $M^b$ (it carries points with $f\le a$ to points with
+        $f\le b$, and its inverse $\varphi_{a-b}$ does the reverse).
+\end{itemize}
+For the deformation retraction define $r_t\colon M^b\to M^b$, $0\le t\le1$, by
+\[
+  r_t(q)=
+  \begin{cases}
+    q & f(q)\le a,\\
+    \varphi_{t(a-f(q))}(q) & a\le f(q)\le b.
+  \end{cases}
+\]
+The two formulas agree when $f(q)=a$. Then $r_0=\id$, $r_t$ fixes $M^a$, and $r_1$ maps $M^b$ into $M^a$ because
+$f(\varphi_{a-f(q)}(q))=a$. So $M^a$ is a deformation retract of $M^b$.
+\end{proof}
+
+\begin{remark}[The compactness hypothesis]
+Compactness of $f^{-1}[a,b]$ cannot be dropped. Let $M=\R^2\setminus\{0\}$ and $f(x,y)=y$. There are no critical
+points, but $M^{-1}$ is a half-plane (contractible) while $M^{1}$ is a half-plane with a puncture, which is not
+contractible. The flow lines of $X$ simply run into the puncture. In infinite dimensions, the substitute for
+compactness is the \emph{Palais--Smale condition}: every sequence with $f$ bounded and $\abs{\grad f}\to0$ has a
+convergent subsequence. It plays the role of compactness for the energy on path space.
+\end{remark}
+
+\begin{corollary}\label{cor:c3-product}
+Under the hypotheses of Theorem~\ref{thm:c3-no-crit}, $f^{-1}[a,b]\cong f^{-1}(a)\times[a,b]$ by a diffeomorphism
+carrying $f$ to the projection onto $[a,b]$. In particular all levels $f^{-1}(c)$, $a\le c\le b$, are diffeomorphic.
+\end{corollary}
+
+\begin{proof}
+The map $f^{-1}(a)\times[a,b]\to f^{-1}[a,b]$, $(q,s)\mapsto\varphi_{s-a}(q)$, is a diffeomorphism whose inverse is
+$x\mapsto(\varphi_{a-f(x)}(x),f(x))$.
+\end{proof}
+
+\subsubsection{Ehresmann's fibration theorem}
+The proof of Theorem~\ref{thm:c3-no-crit} lifts the vector field $\partial/\partial t$ on $[a,b]$ to a vector field on $M$ whose flow
+moves level sets to level sets. Lifting several coordinate fields at once gives a parametric version, which reappears in
+the fibrations of \S\ref{sec:c12-homotopy}.
+
+\begin{theorem}[Ehresmann]\label{thm:c3-ehresmann}
+Let $\pi\colon E\to B$ be a proper surjective submersion, with $B$ connected. Then $\pi$ is a locally trivial fibre bundle: every
+$b\in B$ has a neighbourhood $U$ with a diffeomorphism $\pi^{-1}(U)\cong\pi^{-1}(b)\times U$ commuting with the projections to $U$.
+\end{theorem}
+
+\begin{proof}
+The question is local, so take $U$ a coordinate ball centred at $b$ with coordinates $x_1,\dots,x_k$. Because $d\pi$ is onto at
+each point, there are vector fields $X_i$ on $\pi^{-1}(U)$ with $d\pi(X_i)=\partial/\partial x_i$: lift locally using a splitting of
+$d\pi$, and patch the local lifts with a partition of unity (the condition $d\pi(X_i)=\partial/\partial x_i$ is preserved by convex
+combinations). An integral curve of $X_i$ projects to a straight line in $U$; by properness it cannot leave every compact set
+in finite time while its projection stays in a compact subset of $U$, so the flows $\varphi^i_s$ exist for as long as the
+straight lines stay in $U$. Shrinking $U$ to a cube, the map
+\[
+  \pi^{-1}(b)\times U\to\pi^{-1}(U),\qquad (y,x)\mapsto\varphi^1_{x_1}\circ\dots\circ\varphi^k_{x_k}(y)
+\]
+is smooth, commutes with the projections, and has a smooth inverse built from the reverse flows. Since $B$ is connected, all
+fibres are diffeomorphic.
+\end{proof}
+
+Corollary~\ref{cor:c3-product} is essentially the case $B=(a',b')\supset[a,b]$ and $E=f^{-1}(a',b')$. For example, the height function on the
+upright torus (Figure~\ref{fig:torus}) restricts to a trivial bundle with fibre one circle between the levels of $p$ and $q$, and
+with fibre two circles between the levels of $q$ and $r$.
+
+\subsubsection{Reeb's theorem}
+\begin{theorem}[Reeb; Milnor Theorem 4.1]\label{thm:c3-reeb}
+If $M$ is a compact $n$-manifold and $f\colon M\to\R$ has exactly two critical points, both nondegenerate, then $M$
+is homeomorphic to $S^n$.
+\end{theorem}
+
+\begin{proof}
+The two critical points must be the minimum $p$ and the maximum $q$ of $f$; normalize $f(p)=0$, $f(q)=1$. By the
+Morse lemma, $p$ has index $0$ and there are coordinates near $p$ with $f=u_1^2+\dots+u_n^2$. Choose $\eps>0$ so
+small that the closed ball $\{\sum u_i^2\le\eps\}$ lies in the chart; since $f$ is bounded below by a positive constant
+outside the chart (compactness, and $p$ is the only zero of $f$), we may also arrange that $M^\eps$ is exactly that
+ball. So $M^\eps$ is a closed $n$-disk. Similarly $f^{-1}[1-\eps,1]$ is a closed $n$-disk. By
+Theorem~\ref{thm:c3-no-crit}, $M^{1-\eps}\cong M^\eps$. Hence
+\[
+  M=M^{1-\eps}\cup f^{-1}[1-\eps,1]
+\]
+is a union of two closed $n$-disks glued along their boundary spheres by a diffeomorphism $h\colon S^{n-1}\to S^{n-1}$.
+Such a union is homeomorphic to $S^n$: map the first disk to the southern hemisphere by the identity and the second
+to the northern hemisphere by the cone of $h$, $tv\mapsto t\,h(v)$ for $0\le t\le1$, $v\in S^{n-1}$ (Alexander's
+trick).
+\end{proof}
+
+\begin{remark}
+``Homeomorphic'' cannot be improved to ``diffeomorphic'': Milnor's exotic $7$-spheres were detected precisely as
+manifolds admitting a Morse function with two critical points that are not diffeomorphic to $S^7$. The cone
+construction in the proof is a homeomorphism that fails to be smooth at the centre of the disk.
+\end{remark}
+
+\begin{example}[Proper functions without critical points]
+Let $f\colon M\to\R$ be proper with no critical points, and $M\neq\emptyset$. The image of $f$ is open (submersions are open maps) and
+closed (proper maps to $\R$ are closed), so $f$ is onto. The vector field $X=\grad f/\abs{\grad f}^2$ is defined on all of $M$ and
+satisfies $Xf=1$, so a flow line through $f^{-1}(a)$ stays in the compact set $f^{-1}[a-T,a+T]$ for $\abs t\le T$; hence the flow
+$\varphi_t$ of $X$ is defined for all time. The map $f^{-1}(0)\times\R\to M$, $(q,t)\mapsto\varphi_t(q)$, is then a diffeomorphism with
+inverse $x\mapsto(\varphi_{-f(x)}(x),f(x))$. This is Corollary~\ref{cor:c3-product} with $[a,b]$ replaced by $\R$.
+\end{example}
+\begin{example}[No critical points of index one]
+Let $M$ be compact and connected, and $f$ Morse with one local minimum and no critical points of index $1$. By
+Theorems~\ref{thm:c3-no-crit} and~\ref{thm:c3-crossing}, $M$ is homotopy equivalent to a point with finitely many cells of
+dimension $\ge2$ attached. Attaching a cell of dimension $\ge2$ to a simply connected space gives a simply connected space (van
+Kampen: the attaching sphere is simply connected, and so is the cell). Hence $\pi_1(M)=0$. For instance $\CP^n$ is simply connected, by
+the function of Proposition~\ref{prop:c4-CPn}.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{Crossing a critical value}{Milnor \S3, Theorem 3.2 and Remarks 3.3--3.4}
+\label{sec:c3-crossing}
+
+We now prove the second fundamental theorem: passing a nondegenerate critical point of index $\lambda$ attaches a
+$\lambda$-cell to the sublevel set. The proof is Milnor's: modify $f$ near the critical point so that the
+modified function has the same sublevel set above the critical level but drops below the critical level near $p$,
+then use Theorem~\ref{thm:c3-no-crit} for the modified function together with an explicit retraction.
+
+\begin{theorem}[Milnor Theorem 3.2]\label{thm:c3-crossing}
+Let $p$ be a nondegenerate critical point of $f$ with $f(p)=c$ and index $\lambda$. Suppose that for some
+$\eps_0>0$ the set $f^{-1}[c-\eps_0,c+\eps_0]$ is compact and contains no critical point other than $p$. Then for all
+sufficiently small $\eps>0$,
+\[
+  M^{c+\eps}\simeq M^{c-\eps}\cup e^\lambda .
+\]
+\end{theorem}
+
+\begin{proof}
+Choose Morse coordinates $u_1,\dots,u_n$ on a neighbourhood $U$ of $p$ with
+$f=c-u_1^2-\dots-u_\lambda^2+u_{\lambda+1}^2+\dots+u_n^2$, and abbreviate
+\[
+  \xi=u_1^2+\dots+u_\lambda^2,\qquad \eta=u_{\lambda+1}^2+\dots+u_n^2,\qquad f=c-\xi+\eta .
+\]
+Choose $\eps<\eps_0$ so small that the ball $\{\sum u_i^2\le2\eps\}$ lies in $U$. Let
+$e^\lambda=\{\xi\le\eps,\ \eta=0\}$; it is a $\lambda$-disk whose boundary lies in $f^{-1}(c-\eps)$, so it is attached
+to $M^{c-\eps}$ along its boundary sphere.
+
+\emph{The modified function.} Let $\mu\colon\R\to\R$ be smooth with
+\[
+  \mu(0)>\eps,\qquad \mu(r)=0\ \text{for } r\ge2\eps,\qquad -1<\mu'(r)\le0 .
+\]
+Define $F=f-\mu(\xi+2\eta)$ on $U$ and $F=f$ outside $U$. This is smooth since $\mu(\xi+2\eta)=0$ outside the
+ellipsoid $\xi+2\eta\le2\eps$, which lies in $U$.
+
+\emph{Claim 1: $F^{-1}(-\infty,c+\eps]=M^{c+\eps}$.} Outside the ellipsoid $F=f$. Inside it, $F\le f$ and
+$f=c-\xi+\eta\le c+\tfrac12\xi+\eta\le c+\eps$, so the ellipsoid lies in both sets.
+
+\emph{Claim 2: $F$ and $f$ have the same critical points.} On $U$ we have
+\[
+  \pd{F}{\xi}=-1-\mu'(\xi+2\eta)<0,\qquad \pd{F}{\eta}=1-2\mu'(\xi+2\eta)\ge1,
+\]
+and $dF=\pd{F}{\xi}\,d\xi+\pd{F}{\eta}\,d\eta$. Since $d\xi$ and $d\eta$ are linearly independent except where one of
+them vanishes, and they vanish simultaneously only at $u=0$, the only critical point of $F$ in $U$ is $p$.
+
+\emph{Claim 3: $F^{-1}(-\infty,c-\eps]$ is a deformation retract of $M^{c+\eps}$.} Since $F\le f$, the set
+$F^{-1}[c-\eps,c+\eps]$ is a closed subset of the compact set $f^{-1}[c-\eps,c+\eps]$, hence compact. It contains no
+critical point of $F$: the only candidate is $p$, but $F(p)=c-\mu(0)<c-\eps$. Apply Theorem~\ref{thm:c3-no-crit} to
+$F$ and use Claim 1.
+
+Write $F^{-1}(-\infty,c-\eps]=M^{c-\eps}\cup H$, where $H$ is the closure of $F^{-1}(-\infty,c-\eps]\setminus
+M^{c-\eps}$; $H$ is the ``handle'' (Figure~\ref{fig:crossing}). Note $e^\lambda\subset H$, since on $e^\lambda$ we have
+$F=c-\xi-\mu(\xi)<c-\eps$ (because $\xi+\mu(\xi)\ge\mu(0)>\eps$, as $\mu'>-1$).
+
+\emph{Claim 4: $M^{c-\eps}\cup e^\lambda$ is a deformation retract of $M^{c-\eps}\cup H$.} Define $r_t$, $0\le t\le1$,
+in three regions (writing points as $(u_1,\dots,u_\lambda;u_{\lambda+1},\dots,u_n)$):
+\begin{enumerate}[label=(\roman*)]
+  \item where $\xi\le\eps$: $r_t(u)=(u_1,\dots,u_\lambda;\,t u_{\lambda+1},\dots,tu_n)$;
+  \item where $\eps\le\xi\le\eta+\eps$: $r_t(u)=(u_1,\dots,u_\lambda;\,s_tu_{\lambda+1},\dots,s_tu_n)$ with
+        $s_t=t+(1-t)\big((\xi-\eps)/\eta\big)^{1/2}$;
+  \item where $\eta+\eps\le\xi$ (that is, on $M^{c-\eps}$): $r_t=\id$.
+\end{enumerate}
+In region (i), $r_0$ projects onto $e^\lambda$, and decreasing $\eta$ decreases $F$, so $r_t$ stays in $H$. In
+region (ii), $r_0$ moves a point to the level $f=c-\xi+(\xi-\eps)=c-\eps$. The formulas agree on the overlaps
+($\xi=\eps$ gives $s_t=t$; $\xi=\eta+\eps$ gives $s_t=1$), and $r_t$ is continuous also as $\eta\to0$ in region
+(ii), where $\xi\to\eps$ and $\abs{s_tu_j}\le\max(\abs{u_j},\sqrt{\xi-\eps})\to0$. So $r_1=\id$ and
+$r_0(M^{c-\eps}\cup H)=M^{c-\eps}\cup e^\lambda$, with $r_t$ fixing $M^{c-\eps}\cup e^\lambda$.
+
+Combining Claims 3 and 4, $M^{c+\eps}\simeq M^{c-\eps}\cup H\simeq M^{c-\eps}\cup e^\lambda$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.0,>=Stealth]
+  \fill[gray!20] (1,0) -- (2.4,1.4) -- (2.4,0) -- cycle;
+  \fill[gray!45] (0,0) -- (0,0.52) .. controls (0.5,0.47) and (1.0,0.40) .. (1.333,0.333) -- (1,0) -- cycle;
+  \draw[->] (0,0) -- (2.55,0) node[right] {$\xi$};
+  \draw[->] (0,0) -- (0,1.6) node[above] {$\eta$};
+  \draw[thick] (1,0) -- (2.4,1.4) node[right] {\small $f=c-\eps$};
+  \draw[densely dashed] (0,1) -- (0.6,1.6) node[above] {\small $f=c+\eps$};
+  \draw[gray] (2,0) -- (0,1) node[left,black] {\small $\xi+2\eta=2\eps$};
+  \draw[thick] (0,0.52) .. controls (0.5,0.47) and (1.0,0.40) .. (1.333,0.333);
+  \draw[line width=2pt] (0,0) -- (1,0);
+  \node[below] at (0.5,0) {\small $e^\lambda$};
+  \node[below] at (1,0) {\small $\eps$};
+  \node at (0.55,0.2) {\small $H$};
+  \node at (1.9,0.35) {\small $M^{c-\eps}$};
+  \node[above right] at (0.35,0.47) {\small $F=c-\eps$};
+\end{tikzpicture}
+\caption{Milnor's proof in the $(\xi,\eta)$ quadrant. The handle $H$ (dark) is added to $M^{c-\eps}$ (light); it
+retracts onto the cell $e^\lambda$ on the $\xi$-axis.}
+\label{fig:crossing}
+\end{figure}
+
+\begin{remark}[Several critical points; Milnor Remark 3.3]
+If $f^{-1}(c)$ contains several nondegenerate critical points $p_1,\dots,p_k$ of indices $\lambda_1,\dots,\lambda_k$
+(and $f^{-1}[c-\eps_0,c+\eps_0]$ is compact with no other critical points), the same proof, carried out in disjoint
+Morse charts, gives $M^{c+\eps}\simeq M^{c-\eps}\cup e^{\lambda_1}\cup\dots\cup e^{\lambda_k}$.
+\end{remark}
+
+\begin{remark}[Handles; Milnor Remark 3.4]
+The proof shows more: $M^{c-\eps}\cup H$ is a deformation retract of $M^{c+\eps}$, and $H$ is a $\lambda$-handle
+$D^\lambda\times D^{n-\lambda}$ attached along $\partial D^\lambda\times D^{n-\lambda}$ (\S\ref{sec:c2-normal-form}). With more
+care one gets that $M^{c+\eps}$ is \emph{diffeomorphic} to $M^{c-\eps}$ with a $\lambda$-handle attached (after
+smoothing corners). Iterating, a Morse function on a compact manifold gives a \emph{handle decomposition} of $M$,
+the starting point of Smale's proof of the $h$-cobordism theorem~\cite{MilnorHcob}.
+\end{remark}
+
+\begin{example}
+For the upright torus: $M^a$ is empty, then a $0$-cell (a disk), then a disk with a $1$-handle (a cylinder), then
+a cylinder with a $1$-handle (a punctured torus), then the torus. On $\RP^n$ with the function of
+Example~\ref{ex:c2-RPn}, we get $\RP^n\simeq e^0\cup e^1\cup\dots\cup e^n$, which is the standard cell structure.
+\end{example}
+
+\begin{example}[Crossing a local minimum]
+For $\lambda=0$ we have $\xi\equiv0$, $f=c+\eta$ and $F=c+\eta-\mu(2\eta)$. Then $dF=\big(1-2\mu'(2\eta)\big)\,d\eta$ with
+$1-2\mu'\ge1$, and $d\eta$ vanishes only at $u=0$, so $p$ is the only critical point of $F$ in $U$, confirming Claim~2. Near $p$,
+$F=c-\mu(0)+\big(1-2\mu'(0)\big)\eta+O(\abs u^4)$, so $p$ is still a nondegenerate minimum, now with value $F(p)=c-\mu(0)<c-\eps$. Thus
+$F^{-1}(-\infty,c-\eps]$ is $M^{c-\eps}$ together with a small disjoint ball around $p$, and the theorem says that crossing a local
+minimum adds a disjoint point: $M^{c+\eps}\simeq M^{c-\eps}\sqcup e^0$.
+\end{example}
+\begin{example}[Euler characteristic of a surface]
+Let $M$ be a compact connected surface with a Morse function having one minimum, one maximum and $k$ saddles. Perturbing $f$ so
+that the critical values are distinct and applying Theorems~\ref{thm:c3-no-crit} and~\ref{thm:c3-crossing} at each critical value,
+$M\simeq e^0\cup(e^1)^{k}\cup e^2$, so $\chi(M)=1-k+1=2-k$. For the upright torus $k=2$ and $\chi=0$; for the genus-$g$ surface standing
+on end $k=2g$ and $\chi=2-2g$. (The Euler characteristic of a CW complex is discussed in \S\ref{sec:c4-examples}.)
+\end{example}

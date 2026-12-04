@@ -1,0 +1,373 @@
+%% ==================================================================
+%%  Chapter 7: Morse homology
+%% ==================================================================
+
+%% ------------------------------------------------------------------
+\chap{Morse homology}\label{ch:morse-homology}
+
+\talk{Isolated flow lines and the Morse differential}{\cite[Ch.~7]{BanyagaHurtubise}, \cite[Ch.~3]{AudinDamian}, \cite{Schwarz}}
+\label{sec:c7-differential}
+
+We now build a chain complex directly from a Morse function: one generator per critical point, and a differential
+that counts gradient flow lines between critical points of adjacent index. This section defines the complex. The next
+two prove $\partial^2=0$ and identify its homology with $H_*(M)$.
+
+Throughout, $M$ is closed and $(f,g)$ is a Morse--Smale pair (\S\ref{sec:c6-stable}). For critical points $p,q$
+recall $\M(p,q)=W^u(p)\cap W^s(q)$, a manifold of dimension $\ind(p)-\ind(q)$, and
+$\Mhat(p,q)=\M(p,q)/\R\cong\M(p,q)\cap f^{-1}(a)$ for any regular value $a$ between $f(q)$ and $f(p)$.
+
+\subsubsection{Finiteness}
+\begin{lemma}\label{lem:c7-closure}
+Let $x_k\in W^u(p)$ converge to $x$. Then $x\in W^u(p')$ for a critical point $p'$ which is either $p$ or is
+reachable from $p$ by a chain of flow lines $p\to r_1\to\dots\to p'$. In particular $\ind(p')\le\ind(p)$, with
+equality only if $p'=p$.
+\end{lemma}
+
+\begin{proof}[Sketch]
+Follow the backward flow lines through $x_k$ and through $x$. Near each critical point the flow is the linear model,
+and a backward orbit of $x$ that leaves every neighbourhood of $p$ must exit the neighbourhood of some critical point
+$r_1$ along its unstable manifold, and so on. Since $f$ increases along backward orbits and there are finitely many
+critical points, the process stops. The index statement follows from Proposition~\ref{prop:c6-dimension}.
+\end{proof}
+
+\begin{proposition}\label{prop:c7-finite}
+If $\ind(p)-\ind(q)=1$, then $\Mhat(p,q)$ is a finite set.
+\end{proposition}
+
+\begin{proof}
+$\Mhat(p,q)\cong\M(p,q)\cap\Sigma$, with $\Sigma=f^{-1}(a)$, is a $0$-manifold, so it suffices to show it is compact.
+Let $x_k\in\M(p,q)\cap\Sigma$; passing to a subsequence, $x_k\to x\in\Sigma$. By Lemma~\ref{lem:c7-closure} and its
+analogue for stable manifolds, $x\in W^u(p')\cap W^s(q')$ with $\ind(q)\le\ind(q')$ and $\ind(p')\le\ind(p)$. Since $x$ lies
+on a regular level, $p'\neq q'$, so $\ind(q')<\ind(p')$. As $\ind(p)-\ind(q)=1$, this forces $p'=p$ and $q'=q$, so
+$x\in\M(p,q)\cap\Sigma$.
+\end{proof}
+
+\subsubsection{Signs}
+To count with signs, choose an orientation of each unstable manifold $W^u(p)$. This is possible since $W^u(p)$ is a
+disk, and it amounts to orienting the negative eigenspace of the Hessian at $p$. The orientation of $W^u(q)$ orients
+the normal bundle of $W^s(q)$, since $T_qM=T_qW^u(q)\oplus T_qW^s(q)$ and $W^s(q)$ is contractible.
+
+Now let $\ind(p)-\ind(q)=1$ and $\Sigma=f^{-1}(a)$ as above. In $\Sigma$ consider the descending sphere
+$S^u_p=W^u(p)\cap\Sigma$ (dimension $\ind(p)-1$) and the ascending sphere $S^s_q=W^s(q)\cap\Sigma$ (codimension
+$\ind(q)=\ind(p)-1$ in $\Sigma$). Orient $S^u_p$ by requiring that $-\grad f$ followed by an oriented basis of $T S^u_p$ is
+an oriented basis of $TW^u(p)$, and orient the normal bundle of $S^s_q$ in $\Sigma$ by its identification with the
+normal bundle of $W^s(q)$ in $M$. The two spheres have complementary dimensions and meet transversely in the finite set
+$\Mhat(p,q)$. At an intersection point $x$, the composite
+\[
+  T_xS^u_p\hookrightarrow T_x\Sigma\twoheadrightarrow T_x\Sigma/T_xS^s_q
+\]
+is an isomorphism of oriented vector spaces up to a sign $\eps(x)=\pm1$. Define
+\[
+  n(p,q)=\sum_{x\in\Mhat(p,q)}\eps(x)\in\Z,
+\]
+the intersection number of $S^u_p$ and $S^s_q$ in $\Sigma$. It does not depend on the regular level $a$, since the flow
+identifies the pictures in different levels.
+
+\subsubsection{The Morse complex}
+\begin{definition}\label{def:c7-complex}
+The \emph{Morse complex} $C_*(f,g)$ has $C_k$ the free abelian group on the critical points of index $k$, and
+\[
+  \partial\colon C_k\to C_{k-1},\qquad \partial p=\sum_{\ind(q)=k-1}n(p,q)\,q .
+\]
+With $\F_2$ coefficients one uses instead $n_2(p,q)=\#\Mhat(p,q)\bmod2$, which needs no orientations.
+\end{definition}
+
+Changing the orientation of $W^u(p)$ replaces the generator $p$ by $-p$, giving an isomorphic complex.
+
+\begin{theorem}\label{thm:c7-main}
+$\partial^2=0$ (\S\ref{sec:c7-dsquared}), and the homology of $(C_*(f,g),\partial)$ is isomorphic to $H_*(M;\Z)$
+(\S\ref{sec:c7-morse-homology}). The same holds with $\F_2$ coefficients.
+\end{theorem}
+
+\subsubsection{First examples}
+\begin{example}[The circle]
+Let $f=\cos\theta$ on $S^1$, with maximum $N$ and minimum $S$. There are two flow lines from $N$ to $S$, leaving $N$ in
+opposite directions. With $W^u(N)$ oriented, the two points of $S^u_N$ get opposite signs (the vector $-\grad f$ points
+along the orientation at one and against it at the other), so $\partial N=S-S=0$ and $H_*(S^1)=\Z,\Z$.
+\end{example}
+
+\begin{example}[The torus]\label{ex:c7-torus}
+On the flat torus $T^2=\R^2/2\pi\Z^2$ let $f=\cos\theta+\cos\varphi$, with $-\grad f=(\sin\theta,\sin\varphi)$. The critical points are
+the maximum $d=(0,0)$, saddles $b=(\pi,0)$ and $c=(0,\pi)$, and the minimum $a=(\pi,\pi)$. The unstable manifold of $b$
+is the circle $\theta=\pi$ minus $a$, and its stable manifold is the circle $\varphi=0$ minus $d$; similarly for $c$. No flow
+line joins $b$ and $c$, so $(f,g)$ is Morse--Smale (compare the upright torus, Figure~\ref{fig:torus-ms}). There are two
+flow lines from $d$ to $b$, along $\varphi=0$ in opposite directions, and they have opposite signs; similarly for every
+other pair of adjacent index. Thus $\partial=0$ and $H_*(T^2)=\Z,\Z^2,\Z$. See Figure~\ref{fig:torus-square}.
+\end{example}
+
+\begin{example}[A dented sphere]\label{ex:c7-dented}
+Push in the top of a round sphere so that it has two maxima $m_1,m_2$, a saddle $s$ between them, and a minimum $a$.
+Orient the unstable manifolds of $m_1,m_2$ by an orientation of $S^2$. Each maximum has a single flow line to $s$, and these
+arrive from opposite sides, so $\partial m_1=s$ and $\partial m_2=-s$; the two flow lines from $s$ to $a$ have opposite signs, so
+$\partial s=0$. Hence $H_2=\Z\langle m_1+m_2\rangle$, $H_1=\ker\partial_1/\im\partial_2=\Z s/\Z s=0$, $H_0=\Z$. The Morse function is
+not perfect, and the differential detects exactly the cancellation.
+\end{example}
+
+\begin{remark}
+In all these examples the coefficient $n(p,q)$ is the degree $d_{pq}$ of the cellular boundary map
+(Proposition~\ref{prop:c5-boundary}) for the CW structure of Theorem~\ref{thm:c4-cw}: the descending sphere $S^u_p$ is the
+attaching sphere of the cell of $p$, and $S^s_q$ is the belt sphere of the handle of $q$. This is the key to the proof
+in \S\ref{sec:c7-morse-homology}.
+\end{remark}
+
+\begin{example}[Reversing the function]
+Replace $f$ by $-f$, keeping the metric. The flow of $-\grad(-f)$ is the flow of $-\grad f$ run backwards, so $W^u_{-f}(p)=W^s_f(p)$ and
+$W^s_{-f}(p)=W^u_f(p)$; the pair is still Morse--Smale. A critical point of index $k$ for $f$ has index $n-k$ for $-f$, and flow lines of
+$-f$ from $p$ to $q$ are flow lines of $f$ from $q$ to $p$ reversed, so $\Mhat_{-f}(p,q)\cong\Mhat_f(q,p)$. Over $\F_2$ this gives
+$n_{-f}(p,q)=n_f(q,p)$: the differential of $-f$ is the transpose of that of $f$. The homology of the transposed complex is the
+cohomology of the original one, so $HM_k(-f;\F_2)\cong HM^{n-k}(f;\F_2)$. Combined with Theorem~\ref{thm:c7-iso} this is Poincar\'e
+duality mod $2$, $b_k=b_{n-k}$.
+\end{example}
+\begin{example}[The Morse complex of $\RP^2$]
+Take $f=\sum c_ix_i^2$ on $\RP^2$ (Example~\ref{ex:c2-RPn}, $c_0<c_1<c_2$) with the round metric. On $S^2$ the flow is
+$\dot x_i=-2(c_i-f(x))x_i$, so each coordinate plane $\{x_i=0\}$ is invariant. Let $p_i=[e_i]$. The projective line $\{x_0=0\}$ is
+a circle through $p_1$ and $p_2$, divided by them into two arcs, each a flow line from $p_2$ to $p_1$. Similarly $\{x_2=0\}$
+contains two flow lines from $p_1$ to $p_0$. There is only one saddle, so the pair is Morse--Smale (see \S\ref{sec:c6-stable}).
+Over $\F_2$ both differentials count two flow lines, so $\partial p_2=0$, $\partial p_1=0$, and $HM_k(f;\F_2)=\F_2$ for $k=0,1,2$, which is
+$H_*(\RP^2;\F_2)$. With integer coefficients and orientations one finds $\partial p_1=p_0-p_0=0$ and $\partial p_2=\pm2p_1$, recovering
+$H_1(\RP^2;\Z)=\Z/2$ and $H_2=0$.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{Broken trajectories and $\partial^2=0$}{\cite[Ch.~6--7]{BanyagaHurtubise}, \cite[\S3.2]{AudinDamian}}
+\label{sec:c7-dsquared}
+
+The identity $\partial^2=0$ says that for $\ind(p)-\ind(q)=2$,
+\[
+  \sum_{\ind(r)=\ind(p)-1}n(p,r)\,n(r,q)=0 .
+\]
+The left side counts pairs of flow lines $p\to r\to q$, called \emph{broken trajectories}. The proof shows they are the
+boundary points of a compact $1$-manifold. Compact $1$-manifolds have an even number of boundary points, and with
+orientations the signed count is zero.
+
+\subsubsection{Broken trajectories and compactness}
+\begin{definition}
+A \emph{broken trajectory} from $p$ to $q$ is a sequence $(\gamma_1,\dots,\gamma_m)$ of unparametrized flow lines,
+$\gamma_i\in\Mhat(r_{i-1},r_i)$, with $r_0=p$, $r_m=q$ and the $r_i$ distinct critical points. A sequence $\gamma^k\in\Mhat(p,q)$
+\emph{converges} to $(\gamma_1,\dots,\gamma_m)$ if for every regular level $\Sigma$ between $f(q)$ and $f(p)$, the points
+$\gamma^k\cap\Sigma$ converge to the point where the broken trajectory meets $\Sigma$.
+\end{definition}
+
+\begin{theorem}[Compactness]\label{thm:c7-compact}
+Every sequence in $\Mhat(p,q)$ has a subsequence converging to a broken trajectory from $p$ to $q$. If $(f,g)$ is
+Morse--Smale, the critical points along the broken trajectory have strictly decreasing index.
+\end{theorem}
+
+\begin{proof}[Sketch]
+Choose one regular level between each pair of consecutive critical values. On each level, pass to a subsequence along
+which $\gamma^k\cap\Sigma$ converges; the limit points lie on flow lines, and Lemma~\ref{lem:c7-closure} shows that
+consecutive limit flow lines fit together end to end through critical points. Since each flow line in the limit runs
+between distinct critical points, Morse--Smale forces the index to drop each time.
+\end{proof}
+
+So when $\ind(p)-\ind(q)=2$, the only possible limits of a sequence in the $1$-manifold $\Mhat(p,q)$ are unbroken flow lines,
+or broken trajectories $(u,v)$ with $u\in\Mhat(p,r)$, $v\in\Mhat(r,q)$, $\ind(r)=\ind(p)-1$. There are finitely many of the
+latter, by Proposition~\ref{prop:c7-finite}.
+
+\subsubsection{Gluing}
+\begin{theorem}[Gluing]\label{thm:c7-gluing}
+Let $\ind(p)-\ind(q)=2$. Then $\Mbar(p,q)=\Mhat(p,q)\cup\bigsqcup_r\Mhat(p,r)\times\Mhat(r,q)$ carries the structure of a
+compact $1$-manifold with boundary, whose interior is $\Mhat(p,q)$ and whose boundary is the set of broken
+trajectories. Equivalently, each broken trajectory $(u,v)$ is the limit of exactly one end of $\Mhat(p,q)$.
+\end{theorem}
+
+\begin{proof}[Sketch, for an adapted metric]
+Fix regular levels $\Sigma_+=f^{-1}(f(r)+\delta)$ and $\Sigma_-=f^{-1}(f(r)-\delta)$, and use the linear model
+$\varphi_t(x,y)=(e^{2t}x,e^{-2t}y)$ near $r$, with $x\in\R^{\lambda}$, $\lambda=\ind(r)$. In $\Sigma_+$, the descending sphere of $p$
+is a manifold of dimension $\lambda$ meeting the ascending sphere $\{x=0\}$ of $r$ transversely at the point $u\cap\Sigma_+$. Near
+that point it is a small $\lambda$-disk $D$, a graph over the $x$-directions. Flow $D\setminus\{u\}$ down to $\Sigma_-$: a point of
+$D$ with $x$-coordinate $s\theta$ ($\theta\in S^{\lambda-1}$, $s>0$ small) spends a long time near $r$ and exits close to the
+point $\sqrt\delta\,\theta$ of the descending sphere $S^u_r=\{\abs{x}^2=\delta,\ y=0\}$ of $r$ in $\Sigma_-$. More precisely, the
+image of the sphere $\{\abs{x}=s\}\subset D$ converges in $C^1$ to $S^u_r$ as $s\to0$ (the \emph{$\lambda$-lemma}). In $\Sigma_-$, $S^u_r$
+meets the ascending sphere $S^s_q$ transversely at the point $v\cap\Sigma_-$. Transverse intersections persist under
+$C^1$-small perturbation, so for each small $s$ the image of $\{\abs{x}=s\}$ meets $S^s_q$ in exactly one point near $v$. This
+gives an embedding $(0,s_0)\to\Mhat(p,q)$ converging to $(u,v)$ as $s\to0$, and every sequence converging to $(u,v)$
+eventually lies on it. See~\cite[Ch.~6]{BanyagaHurtubise} for the details, or~\cite{Schwarz,AudinDamian} for an analytic proof.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth,
+  fl/.style={decoration={markings,mark=at position 0.58 with {\arrow{Stealth}}},postaction={decorate}}]
+  \fill[gray!8] (-2,-2) rectangle (2,2);
+  \foreach \sx/\sy in {1/1,-1/1,1/-1,-1/-1}{
+    \draw[gray,fl] (0,0) .. controls (\sx*0.25,\sy*1.3) .. (\sx*2,\sy*2);
+    \draw[gray,fl] (0,0) .. controls (\sx*1.3,\sy*0.25) .. (\sx*2,\sy*2);
+    \draw[gray,fl] (0,0) -- (\sx*2,\sy*2);}
+  \foreach \sy in {1,-1}{\draw[very thick,fl] (2,0) -- (2,2*\sy); \draw[very thick,fl] (-2,0) -- (-2,2*\sy);}
+  \foreach \sx in {1,-1}{\draw[very thick,fl] (0,2) -- (2*\sx,2); \draw[very thick,fl] (0,-2) -- (2*\sx,-2);}
+  \draw[thick,densely dashed,fl] (0,0) -- (2,0);  \draw[thick,densely dashed,fl] (0,0) -- (-2,0);
+  \draw[thick,densely dashed,fl] (0,0) -- (0,2);  \draw[thick,densely dashed,fl] (0,0) -- (0,-2);
+  \foreach \x/\y in {2/2,-2/2,2/-2,-2/-2}{\fill (\x,\y) circle (1.8pt);}
+  \foreach \x/\y in {2/0,-2/0,0/2,0/-2,0/0}{\fill (\x,\y) circle (1.8pt);}
+  \node[above right] at (2,2) {$a$}; \node[above left] at (-2,2) {$a$};
+  \node[below right] at (2,-2) {$a$}; \node[below left] at (-2,-2) {$a$};
+  \node[right] at (2,0) {$b$}; \node[left] at (-2,0) {$b$};
+  \node[above] at (0,2) {$c$}; \node[below] at (0,-2) {$c$};
+  \node[above left] at (0,0) {$d$};
+\end{tikzpicture}
+\caption{The flow of $-\grad(\cos\theta+\cos\varphi)$ on the flat torus (opposite sides identified). Solid: unstable
+manifolds of the saddles $b,c$; dashed: their stable manifolds. Each of the four small squares is swept out by an
+interval's worth of flow lines from $d$ to $a$, whose two ends are broken trajectories $d\to b\to a$ and $d\to c\to a$.}
+\label{fig:torus-square}
+\end{figure}
+
+\subsubsection{The proof of $\partial^2=0$}
+\begin{lemma}
+A compact $1$-manifold with boundary is a finite disjoint union of circles and closed intervals. In particular it has
+an even number of boundary points, and if it is oriented, its boundary points (with the boundary orientation) sum to
+zero.
+\end{lemma}
+
+\begin{theorem}\label{thm:c7-dsquared}
+$\partial\circ\partial=0$ on $C_*(f,g)$.
+\end{theorem}
+
+\begin{proof}
+The coefficient of $q$ in $\partial^2p$ is $\sum_rn(p,r)n(r,q)$, which counts the broken trajectories from $p$ to $q$ with the
+signs $\eps(u)\eps(v)$. Over $\F_2$: by Theorem~\ref{thm:c7-gluing} these are the boundary points of the compact
+$1$-manifold $\Mbar(p,q)$, so their number is even. Over $\Z$: the orientations of $W^u(p)$ and $W^u(q)$ orient $\Mhat(p,q)$
+(as the transverse intersection $S^u_p\cap S^s_q$ inside a level), and one checks that at a broken end $(u,v)$ the
+boundary orientation of $\Mbar(p,q)$ is $\pm\eps(u)\eps(v)$ with a sign independent of $(u,v)$ \cite[\S3.4]{AudinDamian}.
+The signed count of boundary points of a compact oriented $1$-manifold is zero.
+\end{proof}
+
+\begin{example}
+In Figure~\ref{fig:torus-square}, $\Mhat(d,a)$ consists of four open intervals, one per small square, with $8$ ends. These are
+the $2\cdot2$ broken trajectories through $b$ and the $2\cdot2$ through $c$, matching
+$\#\Mhat(d,b)\#\Mhat(b,a)+\#\Mhat(d,c)\#\Mhat(c,a)=8$. For the dented sphere (Example~\ref{ex:c7-dented}), $\Mhat(m_1,a)$ is one
+interval whose two ends are the broken trajectories $m_1\to s\to a$, so $n(m_1,s)n(s,a)=1\cdot(1-1)=0$.
+\end{example}
+
+\begin{remark}
+The same pattern (moduli spaces of index difference $1$ define the differential; compactified moduli spaces of index
+difference $2$ are $1$-manifolds whose boundaries prove $\partial^2=0$) is the template for Floer homology, where the Morse
+function lives on an infinite-dimensional space and flow lines are solutions of a PDE.
+\end{remark}
+
+\begin{example}[Index difference three]
+If $\ind(p)-\ind(q)=3$, then $\Mhat(p,q)$ has dimension $2$, and its compactification $\Mbar(p,q)$ is expected to be a compact
+$2$-manifold with corners. Its edges are the once-broken trajectories $\Mhat(p,r)\times\Mhat(r,q)$, with $\ind(r)=\ind(p)-1$ (a
+$1$-dimensional family followed by a single flow line) or $\ind(r)=\ind(p)-2$ (the other way round). Its corners are the twice-broken
+trajectories $\Mhat(p,r_1)\times\Mhat(r_1,r_2)\times\Mhat(r_2,q)$ with the index dropping by one at each step, a finite set. Each corner is
+the endpoint of exactly two edges, obtained by gluing at $r_1$ or at $r_2$. So each component of $\Mbar(p,q)$ looks like a polygon.
+This is the next step in the hierarchy whose first step, $\partial^2=0$, came from the $1$-dimensional case.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{Morse homology and examples}{\cite[Ch.~7]{BanyagaHurtubise}, \cite[Ch.~4]{AudinDamian}, \cite{Witten,Bott82}}
+\label{sec:c7-morse-homology}
+
+We now know that $(C_*(f,g),\partial)$ is a chain complex. Its homology is the \emph{Morse homology} $HM_*(f,g)$. This section
+explains why $HM_*(f,g)\cong H_*(M)$, draws consequences (Morse inequalities, Poincar\'e duality), and computes examples.
+
+\subsubsection{Morse homology is singular homology}
+\begin{theorem}\label{thm:c7-iso}
+For every Morse--Smale pair $(f,g)$ on a closed manifold $M$, $HM_*(f,g;\Z)\cong H_*(M;\Z)$, and similarly with $\F_2$
+coefficients.
+\end{theorem}
+
+\begin{proof}[Sketch via the cellular filtration]
+By rearrangement (\S\ref{sec:c6-stable}) we may assume $f$ is self-indexing, $f(p)=\ind(p)$, without changing the flow
+lines. Let $M_k=M^{k+1/2}$. Between $k-\tfrac12$ and $k+\tfrac12$ the only critical values are those of index $k$, so by
+Theorem~\ref{thm:c3-crossing} and~\eqref{eq:c5-local},
+\[
+  H_i(M_k,M_{k-1})\cong
+  \begin{cases}C_k(f) & i=k,\\ 0& i\neq k,\end{cases}
+\]
+with the generator for $p$ the class of the descending disk $\overline{W^u(p)}\cap f^{-1}[k-\tfrac12,k]$, oriented by the
+orientation of $W^u(p)$. Exactly as for CW complexes (Theorem~\ref{thm:c5-cellular}), the composite
+\[
+  H_k(M_k,M_{k-1})\xrightarrow{\ \delta\ }H_{k-1}(M_{k-1})\to H_{k-1}(M_{k-1},M_{k-2})
+\]
+defines a chain complex whose homology is $H_*(M)$. It remains to identify this map with $\partial$. The boundary of the
+disk of $p$ is the descending sphere $S^u_p\subset\Sigma=f^{-1}(k-\tfrac12)$. The second map collapses everything outside a
+tubular neighbourhood of the ascending spheres $S^s_q$ (the belt spheres of the $(k-1)$-handles), and the coefficient of
+$q$ is the degree of $S^u_p\to\Sigma\to\Sigma/(\Sigma\setminus\nu S^s_q)$. This degree is the intersection number of $S^u_p$ with
+$S^s_q$ in $\Sigma$, which is $n(p,q)$.
+\end{proof}
+
+There is also an intrinsic proof that does not pass through singular homology. For two Morse--Smale pairs
+$(f_0,g_0),(f_1,g_1)$, choose a generic homotopy $(f_s,g_s)$ and count index-$0$ solutions of the non-autonomous equation
+$\dot\gamma=-\grad_{g_s}f_s(\gamma)$, $s=s(t)$ increasing from $0$ to $1$. This defines a chain map
+$\Phi_{10}\colon C_*(f_0,g_0)\to C_*(f_1,g_1)$. Homotopies of homotopies give chain homotopies, and $\Phi_{00}=\id$, so
+$HM_*$ is independent of $(f,g)$ up to canonical isomorphism. This is the version that generalizes to Floer theory.
+
+\subsubsection{Consequences}
+\begin{corollary}[Strong Morse inequalities, again]
+With field coefficients, $M_t-P_t=(1+t)Q_t$ with $Q_t=\sum_k\rank(\partial_{k+1})\,t^k$.
+\end{corollary}
+
+\begin{proof}
+Let $r_k=\rank(\partial_k\colon C_k\to C_{k-1})$. Then $\dim C_k=\dim\ker\partial_k+r_k$ and $b_k=\dim\ker\partial_k-r_{k+1}$, so
+$C_k-b_k=r_k+r_{k+1}$, which is the coefficient of $t^k$ in $(1+t)\sum_kr_{k+1}t^k$.
+\end{proof}
+
+\begin{corollary}[Poincar\'e duality]
+For a closed $n$-manifold, $H_k(M;\F_2)\cong H^{n-k}(M;\F_2)$; if $M$ is oriented the same holds over $\Z$.
+\end{corollary}
+
+\begin{proof}
+The function $-f$ has the same critical points with $\ind_{-f}(p)=n-\ind_f(p)$, and $W^u_{-f}(p)=W^s_f(p)$, so
+$\Mhat_{-f}(q,p)=\Mhat_f(p,q)$. Over $\F_2$ this shows $C_*(-f)$ is the dual complex of $C_*(f)$ with degrees reversed:
+$C_k(-f)=\operatorname{Hom}(C_{n-k}(f),\F_2)$ with $\partial_{-f}=\partial_f^{\mathsf T}$. Taking homology gives
+$H_k(M)\cong HM_k(-f)\cong H^{n-k}(C_*(f))\cong H^{n-k}(M)$. With an orientation of $M$, orientations of $W^u_f(p)$ determine
+those of $W^s_f(p)=W^u_{-f}(p)$, and the signs match up to a global sign convention.
+\end{proof}
+
+\subsubsection{Examples}
+\begin{example}[Real projective space]
+On $\RP^n$ take $f=\sum c_ix_i^2/\sum x_i^2$ with $c_0<\dots<c_n$ and the round metric. The flow is induced by the linear
+flow $x\mapsto e^{-tC}x$, $C=\operatorname{diag}(c_i)$, so $W^u(p_k)$ consists of the lines in $\operatorname{span}(e_0,\dots,e_k)$ with
+$x_k\neq0$, and $W^s(p_j)$ of the lines in $\operatorname{span}(e_j,\dots,e_n)$ with $x_j\neq0$. These are coordinate projective subspaces
+meeting transversely, so $(f,g)$ is Morse--Smale, and $\Mhat(p_k,p_{k-1})$ consists of the two arcs of the projective line
+through $p_k$ and $p_{k-1}$. Over $\F_2$, $\partial=0$ and $H_k(\RP^n;\F_2)=\F_2$ for $0\le k\le n$. Over $\Z$ the two arcs are
+exchanged by $x_k\mapsto-x_k$, which preserves or reverses the orientation of $W^u(p_k)\cong\R^k$ according to the parity of
+$k$, giving $\partial p_k=(1+(-1)^k)p_{k-1}$, in agreement with the cellular computation of \S\ref{sec:c5-cellular}.
+\end{example}
+
+\begin{example}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item $\CP^n$ with the function of Proposition~\ref{prop:c4-CPn}: all indices are even, so $\partial=0$ for degree reasons,
+        whatever the metric.
+  \item $S^1$ with a function having maxima $M_1,M_2$ and minima $m_1,m_2$ alternating: $\partial M_1=m_1-m_2$,
+        $\partial M_2=m_2-m_1$ (with orientations from $S^1$), so $H_1=\Z\langle M_1+M_2\rangle$ and $H_0=\Z$.
+  \item For the torus and dented sphere (Examples~\ref{ex:c7-torus},~\ref{ex:c7-dented}) we recover $H_*(T^2)$ and $H_*(S^2)$.
+\end{enumerate}
+\end{example}
+
+\subsubsection{Further directions}
+\begin{remark}[Witten's approach]
+Witten~\cite{Witten} considered the deformed de Rham differential $d_t=e^{-tf}de^{tf}$ and its Laplacian
+$\Delta_t=d_td_t^*+d_t^*d_t$. As $t\to\infty$ the eigenforms with small eigenvalues concentrate at the critical points (one
+$k$-form for each critical point of index $k$), and the matrix of $d_t$ on this small-eigenvalue subcomplex is computed,
+up to exponentially small corrections, by \emph{instantons}: the gradient flow lines between critical points. This
+recovers the Morse complex from analysis, and inspired Floer's construction.
+\end{remark}
+
+\begin{remark}[Floer homology]
+Floer applied the same scheme to the action functional on the loop space of a symplectic manifold, whose
+``gradient flow lines'' are pseudo-holomorphic cylinders. The resulting Floer homology proves cases of the Arnold
+conjecture: a nondegenerate Hamiltonian diffeomorphism of a closed symplectic manifold has at least
+$\sum_kb_k(M)$ fixed points, exactly the Morse inequality bound.
+\end{remark}
+
+\begin{example}[$S^2\times S^1$]
+Let $h$ be the height on $S^2$, with minimum $a$ and maximum $b$, and let $\cos\theta$ on $S^1$ have its maximum at $\theta=0$ and minimum at
+$\theta=\pi$. The function $h(x)+\cos\theta$ with the product metric has four critical points $(a,\pi),(a,0),(b,\pi),(b,0)$, of indices
+$0,1,2,3$. The flow is the product flow, so unstable and stable manifolds are products and the pair is Morse--Smale. The flow lines
+from $(a,0)$ to $(a,\pi)$ are the two halves of the circle $\{a\}\times S^1$, with opposite signs (as for the torus,
+Example~\ref{ex:c7-torus}), so $\partial(a,0)=0$, and likewise $\partial(b,0)=0$. There are no flow lines from $(b,\pi)$ to $(a,0)$, since
+the $S^1$-coordinate stays at its minimum $\pi$. So the differential vanishes and $HM_*\cong\Z$ in degrees $0,1,2,3$, which is
+$H_*(S^2\times S^1)$.
+\end{example}
+\begin{example}[Cancelling a pair of critical points]
+Suppose $\ind(p)-\ind(q)=1$ and $\Mhat(p,q)$ is a single flow line, so $\partial p=\eps q+\sum_ia_iq_i$ with $\eps=\pm1$. Algebraically the pair
+can be cancelled: replace each generator $x$ of index $\ind(p)$ other than $p$ by $x'=x-\eps b_xp$, where $b_x$ is the coefficient of
+$q$ in $\partial x$, so that $q$ no longer appears in $\partial x'$.
+The complex then splits as the acyclic piece spanned by $p$ and $\partial p$, plus a complex with $p$ and $q$ removed and the same
+homology. Smale's cancellation lemma realizes this geometrically: $f$ can be changed in a neighbourhood of the closure of the flow
+line, without creating new critical points, to a function in which $p$ and $q$ have disappeared. This is the birth--death family
+of \S\ref{sec:c4-review} run backwards, and it is the key step in Smale's proof of the $h$-cobordism theorem~\cite{MilnorHcob}.
+\end{example}

@@ -1,0 +1,260 @@
+%% ==================================================================
+%%  Chapter 10: Two applications: Lefschetz and Bonnet--Myers
+%% ==================================================================
+
+%% ------------------------------------------------------------------
+\chap{Two applications: Lefschetz and Bonnet--Myers}\label{ch:applications}
+
+\talk{The Lefschetz hyperplane theorem}{Milnor \S7; \cite{AndreottiFrankel}}
+\label{sec:c10-lefschetz}
+
+This section returns to the finite-dimensional theory of Chapter~\ref{ch:generic} for a striking application to algebraic geometry. A complex
+submanifold of $\C^n$ curves ``equally in opposite directions'', which forces every distance function on it to have critical
+points of index at most half the real dimension. The consequences are the Andreotti--Frankel theorem and Lefschetz's
+theorem on hyperplane sections.
+
+\subsubsection{Complex submanifolds and their second fundamental form}
+A \emph{complex submanifold} $M\subset\C^n$ of complex dimension $k$ is a subset locally given as the image of a holomorphic
+immersion $z\mapsto q(z)$, $z=(z_1,\dots,z_k)\in\C^k$. Examples: smooth affine algebraic varieties, such as $\{z\in\C^n: P(z)=0\}$
+for a polynomial $P$ with $dP\neq0$ on its zero set. As a real submanifold of $\C^n=\R^{2n}$ it has dimension $2k$, and its tangent and
+normal spaces are complex subspaces (invariant under multiplication by $i$).
+
+\begin{lemma}[Milnor \S7]\label{lem:c10-pairs}
+Let $M\subset\C^n$ be a complex submanifold, $q\in M$ and $v$ a unit normal vector at $q$. If $\kappa$ is a principal curvature of $M$ at
+$q$ in the direction $v$, then so is $-\kappa$, with the same multiplicity.
+\end{lemma}
+
+\begin{proof}
+Write $z_j=x_j+iy_j$ and choose holomorphic coordinates in which the vectors $\partial q/\partial x_j(q)$ are orthonormal over $\C$. The
+Cauchy--Riemann equations give $\partial q/\partial y_j=i\,\partial q/\partial x_j$, hence
+\[
+  \frac{\partial^2q}{\partial x_j\partial y_l}=i\frac{\partial^2q}{\partial x_j\partial x_l},\qquad
+  \frac{\partial^2q}{\partial y_j\partial y_l}=-\frac{\partial^2q}{\partial x_j\partial x_l}.
+\]
+So in the orthonormal real basis $\partial_{x_1},\dots,\partial_{x_k},\partial_{y_1},\dots,\partial_{y_k}$ at $q$, the second fundamental form
+$\ell_{ab}(v)=\ip{\partial_a\partial_bq}{v}$ has the block form $S=\begin{psmallmatrix}A&B\\B&-A\end{psmallmatrix}$ with $A,B$ real symmetric. With
+$J=\begin{psmallmatrix}0&-I\\I&0\end{psmallmatrix}$ (multiplication by $i$) one checks $SJ=-JS$. So if $Sw=\kappa w$ then $S(Jw)=-JSw=-\kappa\,Jw$.
+\end{proof}
+
+\subsubsection{The Andreotti--Frankel theorem}
+\begin{theorem}[Andreotti--Frankel; Milnor Thm.~7.2]\label{thm:c10-AF}
+Let $M\subset\C^n$ be a complex submanifold of complex dimension $k$ which is a closed subset of $\C^n$ (for example a smooth
+affine variety). Then $M$ has the homotopy type of a CW complex of dimension $\le k$. In particular
+\[
+  H_i(M;\Z)=0\quad\text{for }i>k .
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:c6-distance} choose $e\in\C^n$ such that $L_e(q)=\abs{q-e}^2$ is a Morse function on $M$. Since $M$ is closed in $\C^n$,
+the sublevel sets $M^a=\{q\in M:\abs{q-e}^2\le a\}$ are compact. By Theorem~\ref{thm:c4-cw}, $M$ has the homotopy type of a CW complex
+with one $\lambda$-cell for each critical point of index $\lambda$.
+
+By Lemma~\ref{lem:c6-index}, the index of $L_e$ at a critical point $q$, where $e=q+tv$, is the number of principal curvatures
+$\kappa_i$ (in direction $v$) with $0<\kappa_i^{-1}<t$. This is at most the number of positive principal curvatures. By
+Lemma~\ref{lem:c10-pairs}, the $2k$ principal curvatures come in pairs $\pm\kappa$, so at most $k$ of them are positive. Hence every
+index is $\le k$.
+\end{proof}
+
+\begin{example}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item A smooth affine curve ($k=1$) has the homotopy type of a graph: $\{xy=1\}\cong\C^\times\simeq S^1$, and
+        $\{y^2=x^3-x\}$ is a torus minus a point, homotopy equivalent to $S^1\vee S^1$.
+  \item There is no compact complex submanifold of $\C^n$ of positive dimension: it would have $H_{2k}(M;\Z/2)\neq0$. (This
+        also follows from the maximum principle.)
+  \item The bound is sharp: $\{z_0^2+z_1^2+\dots+z_k^2=1\}\subset\C^{k+1}$ deformation retracts onto the real sphere $S^k$ (it is
+        diffeomorphic to $TS^k$).
+\end{enumerate}
+\end{example}
+
+\subsubsection{The Lefschetz hyperplane theorem}
+Now let $V\subset\CP^N$ be a smooth projective variety of complex dimension $k$, and $H\subset\CP^N$ a hyperplane. The complement
+$\CP^N\setminus H\cong\C^N$, so $V\setminus(V\cap H)$ is a smooth affine variety of complex dimension $k$, closed in $\C^N$.
+
+\begin{theorem}[Lefschetz; Milnor Thm.~7.4]\label{thm:c10-lefschetz}
+The inclusion $V\cap H\hookrightarrow V$ induces isomorphisms $H_i(V\cap H;\Z)\to H_i(V;\Z)$ for $i<k-1$ and a surjection for $i=k-1$.
+\end{theorem}
+
+\begin{proof}
+By the long exact sequence of the pair, it suffices to show $H_i(V,V\cap H)=0$ for $i\le k-1$. Since $V$ is a compact oriented
+manifold of real dimension $2k$ and $V\cap H$ is a compact, locally contractible subset (a subvariety), Lefschetz duality gives
+\[
+  H_i(V,V\cap H;\Z)\cong H^{2k-i}\big(V\setminus(V\cap H);\Z\big).
+\]
+By Theorem~\ref{thm:c10-AF} the right side vanishes when $2k-i>k$, i.e.\ when $i<k$.
+\end{proof}
+
+So ``the topology of $V$ below the middle dimension is already visible on a hyperplane section''. Since a smooth
+hypersurface of degree $d$ in $\CP^{k+1}$ is a hyperplane section of the image of $\CP^{k+1}$ under the degree-$d$ Veronese
+embedding, we get:
+
+\begin{corollary}
+A smooth hypersurface $V\subset\CP^{k+1}$ has $H_i(V;\Z)\cong H_i(\CP^{k+1};\Z)$ for $i<k$. For instance a smooth surface in $\CP^3$
+(such as a quadric, a cubic, or a quartic K3 surface) has $H_1=0$.
+\end{corollary}
+
+\begin{remark}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item The homotopy version also holds: $\pi_i(V,V\cap H)=0$ for $i<k$, so a smooth complete intersection of dimension
+        $\ge2$ is simply connected. One proof runs the argument of Theorem~\ref{thm:c10-AF} backwards: on
+        $V\setminus(V\cap H)\subset\C^N$ the function $-L_e$ has critical points of index $2k-\ind_{L_e}\ge k$, and it tends to
+        $-\infty$ near $V\cap H$. So $V$ is obtained from a tubular neighbourhood of $V\cap H$ by attaching cells of dimension
+        $\ge k$, and cellular approximation gives $\pi_i(V,V\cap H)=0$ for $i<k$.
+  \item The proof of Theorem~\ref{thm:c10-AF} only uses that $L_e$ is strictly plurisubharmonic. The same argument shows
+        that any \emph{Stein manifold} of complex dimension $k$ has the homotopy type of a $k$-dimensional CW complex.
+\end{enumerate}
+\end{remark}
+
+\begin{example}[The affine quadric]
+On $Q=\{z\in\C^{k+1}:z_0^2+\dots+z_k^2=1\}$ write $z=x+iy$ with $x,y\in\R^{k+1}$. The defining equation becomes $\abs x^2-\abs y^2=1$ and
+$\ip xy=0$, so $\abs z^2=1+2\abs y^2$, with minimum $1$ exactly on the real sphere $\{y=0,\ \abs x=1\}=S^k$. The map
+$(x,y)\mapsto(x/\abs x,\,y)$ is a diffeomorphism from $Q$ onto the tangent bundle $TS^k=\{(u,y):\abs u=1,\ u\perp y\}$, under which $\abs z^2$
+becomes $1+2\abs y^2$. So its only critical points are on the zero section, where it is nondegenerate in the fibre directions, and
+$Q$ deformation retracts onto $S^k$ by shrinking the fibres. Since $H_k(Q)=H_k(S^k)=\Z\neq0$ and $\dim_\C Q=k$, the vanishing range in
+Theorem~\ref{thm:c10-AF} cannot be improved.
+\end{example}
+\begin{example}[A quadric surface]
+A smooth quadric surface $Q\subset\CP^3$ is a hyperplane section of $\CP^3$ embedded in $\CP^9$ by the quadratic Veronese map, so
+Theorem~\ref{thm:c10-lefschetz} (with $k=3$) gives $H_i(Q)\cong H_i(\CP^3)$ for $i<2$: $b_0=1$, $b_1=0$. Poincar\'e duality gives $b_4=1$ and
+$b_3=0$, and then $\chi(Q)=4$ forces $b_2=2$. This agrees with $Q\cong\CP^1\times\CP^1$.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{The Bonnet--Myers theorem}{Milnor \S19 (end); \cite[Ch.~9]{doCarmo}}
+\label{sec:c10-myers}
+
+The second variation formula shows that positive curvature makes long geodesics unstable: they can be shortened by a
+variation. Applied to minimal geodesics, this bounds the diameter of a positively curved manifold, and hence its fundamental
+group. This is the first theorem relating curvature to topology in the course; Cartan--Hadamard (\S\ref{sec:c11-cartan}) is the
+second.
+
+\subsubsection{Ricci curvature}
+\begin{definition}
+For a unit vector $v\in T_pM$, the \emph{Ricci curvature} is
+\[
+  \Ric(v,v)=\sum_{i=1}^{n-1}K(v,e_i)=\sum_{i=1}^{n-1}\ip{R(e_i,v)v}{e_i},
+\]
+where $e_1,\dots,e_{n-1}$ is an orthonormal basis of $v^\perp$. It extends to a symmetric bilinear form $\Ric$ on $T_pM$, the
+trace of $w\mapsto R(w,v)v$. We write $\Ric\ge c$ if $\Ric(v,v)\ge c\abs{v}^2$ for all $v$.
+\end{definition}
+
+Ricci curvature is an average of sectional curvatures. On the round sphere of radius $r$, $K=1/r^2$ and $\Ric=(n-1)/r^2$.
+
+\begin{theorem}[Myers 1941; Bonnet 1855 for $K\ge1/r^2$]\label{thm:c10-myers}
+Let $M$ be a complete Riemannian manifold of dimension $n$ with $\Ric\ge(n-1)/r^2$ for some $r>0$. Then
+\begin{enumerate}[label=(\alph*)]
+  \item every geodesic of length $>\pi r$ has index $\ge1$, hence is not minimal;
+  \item $\diam(M)\le\pi r$; in particular $M$ is compact;
+  \item $\pi_1(M)$ is finite.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Let $\gamma\colon[0,1]\to M$ be a geodesic of length $L>\pi r$, so $\abs{V}=L$. Let $P_1,\dots,P_{n-1}$ be parallel fields along $\gamma$ which,
+together with $V/L$, form an orthonormal frame, and set $W_i(t)=\sin(\pi t)P_i(t)\in T_\gamma\Omega$. Then $W_i'=\pi\cos(\pi t)P_i$ and, by the
+second variation formula,
+\[
+  \frac12E_{**}(W_i,W_i)=\int_0^1\Big(\pi^2\cos^2\pi t-\sin^2\pi t\,\ip{R(P_i,V)V}{P_i}\Big)dt .
+\]
+Summing over $i$ and using $\sum_i\ip{R(P_i,V)V}{P_i}=L^2\Ric(V/L,V/L)\ge L^2(n-1)/r^2$,
+\begin{align*}
+  \frac12\sum_{i=1}^{n-1}E_{**}(W_i,W_i)&\le(n-1)\int_0^1\Big(\pi^2\cos^2\pi t-\frac{L^2}{r^2}\sin^2\pi t\Big)dt\\
+  &=\frac{n-1}{2}\Big(\pi^2-\frac{L^2}{r^2}\Big)<0 .
+\end{align*}
+So $E_{**}(W_i,W_i)<0$ for some $i$, and $E$ strictly decreases along a variation of $\gamma$ with field $W_i$. A minimal geodesic
+minimizes $E$ (Lemma~\ref{lem:c8-energy-min}), so $\gamma$ is not minimal.
+
+(b) By Hopf--Rinow, any $p,q$ are joined by a minimal geodesic, which has length $\le\pi r$ by (a). So $d(p,q)\le\pi r$. A complete
+manifold with bounded diameter is compact (closed bounded sets are compact).
+
+(c) The universal cover $\tilde M$, with the pulled-back metric, is complete and satisfies the same curvature bound, so it
+is compact by (b). The covering $\tilde M\to M$ has discrete fibres in a compact space, hence finite fibres, and the number of
+sheets is $\abs{\pi_1(M)}$.
+\end{proof}
+
+\begin{remark}
+The proof is a direct analogue of Example~\ref{ex:c9-sphere}: positive Ricci curvature makes the ``sine'' variations
+energy-decreasing as soon as the geodesic is longer than $\pi r$. In the language of the index theorem, every geodesic of
+length $>\pi r$ contains a point conjugate to its initial point.
+\end{remark}
+
+\subsubsection{Sharpness and rigidity}
+\begin{itemize}
+  \item The round sphere of radius $r$ has $\Ric=(n-1)/r^2$ and diameter exactly $\pi r$. \emph{Cheng's theorem}: equality
+        $\diam(M)=\pi r$ holds only for the round sphere.
+  \item The hypothesis must be a \emph{uniform} positive lower bound: the paraboloid $z=x^2+y^2$ has $K>0$ everywhere but is
+        complete and noncompact, since its curvature tends to $0$ at infinity.
+  \item Completeness is necessary: the punctured sphere $S^n\setminus\{\mathrm{pt}\}$ has $K=1$ and diameter $\pi$, but it is
+        incomplete and not compact.
+  \item $\RP^n=S^n/\{\pm1\}$ with the round metric has $\Ric=n-1$, diameter $\pi/2$, and $\pi_1=\Z/2$: finite, as predicted.
+\end{itemize}
+
+\subsubsection{Topological consequences}
+\begin{corollary}
+The following compact manifolds admit no Riemannian metric with positive Ricci curvature: $T^n$; $\Sigma_g$ for $g\ge1$;
+$S^1\times N$ for any compact $N$; any compact manifold with infinite fundamental group.
+\end{corollary}
+
+\begin{proof}
+On a compact manifold, $\Ric>0$ implies $\Ric\ge c>0$ by compactness, so Theorem~\ref{thm:c10-myers} applies with
+$r^2=(n-1)/c$; each listed manifold has infinite $\pi_1$.
+\end{proof}
+
+\begin{example}[Compact Lie groups]
+A compact Lie group $G$ with a bi-invariant metric has sectional curvature $K(X,Y)=\frac14\abs{[X,Y]}^2\ge0$ for orthonormal
+$X,Y$ (\S\ref{sec:c12-sun}). Hence $\Ric(X,X)=\frac14\sum_i\abs{[X,e_i]}^2$, which is positive for all $X\neq0$ iff the Lie algebra
+has trivial centre, i.e.\ $G$ is semisimple. By Myers, a compact semisimple Lie group has finite fundamental group
+(\emph{Weyl's theorem}): e.g.\ $\pi_1(\SU(n))=0$ and $\pi_1(\SO(n))=\Z/2$ for $n\ge3$, whereas $\U(n)$, whose Lie algebra has a
+centre, has $\pi_1=\Z$.
+\end{example}
+
+\subsubsection{Synge's theorem}
+The same second variation argument, applied to closed geodesics instead of geodesics between two points, gives a second
+theorem about positive curvature.
+
+\begin{theorem}[Synge 1936]\label{thm:c10-synge}
+A compact, orientable, even-dimensional Riemannian manifold with sectional curvature $K>0$ is simply connected.
+\end{theorem}
+
+\begin{proof}
+Suppose $\pi_1(M)\neq1$ and fix a nontrivial free homotopy class of loops. By compactness (Arzel\`a--Ascoli, or the broken
+geodesics of \S\ref{sec:c11-broken}) the class contains a loop $\gamma\colon[0,1]\to M$ of minimal length, which is a closed geodesic
+with constant speed $\abs V=L>0$; it also minimizes the energy among loops in the class, since $E\ge L^2$.
+
+Let $P\colon T_{\gamma(0)}M\to T_{\gamma(0)}M$ be parallel transport once around $\gamma$. It is an isometry fixing $V(0)$, and it preserves
+orientation because $M$ is orientable. So $P$ restricts to an element of $\SO(n-1)$ on the orthogonal complement of $V(0)$. Since
+$n-1$ is odd, this element has eigenvalue $1$: every rotation of an odd-dimensional space fixes a line. Hence there is a unit
+vector $w\perp V(0)$ with $Pw=w$, and its parallel transport is a \emph{closed} parallel field $W$ along $\gamma$, perpendicular to $V$.
+
+Vary $\gamma$ through the loops $\gamma_u(t)=\exp_{\gamma(t)}(uW(t))$. The second variation formula holds for such periodic variations
+with no boundary terms, since the endpoint contributions at $t=0$ and $t=1$ cancel. As $W'=0$,
+\[
+  \tfrac12E_{**}(W,W)=-\int_0^1\ip{R(W,V)V}{W}\,dt=-L^2\int_0^1K(W,V)\,dt<0 .
+\]
+So the loops $\gamma_u$ for small $u\neq0$ lie in the same free homotopy class and have less energy than $\gamma$, a contradiction.
+\end{proof}
+
+All three hypotheses are needed. $\RP^{2k}$ (round metric) is even-dimensional with $K>0$ but not orientable, and
+$\pi_1=\Z/2$; there $P=-1$ on the normal space and no closed parallel field exists. $\RP^{2k+1}$ is orientable with $K>0$ and
+$\pi_1=\Z/2$, but odd-dimensional. And the flat torus $T^2$ has $K=0$. Synge's theorem also shows that $\RP^3\times\RP^3$ admits no metric
+with $K>0$, and neither does $\RP^2\times\RP^2$ (apply the theorem to its orientable double cover, whose fundamental group is
+$\Z/2$); yet products of round metrics have $\Ric>0$, consistent with Myers.
+
+\begin{remark}
+In odd dimensions the same argument shows that a compact manifold with $K>0$ is orientable, and more generally it shows that an
+isometry of a compact oriented manifold with $K>0$ has a fixed point if it preserves orientation and $n$ is even, or reverses
+orientation and $n$ is odd (Weinstein's theorem). These are among the few general topological restrictions known for positive
+sectional curvature.
+\end{remark}
+
+\begin{example}[Area of a positively curved surface]
+Let $M$ be a complete surface with Gaussian curvature $K\ge1$. By Theorem~\ref{thm:c10-myers}, $M$ is compact. By Gauss--Bonnet
+(\S\ref{sec:c4-examples}; it holds for abstract closed surfaces as well),
+\[
+  \operatorname{area}(M)=\int_M1\,dA\le\int_MK\,dA=2\pi\chi(M)\le4\pi,
+\]
+since $\chi\le2$ for closed surfaces. Equality holds iff $K\equiv1$ and $\chi=2$, i.e.\ $M$ is the round unit sphere. In higher dimensions
+the Bishop--Gromov inequality gives the analogous volume bound under $\Ric\ge n-1$.
+\end{example}

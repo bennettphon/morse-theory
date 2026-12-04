@@ -1,0 +1,386 @@
+%% ==================================================================
+%%  Chapter 11: Morse theory on path space
+%% ==================================================================
+
+%% ------------------------------------------------------------------
+\chap{Morse theory on path space}\label{ch:path}
+
+\talk{Broken-geodesic approximation and finite-dimensional energy}{Milnor \S16}
+\label{sec:c11-broken}
+
+The path space $\Omega$ is infinite-dimensional, and we have avoided giving it a manifold structure. Milnor's way around this
+is to show that each sublevel set $\Omega^a$ deformation retracts onto a \emph{finite-dimensional} manifold of broken
+geodesics. The energy restricted to it is an honest smooth function with the same critical points, indices and nullities, so
+the finite-dimensional Morse theory of Chapters~\ref{ch:local}--\ref{ch:cells} applies directly.
+
+\subsubsection{The space of broken geodesics}
+Let $M$ be complete, $p,q\in M$, and $c>0$. Every $\omega\in\Omega^c$ lies in the closed ball $S$ of radius $\sqrt c$ about $p$, since
+$L(\omega)^2\le E(\omega)\le c$; $S$ is compact by Hopf--Rinow. By Theorem~\ref{thm:c8-uniform} and compactness there is $\eps>0$ such that
+any two points of $S$ at distance $<\eps$ are joined by a unique minimal geodesic, depending smoothly on its endpoints. Choose a
+subdivision $0=t_0<t_1<\dots<t_k=1$ with $t_i-t_{i-1}<\eps^2/c$ for all $i$.
+
+\begin{definition}
+$\Omega(t_0,\dots,t_k)$ is the set of $\omega\in\Omega$ such that each $\omega|_{[t_{i-1},t_i]}$ is a geodesic. Let
+\[
+  B=\operatorname{Int}\Omega^c(t_0,\dots,t_k)=\Omega(t_0,\dots,t_k)\cap E^{-1}[0,c)
+\]
+and $B^a=\Omega(t_0,\dots,t_k)\cap\Omega^a$.
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \draw[thick,gray] plot[smooth,tension=0.8] coordinates {(0,0) (0.8,0.9) (1.7,0.3) (2.6,1.1) (3.4,0.2) (4.3,0.8) (5,0.3)};
+  \draw[very thick,blue!60!black] (0,0) -- (0.85,0.82) -- (1.75,0.33) -- (2.6,1.1) -- (3.45,0.22) -- (4.3,0.8) -- (5,0.3);
+  \foreach \x/\y in {0/0,0.85/0.82,1.75/0.33,2.6/1.1,3.45/0.22,4.3/0.8,5/0.3}{\fill (\x,\y) circle (1.6pt);}
+  \node[below left] at (0,0) {$p$}; \node[below right] at (5,0.3) {$q$};
+  \node[above] at (0.85,0.82) {\small $\omega(t_1)$}; \node[below] at (1.75,0.33) {\small $\omega(t_2)$};
+  \node[above] at (2.6,1.1) {\small $\omega(t_3)$};
+  \node[gray] at (3.9,1.25) {\small $\omega$}; \node[blue!60!black] at (2.2,-0.2) {\small $r(\omega)$};
+\end{tikzpicture}
+\caption{A path $\omega$ (grey) and the broken geodesic $r(\omega)$ through the points $\omega(t_i)$.}
+\label{fig:broken}
+\end{figure}
+
+\begin{lemma}[Milnor \S16]\label{lem:c11-manifold}
+The map $\omega\mapsto(\omega(t_1),\dots,\omega(t_{k-1}))$ identifies $B$ with an open subset of $M\times\dots\times M$ ($k-1$ factors). In
+particular $B$ is a smooth manifold of dimension $(k-1)n$.
+\end{lemma}
+
+\begin{proof}
+For $\omega\in\Omega^c$, by Cauchy--Schwarz on $[t_{i-1},t_i]$,
+\[
+  d\big(\omega(t_{i-1}),\omega(t_i)\big)^2\le L\big(\omega|_{[t_{i-1},t_i]}\big)^2\le(t_i-t_{i-1})\int_{t_{i-1}}^{t_i}\abs{\dot\omega}^2\,dt<\frac{\eps^2}{c}\cdot c=\eps^2 .
+\]
+So consecutive points are within $\eps$ and are joined by a unique minimal geodesic. Conversely, a tuple
+$(x_1,\dots,x_{k-1})\in S^{k-1}$ with $d(x_{i-1},x_i)<\eps$ (where $x_0=p$, $x_k=q$) determines a broken geodesic of energy
+$\sum_id(x_{i-1},x_i)^2/(t_i-t_{i-1})$. The conditions ``consecutive distances $<\eps$'' and ``energy $<c$'' are open, and the
+correspondence is a bijection between $B$ and the resulting open set.
+\end{proof}
+
+\subsubsection{The approximation theorem}
+\begin{theorem}[Milnor Thm.~16.2]\label{thm:c11-approx}
+Let $E'=E|_B\colon B\to\R$. Then:
+\begin{enumerate}[label=(\alph*)]
+  \item $E'$ is smooth;
+  \item for each $a<c$, $B^a$ is compact and is a deformation retract of $\Omega^a$;
+  \item the critical points of $E'$ are exactly the unbroken geodesics from $p$ to $q$ of energy $<c$;
+  \item the index (resp.\ nullity) of the Hessian of $E'$ at such a geodesic $\gamma$ equals the index (resp.\ nullity) of $E_{**}$ at $\gamma$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) In the coordinates of Lemma~\ref{lem:c11-manifold}, $E'(x_1,\dots,x_{k-1})=\sum_id(x_{i-1},x_i)^2/(t_i-t_{i-1})$, and $d(x,y)^2$ is smooth
+for $d(x,y)<\eps$, since the minimal geodesic depends smoothly on its endpoints.
+
+(b) $B^a$ is a closed subset of the compact set $S^{k-1}$ (the condition $E'\le a<c$ forces consecutive distances $\le\sqrt{a/c}\,\eps<\eps$),
+hence compact. Define $r\colon\operatorname{Int}\Omega^c\to B$ by letting $r(\omega)$ be the broken geodesic through the points $\omega(t_i)$
+(Figure~\ref{fig:broken}). Since minimal geodesics minimize energy (Lemma~\ref{lem:c8-energy-min}, applied to each interval),
+$E(r(\omega))\le E(\omega)$. For a homotopy, given $u\in[t_{i-1},t_i]$, let
+\[
+  r_u(\omega)=\begin{cases}
+    r(\omega)&\text{on }[0,t_{i-1}],\\
+    \text{the minimal geodesic from }\omega(t_{i-1})\text{ to }\omega(u)&\text{on }[t_{i-1},u],\\
+    \omega&\text{on }[u,1].
+  \end{cases}
+\]
+Then $r_0=\id$, $r_1=r$, $r_u$ is continuous in $(u,\omega)$, $r_u$ fixes $B$, and $E(r_u(\omega))\le E(\omega)$, so $r_u$ preserves $\Omega^a$.
+Thus $B^a$ is a deformation retract of $\Omega^a$.
+
+(c) A curve $u\mapsto\omega_u$ in $B$ is a variation of $\omega$ whose field $W$ is a broken Jacobi field, and every broken Jacobi field
+arises this way. By the first variation formula, $\frac12dE'(W)=-\sum\ip{W(t_i)}{\Delta_{t_i}V}$, since each piece is a geodesic.
+Choosing $W(t_i)=\Delta_{t_i}V$ shows that critical points have no breaks.
+
+(d) The tangent space of $B$ at $\gamma$ is $T_\gamma\Omega(t_0,\dots,t_k)$, the space of broken Jacobi fields, and the Hessian of $E'$ is
+the restriction of $E_{**}$. The subdivision is fine enough for Lemma~\ref{lem:c9-split}, so the index and nullity agree.
+\end{proof}
+
+\begin{theorem}[Milnor Thm.~16.3]\label{thm:c11-finite-cw}
+If $a$ is not a critical value of $E$ and $p,q$ are not conjugate along any geodesic of energy $\le a$, then $\Omega^a$ has the
+homotopy type of a finite CW complex with one cell of dimension $\lambda$ for each geodesic $\gamma\in\Omega^a$ from $p$ to $q$ of index
+$\lambda$.
+\end{theorem}
+
+\begin{proof}
+Choose $c>a$ and $B$ as above. By Theorem~\ref{thm:c11-approx}(d) and Theorem~\ref{thm:c9-nullspace}, all critical points of $E'$ in $B^a$
+are nondegenerate, and the sublevel sets $B^b$, $b<c$, are compact. By Theorem~\ref{thm:c4-cw} applied to $E'$ on $B$ (up to level $a$),
+$B^a$ has the stated homotopy type, and $\Omega^a\simeq B^a$.
+\end{proof}
+
+\begin{example}
+In $\R^n$ there is one geodesic from $p$ to $q$, of index $0$, so every $\Omega^a$ (with $a>\abs{p-q}^2$) is contractible. Here $B$ is a
+convex open subset of $(\R^n)^{k-1}$ and $E'$ is a positive definite quadratic function plus constants.
+\end{example}
+
+\begin{remark}
+The broken geodesic approximation is a finite-dimensional ``Galerkin'' reduction, and the index theorem (Lemma~\ref{lem:c9-split})
+is exactly what guarantees that it loses no Morse-theoretic information. Modern treatments instead make $\Omega$ a Hilbert
+manifold of $H^1$ paths, on which $E$ satisfies the Palais--Smale condition; both approaches give the same results.
+\end{remark}
+
+\begin{example}[Finitely many geodesics below each energy]
+Suppose every geodesic from $p$ to $q$ of energy $\le a$ is nondegenerate (no conjugate points at $q$). Choosing $a<c$ as in
+\S\ref{sec:c11-broken}, these geodesics are the critical points of $E'$ on $B^a$ (Theorem~\ref{thm:c11-approx}), a compact subset of a
+finite-dimensional manifold. Nondegenerate critical points are isolated (Proposition~\ref{prop:c2-isolated}), so there are only
+finitely many.
+\end{example}
+\begin{example}[Broken geodesics on the circle]
+Let $M=S^1=\R/2\pi\Z$ and $p=q=0$. With the subdivision $t_i=i/k$, a broken geodesic in $B$ is determined by the points $\omega(t_i)$,
+consecutive ones less than $\pi$ apart; lifting to $\R$, it is determined by $(\theta_1,\dots,\theta_{k-1})$ with $\theta_0=0$, $\theta_k=2\pi w$ for the
+winding number $w$, and $\abs{\theta_i-\theta_{i-1}}<\pi$. Its energy is $E'=k\sum_{i=1}^k(\theta_i-\theta_{i-1})^2$, a positive definite quadratic function
+on each component, minimized at the equally spaced point $\theta_i=2\pi wi/k$, the geodesic $\gamma_w$. Straight-line homotopy in the
+$\theta$'s decreases $E'$, so $B^a$ retracts onto $\{\gamma_w:4\pi^2w^2\le a\}$, a finite set of $2\lfloor\sqrt a/(2\pi)\rfloor+1$ points.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{Morse inequalities on path space}{Milnor \S\S16--18}
+\label{sec:c11-path-morse}
+
+Passing to the limit $a\to\infty$ in Theorem~\ref{thm:c11-finite-cw} gives the fundamental theorem of Morse theory on path space:
+the whole of $\Omega(M;p,q)$ is built from cells, one for each geodesic. We deduce Morse inequalities relating geodesics to the
+homology of loop spaces, and compute the homology of $\Omega S^n$.
+
+\subsubsection{The fundamental theorem}
+\begin{theorem}[Milnor Thm.~17.3]\label{thm:c11-fundamental}
+Let $M$ be complete and let $p,q\in M$ be points that are not conjugate along any geodesic. Then $\Omega(M;p,q)$ has the homotopy
+type of a countable CW complex with one cell of dimension $\lambda$ for each geodesic from $p$ to $q$ of index $\lambda$.
+\end{theorem}
+
+\begin{proof}[Sketch]
+Choose regular values $a_0<a_1<\dots\to\infty$. By Theorem~\ref{thm:c11-finite-cw} each $\Omega^{a_i}$ has the homotopy type of a finite CW
+complex $K_i$, and the construction can be arranged so that $K_i\subset K_{i+1}$ is a subcomplex and the homotopy equivalences are
+compatible. Since $\Omega=\bigcup_i\Omega^{a_i}$, the appendix of Milnor on monotone unions gives $\Omega\simeq\bigcup_iK_i$.
+\end{proof}
+
+Two complements make this useful. First, the space of piecewise smooth paths with Milnor's topology may be replaced by
+the space $\Omega'$ of \emph{continuous} paths with the compact-open topology:
+
+\begin{theorem}[Milnor Thm.~17.1]
+The inclusion $\Omega(M;p,q)\hookrightarrow\Omega'(M;p,q)$ is a homotopy equivalence.
+\end{theorem}
+
+(The proof uses broken geodesics again: a continuous path with small enough ``modulus of continuity'' can be replaced by the
+broken geodesic through its values at the $t_i$.) Second, the hypothesis on $p,q$ is almost always satisfied and costs
+nothing:
+
+\begin{theorem}[Milnor Thm.~18.1]
+For fixed $p$, the set of points $q$ conjugate to $p$ along some geodesic has measure zero in $M$. Moreover, for a connected
+manifold the homotopy type of $\Omega(M;p,q)$ does not depend on $q$; in particular $\Omega(M;p,q)\simeq\Omega M=\Omega(M;p,p)$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:c9-exp}, $q$ is conjugate to $p$ along some geodesic iff $q$ is a critical value of $\exp_p\colon T_pM\to M$; apply
+Sard. For the second statement, a path $\beta$ from $q$ to $q'$ gives a homotopy equivalence $\Omega(M;p,q)\to\Omega(M;p,q')$, $\omega\mapsto\omega\cdot\beta$
+(concatenation), with homotopy inverse given by concatenation with $\beta^{-1}$.
+\end{proof}
+
+\subsubsection{The Morse inequalities}
+Let $C_\lambda$ be the number of geodesics from $p$ to $q$ of index $\lambda$ (possibly infinite) and $b_\lambda=\dim H_\lambda(\Omega M;\F)$. The
+arguments of \S\ref{sec:c5-morse-ineq}, applied to the finite complexes $\Omega^a$ and passed to the limit, give:
+
+\begin{corollary}
+For $p,q$ not conjugate along any geodesic and every field $\F$:
+\begin{enumerate}[label=(\alph*)]
+  \item $b_\lambda(\Omega M)\le C_\lambda$ for every $\lambda$;
+  \item $b_\lambda-b_{\lambda-1}+\dots\pm b_0\le C_\lambda-C_{\lambda-1}+\dots\pm C_0$ whenever the right side is finite;
+  \item if no two geodesics from $p$ to $q$ have indices differing by $1$, then $b_\lambda(\Omega M;\F)=C_\lambda$ and $H_*(\Omega M;\Z)$ is free.
+\end{enumerate}
+\end{corollary}
+
+The inequalities can be read in both directions. Topology forces geodesics: if $H_\lambda(\Omega M)\neq0$ then there is a geodesic of
+index $\lambda$ from $p$ to $q$. Geodesics compute topology: a lacunary configuration of indices determines $H_*(\Omega M)$.
+
+\begin{corollary}
+On a compact manifold $M$, any two non-conjugate points $p,q$ are joined by infinitely many geodesics.
+\end{corollary}
+
+\begin{proof}
+If $\pi_1(M)$ is infinite, $\Omega$ has infinitely many components, each containing a geodesic (index-$0$ cells). If $\pi_1(M)$ is
+finite, the universal cover is a compact simply connected manifold, and by a theorem of Serre (proved with the spectral
+sequence of the path fibration) its loop space has $H_\lambda(\Omega\tilde M;\F)\neq0$ for infinitely many $\lambda$, for suitable $\F$. Each such
+$\lambda$ forces a geodesic of index $\lambda$ in $\tilde M$, which projects to a geodesic in $M$.
+\end{proof}
+
+\subsubsection{The loop space of a sphere}
+Let $p,q\in S^n$ (unit sphere) with $q\neq\pm p$, at angle $d\in(0,\pi)$. The geodesics from $p$ to $q$ run along the great circle through $p$
+and $q$, and have lengths
+\[
+  d+2\pi m\quad\text{or}\quad(2\pi-d)+2\pi m,\qquad m=0,1,2,\dots .
+\]
+The points conjugate to $p$ along a unit-speed great circle are at arclength $\pi,2\pi,3\pi,\dots$, each of multiplicity $n-1$
+(Example~\ref{ex:c9-constant}). A geodesic of length $d+2\pi m$ passes $2m$ of them, and one of length $(2\pi-d)+2\pi m$ passes $2m+1$. By the
+index theorem:
+
+\begin{proposition}
+For each $k\ge0$ there is exactly one geodesic from $p$ to $q$ of index $k(n-1)$, and there are no others. Hence
+\[
+  \Omega S^n\simeq e^0\cup e^{n-1}\cup e^{2(n-1)}\cup e^{3(n-1)}\cup\cdots .
+\]
+\end{proposition}
+
+\begin{corollary}
+For $n\ge3$, $H_i(\Omega S^n;\Z)\cong\Z$ if $(n-1)\mid i$ and $0$ otherwise. The Poincar\'e series is $1/(1-t^{n-1})$.
+\end{corollary}
+
+\begin{proof}
+For $n\ge3$ the cells lie in dimensions differing by $n-1\ge2$, so the lacunary principle (Proposition~\ref{prop:c5-lacunary}) applies.
+\end{proof}
+
+For $n=2$ the cells are in every dimension and the lacunary principle does not apply; nevertheless the answer is the same
+($H_i(\Omega S^2;\Z)=\Z$ for all $i$), as one can see from the fibration $\Omega S^3\to\Omega S^2\to S^1$ coming from the Hopf map. Combining with
+$\pi_i(\Omega S^n)\cong\pi_{i+1}(S^n)$ and the Hurewicz theorem recovers $\pi_n(S^n)\cong\Z$ (via $H_{n-1}(\Omega S^n)=\Z$ and $\Omega S^n$
+being $(n-2)$-connected).
+
+\begin{remark}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item The same method applied to closed geodesics (Morse theory on the free loop space $\Lambda M$) gives the
+        Lyusternik--Fet theorem that every compact Riemannian manifold has a closed geodesic; the Gromoll--Meyer theorem
+        gives infinitely many when the Betti numbers of $\Lambda M$ are unbounded.
+  \item When $q=-p$ on $S^n$, the geodesics come in $(n-1)$-sphere families and $E$ is Morse--Bott rather than Morse. Bott's
+        extension of the theory to nondegenerate critical manifolds is exactly what is needed for the periodicity theorem
+        (\S\ref{sec:c12-sun}).
+\end{enumerate}
+\end{remark}
+
+\begin{example}[Path space of $\CP^n$]
+Give $\CP^n$ the Fubini--Study metric with curvatures between $1$ and $4$; its geodesics are closed of length $\pi$. Along a
+unit-speed geodesic the conjugate points are the $\gamma(k\pi/2)$, of multiplicity $1$ for $k$ odd and $2n-1$ for $k$ even. Two
+generic points $p,q$ lie on a unique complex line $\CP^1$, a round sphere of circumference $\pi$, and all geodesics from $p$ to $q$ lie
+in it, with lengths $d,\,\pi-d,\,\pi+d,\,2\pi-d,\dots$, where $0<d<\pi/2$. Counting conjugate points in the interior, the indices are
+\[
+  0,\ 1,\ 2n,\ 2n+1,\ 4n,\ 4n+1,\ \dots,
+\]
+with Morse polynomial $\sum_{j\ge0}(t^{2nj}+t^{2nj+1})=(1+t)/(1-t^{2n})$. Since $\Omega\CP^n\simeq S^1\times\Omega S^{2n+1}$ and $\Omega S^{2n+1}$ has
+homology $\Z$ in each degree divisible by $2n$, the Poincar\'e series of $\Omega\CP^n$ is also $(1+t)/(1-t^{2n})$. So the energy is a
+perfect Morse function, although indices $2nj$ and $2nj+1$ are adjacent and the lacunary principle does not apply.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{Curvature and topology: the Cartan--Hadamard theorem}{Milnor \S19}
+\label{sec:c11-cartan}
+
+We now apply the fundamental theorem to manifolds of nonpositive curvature. There are no conjugate points, so every geodesic
+has index $0$, and the path space is homotopy equivalent to a discrete set. The conclusion is that the universal cover is
+contractible, and in fact diffeomorphic to $\R^n$. Compare Bonnet--Myers (\S\ref{sec:c10-myers}): positive curvature makes $\pi_1$
+finite, while nonpositive curvature kills all the higher homotopy groups.
+
+\begin{theorem}[Cartan--Hadamard; Milnor Thm.~19.2]\label{thm:c11-cartan}
+Let $M$ be a complete Riemannian manifold with all sectional curvatures $\le0$, and let $p\in M$. Then:
+\begin{enumerate}[label=(\alph*)]
+  \item no two points are conjugate along any geodesic;
+  \item for any $q$, each homotopy class of paths from $p$ to $q$ (rel endpoints) contains exactly one geodesic;
+  \item $\pi_i(M)=0$ for $i\ge2$, and the universal cover $\tilde M$ is contractible;
+  \item if $M$ is simply connected, $\exp_p\colon T_pM\to M$ is a diffeomorphism; in general it is a covering map, so
+        $\tilde M\cong\R^n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) is Proposition~\ref{prop:c9-nonpositive}: for a Jacobi field, $\abs{J}^2$ is convex.
+
+(b) By (a) and the index theorem, every geodesic from $p$ to $q$ is nondegenerate of index $0$. By Theorem~\ref{thm:c11-fundamental},
+$\Omega(M;p,q)$ has the homotopy type of a CW complex with only $0$-cells, one per geodesic, i.e.\ a discrete set. So each path
+component of $\Omega(M;p,q)$ is contractible and contains exactly one geodesic. The path components are the homotopy classes of
+paths from $p$ to $q$.
+
+(c) By (b) with $q=p$, every component of $\Omega M$ is contractible, so $\pi_i(\Omega M)=0$ for $i\ge1$. Since
+$\pi_{i+1}(M)\cong\pi_i(\Omega M)$ (\S\ref{sec:c12-homotopy}), $\pi_j(M)=0$ for $j\ge2$. The universal cover has the same $\pi_j$ for $j\ge2$ and
+trivial $\pi_1$; as a manifold it has the homotopy type of a CW complex, so it is contractible by Whitehead's theorem.
+
+(d) By (a) and Proposition~\ref{prop:c9-exp}, $d(\exp_p)_v$ is invertible for every $v$, so $\exp_p$ is a local diffeomorphism. It is
+defined on all of $T_pM$ and surjective by Hopf--Rinow. If $M$ is simply connected it is injective by (b): two vectors $v\neq v'$ with
+$\exp_p(v)=\exp_p(v')$ would give two geodesics from $p$ to the same point, necessarily homotopic. In general, give $T_pM$ the pulled-back
+metric $\exp_p^*g$; the radial lines are geodesics through $0$ defined for all time, so it is complete by Hopf--Rinow, and a local
+isometry from a complete manifold is a covering map. Hence $T_pM\to M$ is the universal covering.
+\end{proof}
+
+\subsubsection{Consequences}
+\begin{corollary}
+A closed manifold of nonpositive curvature is \emph{aspherical}: it is a $K(\pi,1)$ for $\pi=\pi_1(M)$. Its fundamental group is
+infinite (indeed torsion-free), and its homotopy type is determined by $\pi_1(M)$.
+\end{corollary}
+
+\begin{proof}
+Asphericity is part (c). If $\pi_1(M)$ were finite, $\tilde M$ would be a closed manifold that is contractible, impossible since
+$H_n(\tilde M;\F_2)\cong\F_2$. If $\pi_1(M)$ contained an element of finite order $m$, the corresponding cover $\tilde M/(\Z/m)$ would be a
+finite-dimensional $K(\Z/m,1)$, but $H_i(\Z/m;\Z)\neq0$ for infinitely many $i$. Finally, aspherical CW complexes with isomorphic
+$\pi_1$ are homotopy equivalent.
+\end{proof}
+
+\begin{example}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item Flat tori $T^n$, closed hyperbolic surfaces $\Sigma_g$ ($g\ge2$), and closed hyperbolic $n$-manifolds have nonpositive
+        curvature. Their universal covers are $\R^n$ and hyperbolic space $\mathbb H^n$, both diffeomorphic to $\R^n$.
+  \item $S^n$ ($n\ge2$), $\RP^n$, $\CP^n$, $S^2\times S^1$ (since $\pi_2\neq0$), and every closed simply connected manifold admit no
+        metric of nonpositive curvature. Neither does any closed manifold with a finite or torsion-containing $\pi_1$.
+  \item In dimension $2$ these are exactly the obstructions given by Gauss--Bonnet: $\int K=2\pi\chi$, and surfaces with
+        $\chi>0$ ($S^2$, $\RP^2$) admit no metric with $K\le0$.
+\end{enumerate}
+\end{example}
+
+\subsubsection{Convexity and Cartan's fixed point theorem}
+On a simply connected complete manifold $\tilde M$ with $K\le0$ (a \emph{Hadamard manifold}), any two points are joined by a unique
+geodesic, and Proposition~\ref{prop:c9-nonpositive} upgrades to: for every $x_0$, the function $d(x_0,\cdot)^2$ is smooth and strictly
+convex along every geodesic (Example~\ref{ex:c11-convex}). This convexity has strong consequences.
+
+\begin{proposition}[Cartan's fixed point theorem]\label{prop:c11-fixed}
+A finite group $G$ of isometries of a Hadamard manifold $\tilde M$ has a common fixed point.
+\end{proposition}
+
+\begin{proof}
+Fix $x_0$ and let $F(x)=\max_{g\in G}d(x,gx_0)^2$. As a maximum of finitely many strictly convex functions, $F$ is strictly convex
+along geodesics, and $F(x)\to\infty$ as $x\to\infty$, so $F$ attains its minimum. The minimum point is unique: if $x\neq y$ were both
+minima, $F$ would be smaller at the midpoint of the geodesic between them. Since $G$ permutes the orbit $Gx_0$, $F(hx)=F(x)$ for
+$h\in G$, so $h$ maps the unique minimum to itself.
+\end{proof}
+
+This gives a second proof that $\pi_1(M)$ is torsion-free when $K\le0$: an element of order $m$ would generate a finite group of
+deck transformations of $\tilde M$, which by Proposition~\ref{prop:c11-fixed} has a fixed point. But nontrivial deck
+transformations act without fixed points. Table~\ref{tab:c11-curvature} summarizes the contrast with the Bonnet--Myers theorem.
+
+\begin{table}[t]
+\caption{Positive versus nonpositive curvature}\label{tab:c11-curvature}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}@{}}
+\toprule
+ & $\Ric\ge(n-1)/r^2>0$ (Myers) & $K\le0$ (Cartan--Hadamard) \\
+\midrule
+Second variation & index $\ge1$ beyond length $\pi r$ & every geodesic has index $0$ \\
+Conjugate points & within distance $\pi r$ & none \\
+Diameter & $\le\pi r$; $M$ compact & universal cover $\cong\R^n$ \\
+$\pi_1$ & finite & torsion-free; infinite if $M$ is closed \\
+Higher $\pi_i$ & no restriction from this & all vanish \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Preissman's theorem}: if $M$ is closed with $K<0$, every nontrivial abelian subgroup of $\pi_1(M)$ is infinite cyclic.
+        So $T^n$ ($n\ge2$) and $\Sigma_g\times\Sigma_h$ admit metrics with $K\le0$ but none with $K<0$, since their fundamental groups
+        contain $\Z^2$.
+  \item \emph{Growth}: Milnor (1968) showed that if $M$ is closed with $K<0$, then $\pi_1(M)$ has exponential growth; in contrast
+        $\Ric\ge0$ forces polynomial growth (Milnor, via Bishop--Gromov). Curvature is visible in the large-scale geometry of
+        the fundamental group.
+\end{enumerate}
+\end{remark}
+
+\begin{example}[Convexity of the distance function]\label{ex:c11-convex}
+Let $\tilde M$ be a Hadamard manifold and $p\in\tilde M$. By Theorem~\ref{thm:c11-cartan}(d), $\exp_p$ is a diffeomorphism and
+$d(p,\exp_pv)=\abs v$, so $f=d(p,\cdot)^2=\abs{\exp_p^{-1}(\cdot)}^2$ is smooth. Let $c(s)$ be a geodesic and $\alpha(s,t)=\exp_p(t\,v(s))$ with
+$v(s)=\exp_p^{-1}c(s)$, a variation through radial geodesics with $f(c(s))=E(\alpha_s)$. Its variation field $J$ is a Jacobi field with
+$J(0)=0$ and $J(1)=c'(s)$. The second variation, with the endpoint moving along the geodesic $c$ (so the boundary term vanishes), is
+\[
+  \frac{d^2}{ds^2}f(c(s))=2\int_0^1\big(\abs{J'}^2-\ip{R(J,V)V}{J}\big)\,dt\ge2\int_0^1\abs{J'}^2\,dt>0,
+\]
+since $K\le0$, and $J'\equiv0$ would force $J\equiv J(0)=0$. So $f$ is strictly convex along every geodesic.
+\end{example}
+\begin{example}[Hyperbolic surface times a circle]
+Let $\Sigma$ be a closed hyperbolic surface. The product metric on $\Sigma\times S^1$ has $K\le0$: the curvature of a plane spanned by
+$(a,b),(c,d)$ is a nonnegative combination of curvatures of the factors, here $-1$ and $0$. But $\pi_1(\Sigma\times S^1)=\pi_1(\Sigma)\times\Z$
+contains $\Z^2$, generated by any nontrivial element of $\pi_1(\Sigma)$ and the generator of $\Z$. By Preissman's theorem, $\Sigma\times S^1$
+admits no metric with $K<0$.
+\end{example}

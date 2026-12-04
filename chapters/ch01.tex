@@ -1,0 +1,188 @@
+%% ==================================================================
+%%  Chapter 1: Preliminaries
+%% ==================================================================
+
+\chap{Preliminaries}\label{ch:prelim}
+This chapter collects the background used throughout: smooth manifolds and maps, vector fields and Riemannian metrics,
+and homotopy and cell complexes. Readers who know this material can go straight to Chapter~\ref{ch:local}. Standard
+references are \cite{Lee}, \cite{GuilleminPollack} and \cite[Ch.~0]{Hatcher}.
+
+\subsection{Smooth manifolds and maps}\label{sec:c1-manifolds}
+A \emph{smooth manifold} of dimension $n$ is a second countable Hausdorff space $M$ with a maximal atlas of charts
+$\varphi_\alpha\colon U_\alpha\to\R^n$ (homeomorphisms onto open sets) whose transition maps
+$\varphi_\beta\circ\varphi_\alpha^{-1}$ are $C^\infty$. A map $F\colon M\to N$ is \emph{smooth} if it is $C^\infty$ in
+charts; a \emph{diffeomorphism} is a smooth bijection with smooth inverse. Coordinates $(x_1,\dots,x_n)$ on $U$ mean
+the components of a chart.
+
+\begin{example}\label{ex:c1-manifolds}
+The manifolds that recur in these notes:
+\begin{enumerate}[label=(\alph*)]
+  \item the sphere $S^n=\{x\in\R^{n+1}:\abs{x}=1\}$ and the torus $T^n=S^1\times\dots\times S^1$;
+  \item real and complex projective space $\RP^n=S^n/\{\pm1\}$ and $\CP^n=(\C^{n+1}\setminus 0)/\C^\times$, with
+        homogeneous coordinates $[z_0:\dots:z_n]$ and charts $\{z_k\neq 0\}\cong\C^n$;
+  \item the closed orientable surface $\Sigma_g$ of genus $g$;
+  \item the matrix groups $\Or(n)$, $\SO(n)$, $\U(n)$, $\SU(n)$, and the complex Grassmannian $\Gr_k(\C^n)$ of
+        $k$-dimensional subspaces of $\C^n$.
+\end{enumerate}
+\end{example}
+
+\subsubsection{Tangent vectors and differentials}
+The tangent space $T_pM$ is the $n$-dimensional vector space of derivations at $p$, i.e.\ linear maps
+$v\colon C^\infty(M)\to\R$ with $v(fg)=f(p)v(g)+g(p)v(f)$. In coordinates a basis is
+$\partial/\partial x_1|_p,\dots,\partial/\partial x_n|_p$. Equivalently, $T_pM$ is the set of velocity vectors
+$\dot\gamma(0)$ of curves through $p$, where $\dot\gamma(0)f=(f\circ\gamma)'(0)$. The tangent spaces glue to the
+\emph{tangent bundle} $TM$, a $2n$-manifold.
+
+A smooth map $F\colon M\to N$ has a \emph{differential} $dF_p\colon T_pM\to T_{F(p)}N$, $dF_p(v)(g)=v(g\circ F)$; in
+coordinates it is the Jacobian matrix, and the chain rule reads $d(G\circ F)_p=dG_{F(p)}\circ dF_p$. For a function
+$f\colon M\to\R$ we identify $df_p$ with the covector $v\mapsto v(f)$, so in coordinates
+$df_p=\sum_i \pd{f}{x_i}(p)\,dx_i$.
+
+\subsubsection{Critical points and regular values}
+\begin{definition}\label{def:c1-critical}
+Let $F\colon M\to N$ be smooth. A point $p\in M$ is a \emph{critical point} of $F$ if $dF_p$ is not surjective, and
+a \emph{regular point} otherwise. A value $c\in N$ is a \emph{critical value} if $F^{-1}(c)$ contains a critical
+point, and a \emph{regular value} otherwise (so values not attained are regular). For $f\colon M\to\R$, $p$ is
+critical exactly when $df_p=0$, i.e.\ all partial derivatives vanish at $p$.
+\end{definition}
+
+\begin{theorem}[Inverse function theorem]\label{thm:c1-ift}
+If $F\colon M\to N$ is smooth and $dF_p$ is an isomorphism, then $F$ restricts to a diffeomorphism from a
+neighbourhood of $p$ onto a neighbourhood of $F(p)$.
+\end{theorem}
+
+In practice we use it to produce new coordinate systems: if $u_1,\dots,u_n$ are smooth functions near $p$ whose
+differentials at $p$ are linearly independent, then $(u_1,\dots,u_n)$ are local coordinates near $p$. This is
+exactly how the Morse lemma will be proved in \S\ref{sec:c2-morse-lemma}.
+
+\begin{theorem}[Regular value theorem]\label{thm:c1-regular-value}
+If $c$ is a regular value of $F\colon M^n\to N^k$, then $F^{-1}(c)$ is a closed embedded submanifold of $M$ of
+dimension $n-k$, with $T_p F^{-1}(c)=\ker dF_p$. If $a$ is a regular value of $f\colon M\to\R$, then
+$M^a=f^{-1}(-\infty,a]$ is a smooth manifold with boundary $\partial M^a=f^{-1}(a)$.
+\end{theorem}
+
+For instance $S^n$ is the preimage of the regular value $1$ of $x\mapsto\abs{x}^2$, and $\U(n)$ is the preimage of
+$I$ under $A\mapsto A^*A$ (a regular value onto the space of Hermitian matrices), of dimension $n^2$.
+
+\begin{example}[The height function on a sphere]\label{ex:c1-sphere-height}
+Let $f(x)=x_{n+1}$ on $S^n$. Its differential at $x$ is $dx_{n+1}$ restricted to $T_xS^n=x^\perp$, which vanishes iff $e_{n+1}\perp x^\perp$,
+i.e.\ $x=\pm e_{n+1}$. So $f$ has exactly two critical points, the poles. The sublevel sets are: empty for $a<-1$; the south pole for
+$a=-1$; the closed cap $\{x_{n+1}\le a\}$, a closed $n$-disk, for $-1<a<1$; and all of $S^n$ for $a\ge1$. The topology changes only at
+the critical values: a point appears at $a=-1$, and at $a=1$ the complement of the cap, an open $n$-disk, is filled in.
+\end{example}
+
+\subsubsection{Orientation and degree}
+An \emph{orientation} of a real vector space is an equivalence class of ordered bases, two bases being equivalent when the
+change-of-basis matrix has positive determinant. A manifold is \emph{orientable} if it has an atlas whose transition maps
+have positive Jacobian determinant everywhere; an orientation is a choice of such an atlas (up to equivalence), and then each
+$T_pM$ is oriented. Spheres, tori, $\CP^n$ and all Lie groups are orientable; $\RP^n$ is orientable iff $n$ is odd; the Klein
+bottle is not orientable.
+
+Let $F\colon M\to N$ be a smooth map between closed oriented manifolds of the same dimension, and $y\in N$ a regular value. Then
+\[
+  \deg F=\sum_{x\in F^{-1}(y)}\operatorname{sign}\det dF_x
+\]
+is a finite sum, independent of $y$ and unchanged under homotopy of $F$ \cite[Ch.~3]{GuilleminPollack}. Equivalently
+$F_*[M]=(\deg F)\,[N]$ on top homology, and $\int_MF^*\omega=\deg F\int_N\omega$ for every $n$-form $\omega$. For non-orientable
+manifolds the same count modulo $2$ gives the \emph{mod~$2$ degree}.
+
+\begin{example}\label{ex:c1-degree}
+The map $z\mapsto z^k$ on $S^1\subset\C$ has degree $k$: each point has $\abs k$ preimages, all with sign $\operatorname{sign}k$. The
+antipodal map $x\mapsto-x$ of $S^n$ is the composite of $n+1$ reflections, each of degree $-1$, so it has degree $(-1)^{n+1}$. This
+sign gives the cellular boundary maps of $\RP^n$ (\S\ref{sec:c5-cellular}), and the degree of the Gauss map gives the
+Gauss--Bonnet theorem (\S\ref{sec:c4-examples}).
+\end{example}
+
+\subsection{Vector fields and Riemannian metrics}\label{sec:c1-metrics}
+
+\subsubsection{Bump functions and partitions of unity}
+Many constructions in these notes are made locally and then patched together. The basic tool is the smooth function
+\[
+  h(t)=\begin{cases}e^{-1/t}&t>0,\\0&t\le0,\end{cases}
+\]
+all of whose derivatives vanish at $t=0$. Then $\psi(t)=h(t)/\big(h(t)+h(1-t)\big)$ is smooth, equal to $0$ for $t\le0$ and to $1$ for
+$t\ge1$, and $\beta(x)=\psi(2-\abs x)$ is a smooth function on $\R^n$ equal to $1$ on the unit ball and to $0$ outside the ball of
+radius~$2$.
+
+\begin{lemma}\label{lem:c1-bump}
+Let $K\subset U\subset M$ with $K$ compact and $U$ open. There is a smooth $\chi\colon M\to[0,1]$ with compact support in $U$ and
+$\chi=1$ on a neighbourhood of $K$.
+\end{lemma}
+
+\begin{proof}
+Cover $K$ by finitely many coordinate balls $B_i$ whose closed doubles $2\bar B_i$ lie in $U$, let $\beta_i$ be the bump function above in
+the coordinates of $B_i$ (extended by $0$), and set $\chi=\psi\big(\sum_i\beta_i\big)$. On $\bigcup B_i\supset K$ the sum is $\ge1$, so $\chi=1$ there.
+\end{proof}
+
+A \emph{partition of unity} subordinate to an open cover $\{U_\alpha\}$ is a family of smooth functions $\rho_\alpha\colon M\to[0,1]$ with
+$\operatorname{supp}\rho_\alpha\subset U_\alpha$, such that every point has a neighbourhood meeting only finitely many supports, and
+$\sum_\alpha\rho_\alpha=1$. Partitions of unity exist for every open cover of a manifold \cite[Ch.~2]{Lee}; the proof uses second
+countability to arrange local finiteness. They let us glue local objects whenever the defining condition is preserved by
+convex combinations: Riemannian metrics (below), lifts of vector fields (Theorem~\ref{thm:c3-ehresmann}), and compactly
+supported vector fields (\S\ref{sec:c3-flows}).
+
+\subsubsection{Vector fields}
+A \emph{vector field} is a smooth section $X$ of $TM$; it acts on functions by $(Xf)(p)=X_p(f)$. The \emph{Lie
+bracket} $[X,Y]f=X(Yf)-Y(Xf)$ is again a vector field, and coordinate fields commute:
+$[\partial/\partial x_i,\partial/\partial x_j]=0$. Integral curves and flows of vector fields are discussed in
+\S\ref{sec:c3-flows}.
+
+\subsubsection{Riemannian metrics and gradients}
+A \emph{Riemannian metric} $g=\ip{\cdot}{\cdot}$ is a smoothly varying inner product on the tangent spaces; in
+coordinates $g_{ij}=\ip{\partial_i}{\partial_j}$ is a positive definite symmetric matrix of functions. Every
+manifold admits one: patch together the Euclidean metrics of charts with a partition of unity (a convex combination
+of inner products is an inner product). The \emph{gradient} of $f$ is the vector field determined by
+\[
+  \ip{\grad f}{X}=df(X)=Xf\quad\text{for all vector fields }X;
+\]
+in coordinates $\grad f=\sum_{i,j}g^{ij}\,(\partial f/\partial x_j)\,\partial/\partial x_i$, where $(g^{ij})$ is the inverse matrix of $(g_{ij})$.
+Its zeros are exactly the critical points of $f$. Unlike $df$, the gradient depends on the metric.
+
+\begin{example}[The boundary of a sublevel set]
+Let $a$ be a regular value of $f$, so that $M^a$ is a manifold with boundary $f^{-1}(a)$ (Theorem~\ref{thm:c1-regular-value}). For any
+metric, $\grad f$ is orthogonal to the level set, since $\ip{\grad f}{X}=df(X)=0$ for $X$ tangent to $f^{-1}(a)$; and
+$df(\grad f)=\abs{\grad f}^2>0$, so $f$ increases in the direction of $\grad f$, which therefore points out of $M^a$. Hence
+$\grad f/\abs{\grad f}$ is the outward unit normal along $\partial M^a$.
+\end{example}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.8,>=Stealth]
+  \torusbase
+  \draw[->] (4.4,-2.9) -- (4.4,2.9) node[above] {$f$};
+  \foreach \y/\l in {-2.4/0,-1.25/1,1.25/1,2.4/2}{\node[right] at (2.25,\y) {\small index $\l$};}
+\end{tikzpicture}
+\caption{The height function on an upright torus has four critical points, of indices $0,1,1,2$.}
+\label{fig:torus}
+\end{figure}
+
+\subsection{Homotopy and cell complexes}\label{sec:c1-cells}
+Maps $f_0,f_1\colon X\to Y$ are \emph{homotopic} ($f_0\simeq f_1$) if they are joined by a continuous family
+$f_t$. A map $f\colon X\to Y$ is a \emph{homotopy equivalence} if there is $g\colon Y\to X$ with $g f\simeq\id_X$ and
+$f g\simeq \id_Y$; we then write $X\simeq Y$. A subspace $A\subset X$ is a \emph{deformation retract} if there is a
+homotopy $r_t\colon X\to X$ with $r_0=\id$, $r_1(X)\subset A$ and $r_t|_A=\id_A$ for all $t$; then the inclusion
+$A\hookrightarrow X$ is a homotopy equivalence.
+
+\subsubsection{Attaching cells}
+Let $D^\lambda$ be the closed unit disk in $\R^\lambda$, $S^{\lambda-1}=\partial D^\lambda$, and
+$e^\lambda=D^\lambda$ viewed as a ``$\lambda$-cell''. Given a continuous map $\varphi\colon S^{\lambda-1}\to X$,
+\[
+  X\cup_\varphi e^\lambda = \big(X\sqcup D^\lambda\big)\big/\big(u\sim\varphi(u)\ \text{for } u\in S^{\lambda-1}\big)
+\]
+is the space obtained by \emph{attaching a $\lambda$-cell} along $\varphi$. A $0$-cell is a point attached along
+the empty map, i.e.\ a new disjoint point. Up to homotopy equivalence, $X\cup_\varphi e^\lambda$ depends only on the homotopy
+class of $\varphi$ (Lemma~\ref{lem:c4-homotopic}).
+
+A \emph{CW complex} is a space built from the empty set by attaching cells, in order of increasing dimension, with the weak
+topology when there are infinitely many cells. The union of the cells of dimension $\le k$ is the \emph{$k$-skeleton}. Spheres
+are $S^n=e^0\cup e^n$, and the torus is $T^2=e^0\cup e^1\cup e^1\cup e^2$, with the $2$-cell attached along the commutator of the two
+loops. CW complexes are studied further in \S\ref{sec:c4-cw}.
+
+\begin{example}[The upright torus]\label{ex:c1-torus}
+Let $M$ be a torus standing upright and $f$ the
+height (Figure~\ref{fig:torus}), with a minimum $p$, saddles $q$ and $r$ at the bottom and top of the hole, and a maximum $s$. As
+$a$ increases, $M^a$ is empty, then a disk ($\simeq e^0$), then a cylinder (the disk with a $1$-cell attached), then a torus minus a
+disk (a second $1$-cell), and finally $M$ (a $2$-cell capping off the boundary circle). Each critical point attaches one cell,
+of dimension equal to the number of independent directions in which $f$ decreases there. Chapters~\ref{ch:local}--\ref{ch:cells}
+prove that this happens for every Morse function.
+\end{example}

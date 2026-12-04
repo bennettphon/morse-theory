@@ -1,0 +1,390 @@
+%% ==================================================================
+%%  Chapter 5: Homology and the Morse inequalities
+%% ==================================================================
+
+%% ------------------------------------------------------------------
+\chap{Homology and the Morse inequalities}\label{ch:homology}
+
+\talk{Chain complexes and homology}{\cite[Ch.~2]{Hatcher}}
+\label{sec:c5-homology}
+
+To turn ``one cell per critical point'' into inequalities we need an invariant that can be computed from a cell
+structure and that does not depend on it. That invariant is homology. This section reviews the algebra of chain
+complexes and the properties of singular homology that Morse theory uses. Proofs are in~\cite[Ch.~2]{Hatcher}.
+
+\subsubsection{Chain complexes}
+\begin{definition}
+A \emph{chain complex} $(C_*,\partial)$ is a sequence of abelian groups (or vector spaces over a field $\F$) and
+homomorphisms
+\[
+  \cdots\xrightarrow{\ \partial\ }C_{k+1}\xrightarrow{\ \partial\ }C_k\xrightarrow{\ \partial\ }C_{k-1}\xrightarrow{\ \partial\ }\cdots
+\]
+with $\partial\circ\partial=0$. Elements of $Z_k=\ker(\partial\colon C_k\to C_{k-1})$ are \emph{cycles}, elements of
+$B_k=\im(\partial\colon C_{k+1}\to C_k)$ are \emph{boundaries}, and $H_k(C)=Z_k/B_k$ is the $k$-th \emph{homology}.
+\end{definition}
+
+A \emph{chain map} $\phi\colon C\to D$ commutes with $\partial$ and so induces $\phi_*\colon H_*(C)\to H_*(D)$. Chain
+maps $\phi,\psi$ are \emph{chain homotopic} if $\phi-\psi=\partial K+K\partial$ for maps $K\colon C_k\to D_{k+1}$;
+chain homotopic maps induce the same map on homology.
+
+\begin{theorem}[Long exact sequence]\label{thm:c5-les}
+A short exact sequence of chain complexes $0\to A\to B\to C\to0$ induces a long exact sequence
+\[
+  \cdots\to H_k(A)\to H_k(B)\to H_k(C)\xrightarrow{\ \delta\ }H_{k-1}(A)\to H_{k-1}(B)\to\cdots,
+\]
+where the connecting map $\delta$ sends $[c]$ to $[a]$ with $a$ the preimage of $\partial b$ for a lift $b$ of $c$.
+\end{theorem}
+
+\begin{lemma}[Euler characteristic of a complex]\label{lem:c5-euler}
+If $C_*$ is a finite-dimensional complex of $\F$-vector spaces (finitely many nonzero, each finite-dimensional),
+then $\sum_k(-1)^k\dim C_k=\sum_k(-1)^k\dim H_k(C)$.
+\end{lemma}
+
+\begin{proof}
+Let $z_k=\dim Z_k$ and $b_k=\dim B_k$. Rank--nullity for $\partial\colon C_k\to C_{k-1}$ gives $\dim C_k=z_k+b_{k-1}$,
+and $\dim H_k=z_k-b_k$. Summing with signs, the $b$'s telescope.
+\end{proof}
+
+\subsubsection{Singular homology}
+A \emph{singular $k$-simplex} in a space $X$ is a continuous map $\sigma\colon\Delta^k\to X$ from the standard
+simplex. $C_k(X)$ is the free abelian group on singular $k$-simplices, and
+$\partial\sigma=\sum_{i=0}^k(-1)^i\sigma|_{[v_0,\dots,\hat v_i,\dots,v_k]}$. One checks $\partial^2=0$; the homology
+is $H_k(X)$. For $A\subset X$ the quotient $C_*(X)/C_*(A)$ gives \emph{relative homology} $H_k(X,A)$. With
+coefficients in a ring $R$ (we mostly use a field $\F$) one tensors with $R$ first.
+
+The properties we use (the Eilenberg--Steenrod axioms, essentially):
+\begin{enumerate}[label=(H\arabic*)]
+  \item \emph{Functoriality}: a map of pairs $(X,A)\to(Y,B)$ induces $H_k(X,A)\to H_k(Y,B)$.
+  \item \emph{Homotopy invariance}: homotopic maps induce equal maps; homotopy equivalences induce isomorphisms.
+  \item \emph{Exactness}: for $A\subset X$ there is a long exact sequence
+        $\cdots\to H_k(A)\to H_k(X)\to H_k(X,A)\to H_{k-1}(A)\to\cdots$, and more generally for triples
+        $Z\subset Y\subset X$,
+        \[
+          \cdots\to H_k(Y,Z)\to H_k(X,Z)\to H_k(X,Y)\xrightarrow{\ \delta\ }H_{k-1}(Y,Z)\to\cdots .
+        \]
+  \item \emph{Excision}: if $\overline U\subset\operatorname{int}A$ then $H_k(X\setminus U,A\setminus U)\to H_k(X,A)$ is an
+        isomorphism. For ``good pairs'' (e.g.\ CW pairs), $H_k(X,A)\cong\tilde H_k(X/A)$.
+  \item \emph{Dimension}: $H_0(\mathrm{pt})=\Z$ and $H_k(\mathrm{pt})=0$ for $k\neq0$.
+  \item \emph{Additivity}: $H_k$ of a disjoint union is the direct sum.
+\end{enumerate}
+Here $\tilde H$ is reduced homology: $\tilde H_k=H_k$ for $k>0$ and $H_0=\tilde H_0\oplus\Z$ for $X\neq\varnothing$.
+$H_0(X)$ is free on the path components of $X$.
+
+\subsubsection{Spheres and cells}
+\begin{proposition}\label{prop:c5-spheres}
+$\tilde H_k(S^n)\cong\Z$ for $k=n$ and $0$ otherwise. Consequently $H_k(D^n,S^{n-1})\cong\Z$ for $k=n$ and $0$
+otherwise.
+\end{proposition}
+
+\begin{proof}
+The pair $(D^n,S^{n-1})$ is good with quotient $S^n$, so $H_k(D^n,S^{n-1})\cong\tilde H_k(S^n)$, while the long exact
+sequence of the pair (with $D^n$ contractible) gives $H_k(D^n,S^{n-1})\cong\tilde H_{k-1}(S^{n-1})$. Induct on $n$,
+starting from $S^0$ (two points).
+\end{proof}
+
+The following is the bridge between homology and Morse theory.
+
+\begin{corollary}\label{cor:c5-attach}
+If $Y=X\cup_\varphi e^\lambda$, then $H_k(Y,X)\cong\Z$ for $k=\lambda$ and $0$ otherwise. More generally, if $Y$ is $X$
+with cells $e^{\lambda_1},\dots,e^{\lambda_j}$ attached, $H_k(Y,X)$ is free abelian on the cells of dimension $k$.
+\end{corollary}
+
+\begin{proof}
+$(Y,X)$ is a good pair with $Y/X=\bigvee_iS^{\lambda_i}$, and $\tilde H_k(\bigvee S^{\lambda_i})=\bigoplus\tilde H_k(S^{\lambda_i})$.
+\end{proof}
+
+Combined with Theorems~\ref{thm:c3-no-crit} and~\ref{thm:c3-crossing}: if $c$ is the only critical value in
+$[a,b]$, attained at critical points of indices $\lambda_1,\dots,\lambda_j$, then
+\begin{equation}\label{eq:c5-local}
+  H_k(M^b,M^a;\F)\cong\F^{\#\{i\,:\,\lambda_i=k\}} .
+\end{equation}
+(Use homotopy invariance for pairs: $(M^b,M^a)\simeq(M^{c+\eps},M^{c-\eps})\simeq(M^{c-\eps}\cup\bigcup e^{\lambda_i},M^{c-\eps})$.)
+Equation~\eqref{eq:c5-local} is all that the Morse inequalities need.
+
+\subsubsection{Betti numbers}
+For a field $\F$ the \emph{Betti numbers} are $b_k(X;\F)=\dim_\F H_k(X;\F)$, and the \emph{Poincar\'e polynomial}
+is $P_t(X)=\sum_kb_kt^k$ (when finite). The universal coefficient theorem says $b_k(X;\Q)$ is the rank of $H_k(X;\Z)$,
+while $b_k(X;\F_p)$ also sees $p$-torsion. For example $H_1(\RP^2;\Z)=\Z/2$, so $b_1(\RP^2;\Q)=0$ but
+$b_1(\RP^2;\F_2)=1$.
+
+\begin{example}
+$H_k(S^n)$: $\Z$ in degrees $0,n$. $H_k(T^2)$: $\Z,\Z^2,\Z$. $H_k(\Sigma_g)$: $\Z,\Z^{2g},\Z$. These are computed most
+easily with cellular homology, the subject of the next section.
+\end{example}
+
+\begin{example}[How one critical point changes the Betti numbers]
+Let $a<c<b$ with a single critical point of index $\lambda$ in $f^{-1}[a,b]$, at level $c$. By~\eqref{eq:c5-local}, $H_*(M^b,M^a;\F)$ is
+$\F$ in degree $\lambda$ and $0$ otherwise, so the long exact sequence of the pair reduces to
+\[
+  0\to H_\lambda(M^a)\to H_\lambda(M^b)\to\F\xrightarrow{\ \partial\ }H_{\lambda-1}(M^a)\to H_{\lambda-1}(M^b)\to0,
+\]
+with $H_i(M^a)\cong H_i(M^b)$ for $i\neq\lambda,\lambda-1$. If $\partial=0$, then $b_\lambda$ increases by one; if $\partial\neq0$, then $b_{\lambda-1}$ decreases by
+one. Either way $\chi$ changes by $(-1)^\lambda$, and each critical point changes exactly one Betti number. This is the mechanism behind
+the Morse inequalities of \S\ref{sec:c5-morse-ineq}.
+\end{example}
+\begin{example}[Euler characteristic over $\Z$]
+Lemma~\ref{lem:c5-euler} also holds for a finite chain complex $C_*$ of finitely generated free abelian groups, with ranks in place of
+dimensions. Write $Z_k=\ker d_k$ and $B_k=\im d_{k+1}$. Rank is additive on short exact sequences, so $0\to Z_k\to C_k\to B_{k-1}\to0$ and
+$0\to B_k\to Z_k\to H_k\to0$ give $\rank C_k=\rank Z_k+\rank B_{k-1}$ and $\rank Z_k=\rank B_k+\rank H_k$. Taking the alternating sum,
+the terms $\rank B_k$ cancel in pairs and $\sum(-1)^k\rank C_k=\sum(-1)^k\rank H_k$.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{Cellular homology and examples}{\cite[\S2.2]{Hatcher}}
+\label{sec:c5-cellular}
+
+Singular homology is defined with uncountably many simplices; cellular homology computes the same groups from a
+chain complex with one generator per cell. For a CW structure coming from a Morse function, the generators are the
+critical points, which is the prototype of the Morse complex of Chapter~\ref{ch:morse-homology}.
+
+\subsubsection{The cellular chain complex}
+Let $X$ be a CW complex with skeleta $X^{(k)}$. By Corollary~\ref{cor:c5-attach},
+\[
+  C_k^{CW}(X)\coloneqq H_k\big(X^{(k)},X^{(k-1)}\big)\cong\Z^{\#\{k\text{-cells}\}},
+\]
+with a basis given by the cells (each oriented by a choice of generator of $H_k(D^k,S^{k-1})$). Define
+$d_k\colon C_k^{CW}\to C_{k-1}^{CW}$ as the composite
+\[
+  H_k\big(X^{(k)},X^{(k-1)}\big)\xrightarrow{\ \delta\ }H_{k-1}\big(X^{(k-1)}\big)\xrightarrow{\ j\ }H_{k-1}\big(X^{(k-1)},X^{(k-2)}\big)
+\]
+of the connecting map of the pair and the map induced by inclusion. Then $d_{k-1}d_k=0$, since it contains the
+composite of two consecutive maps $H_{k-1}(X^{(k-1)})\to H_{k-1}(X^{(k-1)},X^{(k-2)})\to H_{k-2}(X^{(k-2)})$ of a long exact
+sequence.
+
+\begin{theorem}\label{thm:c5-cellular}
+$H_k(C^{CW}_*(X),d)\cong H_k(X)$, and likewise with any coefficients.
+\end{theorem}
+
+\begin{proof}[Sketch]
+From the long exact sequences of the pairs $(X^{(k)},X^{(k-1)})$ and $H_i(X^{(k)},X^{(k-1)})=0$ for $i\neq k$, one gets
+$H_i(X^{(k)})=0$ for $i>k$ and $H_i(X^{(k+1)})\cong H_i(X)$ for $i<k+1$ (for finite complexes; a compactness argument
+handles the rest). A diagram chase then identifies $\ker d_k/\im d_{k+1}$ with $H_k(X^{(k+1)})\cong H_k(X)$.
+\end{proof}
+
+\begin{proposition}[Cellular boundary formula]\label{prop:c5-boundary}
+$d(e^k_\alpha)=\sum_\beta d_{\alpha\beta}\,e^{k-1}_\beta$, where $d_{\alpha\beta}$ is the degree of the composite
+\[
+  S^{k-1}\xrightarrow{\ \varphi_\alpha\ }X^{(k-1)}\longrightarrow X^{(k-1)}\big/\big(X^{(k-1)}\setminus e^{k-1}_\beta\big)\cong S^{k-1}
+\]
+of the attaching map of $e^k_\alpha$ and the map collapsing everything but the cell $e^{k-1}_\beta$.
+\end{proposition}
+
+For $k=1$: $d(e^1)=v_+-v_-$, the difference of the endpoints. For a $2$-cell attached along a word in the
+$1$-cells, $d_{\alpha\beta}$ is the exponent sum of the letter $\beta$ in the word.
+
+\subsubsection{Examples}
+\begin{example}[Spheres, tori, surfaces]
+$S^n=e^0\cup e^n$ with $n\ge2$: all $d=0$, so $H_*=\Z,\Z$ in degrees $0,n$. For $T^2=e^0\cup e^1_a\cup e^1_b\cup e^2$ with
+the $2$-cell attached along $aba^{-1}b^{-1}$, the exponent sums are $0$, so $d=0$ and $H_*(T^2)=\Z,\Z^2,\Z$. The same
+argument with the word $a_1b_1a_1^{-1}b_1^{-1}\cdots a_gb_ga_g^{-1}b_g^{-1}$ gives $H_*(\Sigma_g)=\Z,\Z^{2g},\Z$.
+\end{example}
+
+\begin{example}[The Klein bottle]
+$K=e^0\cup e^1_a\cup e^1_b\cup e^2$ with the $2$-cell attached along $abab^{-1}$. Then $d(e^2)=2a$ and $d=0$ on
+$1$-cells, so $H_0=\Z$, $H_1=\Z\oplus\Z/2$, $H_2=0$. With $\F_2$ coefficients $d=0$ and $b_k(K;\F_2)=1,2,1$.
+\end{example}
+
+\begin{example}[Real projective space]
+$\RP^n=e^0\cup e^1\cup\dots\cup e^n$, where $e^k$ is attached by the double cover $S^{k-1}\to\RP^{k-1}$. The composite in
+Proposition~\ref{prop:c5-boundary} is a map $S^{k-1}\to S^{k-1}$ which is a homeomorphism on each of two open
+hemispheres, related by the antipodal map, so its degree is $1+(-1)^k$. Hence the cellular complex is
+\[
+  0\to\Z\xrightarrow{\ 1+(-1)^n\ }\cdots\xrightarrow{\ 2\ }\Z\xrightarrow{\ 0\ }\Z\xrightarrow{\ 2\ }\Z\xrightarrow{\ 0\ }\Z\to0,
+\]
+with $d_k=2$ for $k$ even and $0$ for $k$ odd. So $H_k(\RP^n;\Z)$ is $\Z$ for $k=0$, $\Z/2$ for $k$ odd with $k<n$, $\Z$
+for $k=n$ odd, and $0$ otherwise. With $\F_2$ coefficients all $d=0$ and $b_k(\RP^n;\F_2)=1$ for $0\le k\le n$.
+\end{example}
+
+\begin{example}[Complex projective space]
+$\CP^n=e^0\cup e^2\cup\dots\cup e^{2n}$ (Proposition~\ref{prop:c4-CPn}). There are no cells in odd dimensions, so every
+$d$ is zero and $H_k(\CP^n;\Z)=\Z$ for $k$ even, $0\le k\le2n$, and $0$ otherwise.
+\end{example}
+
+\begin{example}[Lens spaces]
+For coprime integers $p,q$ let $\Z/p$ act freely on $S^3\subset\C^2$ by $\zeta\cdot(z_1,z_2)=(\zeta z_1,\zeta^qz_2)$, $\zeta=e^{2\pi i/p}$. The
+quotient $L(p,q)$ has a CW structure with one cell in each dimension $0,1,2,3$, with $d_1=0$, $d_2=p$ and $d_3=0$
+\cite[Ex.~2.43]{Hatcher}. Hence $H_*(L(p,q);\Z)=\Z,\Z/p,0,\Z$. The homology does not depend on $q$, but $L(5,1)$ and $L(5,2)$
+are not even homotopy equivalent. Cell counts, and hence any invariant read off from the number of critical points of a Morse
+function, cannot see such differences. The attaching maps can.
+\end{example}
+
+\begin{remark}[Choice of coefficients]
+The cellular complex with coefficients in a field $\F$ is $C^{CW}_*\otimes\F$, so $b_k(X;\F)$ depends on $\F$ only through the
+torsion in the integral boundary maps. For $\RP^n$, $\Q$-Betti numbers are $1,0,\dots$ while $\F_2$-Betti numbers are all $1$. Since
+the Morse inequalities of \S\ref{sec:c5-morse-ineq} hold for every field, one chooses $\F$ to make the lower bound as large as possible:
+a Morse function on $\RP^n$ has at least $n+1$ critical points, a bound only $\F_2$ detects.
+\end{remark}
+
+The last examples illustrate a principle worth isolating.
+
+\begin{proposition}[Lacunary principle]\label{prop:c5-lacunary}
+If a CW complex has no two cells in adjacent dimensions, then all cellular boundary maps vanish and $H_k(X;\Z)$ is free
+of rank equal to the number of $k$-cells. In particular, if a Morse function $f$ on $M$ has no two critical points
+whose indices differ by one, then $b_k(M;\F)=C_k(f)$ for every field $\F$.
+\end{proposition}
+
+\subsubsection{Euler characteristic, again}
+By Lemma~\ref{lem:c5-euler} applied to $C^{CW}_*(X)\otimes\Q$,
+\[
+  \sum_k(-1)^k\#\{k\text{-cells}\}=\sum_k(-1)^kb_k(X;\Q),
+\]
+which proves that $\chi(X)$ is independent of the cell structure, as claimed in \S\ref{sec:c4-examples}. The same
+argument with $\F_p$ coefficients shows $\sum(-1)^kb_k(X;\F_p)$ is the same number for every $p$.
+
+\begin{remark}[Towards Morse homology]
+For a Morse function, the cellular boundary $d_{\alpha\beta}$ between critical points of index $k$ and $k-1$ is the
+degree of a map between spheres in a level set. Chapter~\ref{ch:morse-homology} shows this degree is a signed count of gradient flow lines
+from one critical point to the other. This identifies cellular homology with the homology of a chain complex built
+from $f$ alone.
+\end{remark}
+
+\begin{example}[$\RP^2\times\RP^2$]
+The product of the cell structures $e^0\cup e^1\cup e^2$ has cells $e^i\times e^j$, so $1,2,3,2,1$ cells in dimensions $0,\dots,4$. The
+cellular boundary of a product cell is $d(e^i\times e^j)=de^i\times e^j\pm e^i\times de^j$, and the boundary maps of $\RP^2$ are $0$ and
+$2$, both zero mod $2$. So all boundary maps vanish over $\F_2$ and $b_k(\RP^2\times\RP^2;\F_2)=1,2,3,2,1$. The sum of two copies of the
+function of Example~\ref{ex:c2-RPn} (Proposition~\ref{prop:c4-products}) has exactly these numbers of critical points, so it is
+perfect over $\F_2$. Over $\Q$ the Betti numbers are $1,0,0,0,0$, and the function is far from perfect.
+\end{example}
+\begin{example}[$\Gr_2(\C^4)$]
+With cells in dimensions $0,2,4,4,6,8$ only (\S\ref{sec:c4-examples}), there are no cells in odd dimensions, so by
+Proposition~\ref{prop:c5-lacunary} every boundary map vanishes and $H_k(\Gr_2(\C^4);\Z)$ is $\Z$ for $k=0,2,6,8$, $\Z^2$ for $k=4$, and
+$0$ otherwise.
+\end{example}
+\begin{example}[Products of spheres and lens spaces]
+$S^n\times S^m$ ($n,m\ge1$) has cells $e^0,e^n,e^m,e^{n+m}$. The boundary maps of the factors vanish, so by the product formula all
+boundary maps vanish, and $H_*(S^n\times S^m;\Z)$ is free with one generator in each of the degrees $0,n,m,n+m$.
+
+For the lens space $L(p,q)$, tensoring the complex $\Z\xrightarrow0\Z\xrightarrow p\Z\xrightarrow0\Z$ with $\F_\ell$ gives Betti numbers $1,0,0,1$ if
+$\ell\nmid p$, and $1,1,1,1$ if $\ell\mid p$. So the Morse inequalities with rational coefficients only require two critical points, but
+with $\F_\ell$ coefficients for a prime $\ell\mid p$ they require four, one of each index.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{The Morse inequalities}{Milnor \S5}
+\label{sec:c5-morse-ineq}
+
+Let $M$ be a compact manifold, $f$ a Morse function, and $C_\lambda$ the number of critical points of index $\lambda$.
+Fix a field $\F$ and write $b_\lambda=b_\lambda(M;\F)$. We prove that the critical points of $f$ bound the Betti numbers
+of $M$ from above, in a strong ``alternating'' sense. The only input is~\eqref{eq:c5-local}.
+
+\subsubsection{Subadditive functions}
+Let $S$ be a function from pairs of spaces $Y\subset X$ to $\Z$. Call $S$ \emph{subadditive} if
+$S(X,Z)\le S(X,Y)+S(Y,Z)$ whenever $Z\subset Y\subset X$, and \emph{additive} if equality always holds.
+
+\begin{lemma}[Milnor \S5]\label{lem:c5-subadditive}
+If $S$ is subadditive and $\varnothing=X_0\subset X_1\subset\dots\subset X_m$, then
+$S(X_m,X_0)\le\sum_{i=1}^mS(X_i,X_{i-1})$, with equality if $S$ is additive.
+\end{lemma}
+
+\begin{proof}
+Induction on $m$: $S(X_m,X_0)\le S(X_m,X_{m-1})+S(X_{m-1},X_0)$.
+\end{proof}
+
+Examples: $R_\lambda(X,Y)=\dim H_\lambda(X,Y;\F)$ is subadditive, by exactness of
+$H_\lambda(Y,Z)\to H_\lambda(X,Z)\to H_\lambda(X,Y)$. The relative Euler characteristic
+$\chi(X,Y)=\sum_\lambda(-1)^\lambda R_\lambda(X,Y)$ is additive (when finite), by Lemma~\ref{lem:c5-euler} applied to the long
+exact sequence of the triple.
+
+\subsubsection{The weak inequalities}
+Choose regular values $a_0<a_1<\dots<a_m$ with $M^{a_0}=\varnothing$, $M^{a_m}=M$, such that each interval
+$[a_{i-1},a_i]$ contains exactly one critical point (perturb $f$ slightly if two critical values coincide, or use
+Remark 3.3; the argument is the same). If that critical point has index $\lambda_i$, then
+by~\eqref{eq:c5-local}
+\[
+  R_\lambda\big(M^{a_i},M^{a_{i-1}}\big)=\begin{cases}1&\lambda=\lambda_i,\\0&\text{otherwise}.\end{cases}
+\]
+Summing over $i$, $\sum_iR_\lambda(M^{a_i},M^{a_{i-1}})=C_\lambda$. Applying Lemma~\ref{lem:c5-subadditive} to $R_\lambda$ and to
+$\chi$:
+
+\begin{theorem}[Weak Morse inequalities]\label{thm:c5-weak}
+$b_\lambda\le C_\lambda$ for every $\lambda$, and $\chi(M)=\sum_\lambda(-1)^\lambda b_\lambda=\sum_\lambda(-1)^\lambda C_\lambda$.
+\end{theorem}
+
+\subsubsection{The strong inequalities}
+\begin{lemma}[Milnor \S5]\label{lem:c5-Slambda}
+For each $\lambda$, $S_\lambda(X,Y)=R_\lambda(X,Y)-R_{\lambda-1}(X,Y)+\dots\pm R_0(X,Y)$ is subadditive.
+\end{lemma}
+
+\begin{proof}
+For $Z\subset Y\subset X$, the end of the long exact sequence of the triple is exact:
+\begin{multline*}
+  H_{\lambda+1}(X,Y)\xrightarrow{\ \delta\ }H_\lambda(Y,Z)\to H_\lambda(X,Z)\to H_\lambda(X,Y)\\
+  \to H_{\lambda-1}(Y,Z)\to\cdots\to H_0(X,Y)\to0 .
+\end{multline*}
+For an exact sequence $A\to B_1\to B_2\to\dots\to B_r\to0$ of finite-dimensional vector spaces, the rank of the image of the
+first map equals $\dim B_1-\dim B_2+\dots\pm\dim B_r$. Applied here,
+\[
+  0\le\rank\delta=R_\lambda(Y,Z)-R_\lambda(X,Z)+R_\lambda(X,Y)-R_{\lambda-1}(Y,Z)+\dots\pm R_0(X,Y),
+\]
+and the right side regroups as $S_\lambda(Y,Z)-S_\lambda(X,Z)+S_\lambda(X,Y)$.
+\end{proof}
+
+\begin{theorem}[Strong Morse inequalities]\label{thm:c5-strong}
+For every $\lambda\ge0$,
+\[
+  b_\lambda-b_{\lambda-1}+b_{\lambda-2}-\dots\pm b_0\ \le\ C_\lambda-C_{\lambda-1}+C_{\lambda-2}-\dots\pm C_0 .
+\]
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:c5-subadditive} to $S_\lambda$ and the filtration by the $M^{a_i}$; each step contributes
+$S_\lambda(M^{a_i},M^{a_{i-1}})=(-1)^{\lambda-\lambda_i}$ if $\lambda_i\le\lambda$ and $0$ otherwise.
+\end{proof}
+
+Adding the inequalities for $\lambda$ and $\lambda-1$ recovers $b_\lambda\le C_\lambda$; for $\lambda\ge n$ the inequalities in
+both directions (for $\lambda=n$ and $\lambda=n+1$) give the Euler characteristic identity. A compact way to state all
+of them: with $M_t=\sum_\lambda C_\lambda t^\lambda$ and $P_t=\sum_\lambda b_\lambda t^\lambda$,
+\[
+  M_t-P_t=(1+t)Q_t\quad\text{for a polynomial }Q_t\text{ with nonnegative coefficients.}
+\]
+Indeed, writing $Q_t=\sum q_\lambda t^\lambda$ and comparing coefficients, $q_\lambda=\sum_{i\le\lambda}(-1)^{\lambda-i}(C_i-b_i)$,
+which is $\ge0$ exactly by Theorem~\ref{thm:c5-strong}.
+
+\subsubsection{Consequences}
+\begin{definition}
+$f$ is \emph{perfect} (over $\F$) if $C_\lambda=b_\lambda(M;\F)$ for all $\lambda$, i.e.\ $Q_t=0$.
+\end{definition}
+
+\begin{corollary}[Milnor Cor.~5.3]\label{cor:c5-lacunary}
+If $C_{\lambda+1}=C_{\lambda-1}=0$, then $b_\lambda=C_\lambda$ and $b_{\lambda+1}=b_{\lambda-1}=0$. In particular a Morse function with
+all indices of the same parity is perfect.
+\end{corollary}
+
+\begin{proof}
+From $M_t-P_t=(1+t)Q_t$ with $q_i\ge0$: the coefficient of $t^{\lambda+1}$ gives $-b_{\lambda+1}=q_{\lambda+1}+q_\lambda\ge0$, so
+$b_{\lambda+1}=0=q_\lambda$; similarly $q_{\lambda-1}=0$, and then the coefficient of $t^\lambda$ gives
+$C_\lambda-b_\lambda=q_\lambda+q_{\lambda-1}=0$.
+\end{proof}
+
+\begin{example}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item The function on $\CP^n$ of Proposition~\ref{prop:c4-CPn} is perfect over every field.
+  \item The function on $\RP^n$ of Example~\ref{ex:c2-RPn} is perfect over $\F_2$ but not over $\Q$ for $n\ge2$:
+        $M_t=1+t+\dots+t^n$, while $P_t(\RP^n;\Q)$ is $1$ or $1+t^n$.
+  \item Every Morse function on $\Sigma_g$ has at least $2g+2$ critical points, since $C_1\ge b_1=2g$. On $T^n$ a Morse
+        function has at least $2^n$ critical points, since $\sum_\lambda b_\lambda(T^n)=2^n$.
+  \item A Morse function on $S^2$ with $C_0=2$ must have $C_1\ge1$: the inequality for $\lambda=1$ reads
+        $b_1-b_0\le C_1-C_0$, i.e.\ $-1\le C_1-2$.
+\end{enumerate}
+\end{example}
+
+\begin{remark}
+Over $\Z$ one gets slightly stronger bounds: $C_\lambda\ge\rank H_\lambda+\operatorname{tors}H_\lambda+\operatorname{tors}H_{\lambda-1}$,
+where $\operatorname{tors}$ is the minimal number of generators of the torsion subgroup. The Morse complex of Chapter~\ref{ch:morse-homology} makes
+all of these inequalities transparent: $M_t$ counts the generators of a chain complex whose homology has Poincar\'e
+polynomial $P_t$, and the inequalities are pure linear algebra.
+\end{remark}
+
+\begin{example}[Surfaces with one saddle]
+Let $M$ be a closed connected surface with a Morse function having exactly one critical point of index $1$. Use $\F_2$ coefficients,
+so that $b_0=b_2=1$ and $\chi(M)=2-b_1$. The strong Morse inequality $C_1-C_0\ge b_1-b_0$ gives $C_0\le2-b_1$, and applied to $-f$ it gives
+$C_2\le2-b_1$. Also $b_1\le C_1=1$. If $b_1=1$, then $C_0=C_2=1$ and $\chi=1$, so $M=\RP^2$. If $b_1=0$, then $M=S^2$. Both occur: the
+dented sphere of \S\ref{sec:c4-review} has two maxima, one saddle and one minimum, and Example~\ref{ex:c2-RPn} gives three critical
+points on $\RP^2$.
+\end{example}
+\begin{example}[$S^2\times S^4$]
+The sum of the height functions on $S^2$ and $S^4$ has critical points of indices $0,2,4,6$ (Proposition~\ref{prop:c4-products}), all
+even. By Corollary~\ref{cor:c5-lacunary} it is perfect, so $H_*(S^2\times S^4;\Z)$ is free of rank one in degrees $0,2,4,6$, with Poincar\'e
+polynomial $1+t^2+t^4+t^6=(1+t^2)(1+t^4)$.
+\end{example}

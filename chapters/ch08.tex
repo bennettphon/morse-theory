@@ -1,0 +1,420 @@
+%% ==================================================================
+%%  Chapter 8: Riemannian geometry and path spaces
+%% ==================================================================
+
+%% ------------------------------------------------------------------
+\chap{Riemannian geometry and path spaces}\label{ch:riemann}
+
+\talk{Covariant differentiation, parallel transport, and geodesics}{Milnor \S8, parts of \S10; \cite[Ch.~2--3]{doCarmo}}
+\label{sec:c8-connections}
+
+The second half of the course applies Morse theory to the space of paths in a Riemannian manifold, with the energy of a
+path as the Morse function. Its critical points will be geodesics. This section sets up the necessary calculus:
+differentiating vector fields along curves, the Levi-Civita connection, and geodesics.
+
+\subsubsection{Affine connections}
+\begin{definition}
+An \emph{affine connection} on $M$ is a map $\nabla\colon\X(M)\times\X(M)\to\X(M)$, $(X,Y)\mapsto\nabla_XY$, such that for
+functions $f$:
+\[
+  \nabla_{fX}Y=f\nabla_XY,\qquad \nabla_X(fY)=(Xf)\,Y+f\,\nabla_XY,
+\]
+and $\nabla$ is additive in each variable.
+\end{definition}
+
+The first property implies $(\nabla_XY)_p$ depends only on $X_p$ (and on $Y$ near $p$, in fact only along a curve
+tangent to $X_p$). In coordinates the connection is determined by the \emph{Christoffel symbols}:
+$\nabla_{\partial_i}\partial_j=\sum_k\Gamma^k_{ij}\partial_k$. In $\R^n$ the flat connection is $\nabla_XY=$ the directional
+derivative of $Y$ along $X$, with $\Gamma^k_{ij}=0$.
+
+\subsubsection{Differentiation along curves}
+A \emph{vector field along} a curve $c\colon[a,b]\to M$ is a smooth map $t\mapsto V(t)\in T_{c(t)}M$.
+
+\begin{proposition}[Milnor \S8]
+There is a unique operation $V\mapsto DV/dt$ on vector fields along $c$ such that $D(V+W)/dt=DV/dt+DW/dt$,
+$D(fV)/dt=f'V+f\,DV/dt$, and $DV/dt=\nabla_{\dot c}Y$ whenever $V(t)=Y_{c(t)}$ for a vector field $Y$. In coordinates, with
+$V=\sum_kv^k\partial_k$,
+\[
+  \frac{DV}{dt}=\sum_k\Big(\frac{dv^k}{dt}+\sum_{i,j}\Gamma^k_{ij}\,\dot c^{\,i}\,v^j\Big)\partial_k .
+\]
+\end{proposition}
+
+$V$ is \emph{parallel} if $DV/dt=0$. This is a linear first-order ODE, so for every $v\in T_{c(a)}M$ there is a unique
+parallel field with $V(a)=v$, defined on all of $[a,b]$. The map $P_c\colon T_{c(a)}M\to T_{c(b)}M$, $v\mapsto V(b)$, is a linear
+isomorphism, called \emph{parallel transport}. It depends on the curve, not only its endpoints.
+
+\subsubsection{The Levi-Civita connection}
+\begin{definition}
+A connection on a Riemannian manifold is \emph{compatible with the metric} if for all fields $V,W$ along any curve,
+\[
+  \frac{d}{dt}\ip{V}{W}=\Big\langle\frac{DV}{dt},W\Big\rangle+\Big\langle V,\frac{DW}{dt}\Big\rangle,
+\]
+equivalently $X\ip{Y}{Z}=\ip{\nabla_XY}{Z}+\ip{Y}{\nabla_XZ}$, equivalently parallel transport is an isometry. It is
+\emph{symmetric} (torsion-free) if $\nabla_XY-\nabla_YX=[X,Y]$, equivalently $\Gamma^k_{ij}=\Gamma^k_{ji}$.
+\end{definition}
+
+\begin{theorem}[Fundamental lemma of Riemannian geometry]\label{thm:c8-levi-civita}
+A Riemannian manifold has a unique symmetric connection compatible with the metric, the \emph{Levi-Civita connection}. It
+is given by the Koszul formula
+\begin{multline*}
+  2\ip{\nabla_XY}{Z}=X\ip{Y}{Z}+Y\ip{X}{Z}-Z\ip{X}{Y}\\
+  +\ip{[X,Y]}{Z}-\ip{[X,Z]}{Y}-\ip{[Y,Z]}{X},
+\end{multline*}
+and in coordinates by $\Gamma^k_{ij}=\tfrac12\sum_lg^{kl}\big(\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij}\big)$.
+\end{theorem}
+
+\begin{proof}[Sketch]
+If such a connection exists, write out compatibility for the three cyclic permutations of $(X,Y,Z)$, add two and subtract
+the third, and use symmetry to eliminate the brackets; this yields the Koszul formula, which determines $\nabla_XY$ because
+the metric is nondegenerate. Conversely the right side is $C^\infty$-linear in $Z$, so it defines a vector field
+$\nabla_XY$, and one checks the axioms.
+\end{proof}
+
+From now on $\nabla$ denotes the Levi-Civita connection. The following consequence of symmetry is used constantly.
+
+\begin{lemma}[Symmetry lemma; Milnor Lemma 8.7]\label{lem:c8-symmetry}
+For a smooth map $c(s,t)$ of a rectangle into $M$,
+\[
+  \frac{D}{\partial s}\pd{c}{t}=\frac{D}{\partial t}\pd{c}{s}.
+\]
+\end{lemma}
+
+\begin{proof}
+In coordinates the $k$-th component of the left side is
+$\partial^2c^k/\partial s\partial t+\sum_{i,j}\Gamma^k_{ij}\,(\partial c^i/\partial s)(\partial c^j/\partial t)$, which is symmetric in $s,t$ because
+$\Gamma^k_{ij}=\Gamma^k_{ji}$.
+\end{proof}
+
+\begin{example}[Submanifolds of Euclidean space]\label{ex:c8-submanifold}
+If $M\subset\R^N$ has the induced metric, then $\nabla_XY=(\bar\nabla_XY)^{\top}$, the tangential part of the ordinary
+directional derivative, is the Levi-Civita connection (check the axioms). Along a curve, $DV/dt=(dV/dt)^{\top}$. On the unit
+sphere $S^2$, parallel transport around a circle of latitude at colatitude $\theta_0$ rotates vectors by the enclosed area
+$2\pi(1-\cos\theta_0)$ (mod $2\pi$): parallel transport around a loop measures curvature.
+\end{example}
+
+\subsubsection{Geodesics}
+\begin{definition}
+A curve $\gamma$ is a \emph{geodesic} if $\frac{D}{dt}\dot\gamma=0$. In coordinates,
+\[
+  \ddot\gamma^{\,k}+\sum_{i,j}\Gamma^k_{ij}(\gamma)\,\dot\gamma^{\,i}\dot\gamma^{\,j}=0,\qquad k=1,\dots,n .
+\]
+\end{definition}
+
+A geodesic has constant speed, since $\frac{d}{dt}\ip{\dot\gamma}{\dot\gamma}=2\ip{\frac{D}{dt}\dot\gamma}{\dot\gamma}=0$. The geodesic
+equation is a second-order ODE, so:
+
+\begin{proposition}
+For every $p\in M$ and $v\in T_pM$ there is a unique maximal geodesic $\gamma_v$ with $\gamma_v(0)=p$ and $\dot\gamma_v(0)=v$, and
+$\gamma_v(t)$ depends smoothly on $(v,t)$. Moreover $\gamma_{av}(t)=\gamma_v(at)$ for $a\in\R$.
+\end{proposition}
+
+The last identity holds because $t\mapsto\gamma_v(at)$ is a geodesic with initial velocity $av$.
+
+\begin{example}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item In $\R^n$ the geodesics are the straight lines $t\mapsto p+tv$.
+  \item By Example~\ref{ex:c8-submanifold}, a curve in $M\subset\R^N$ is a geodesic iff its acceleration $\ddot\gamma$ is
+        normal to $M$. Great circles on $S^n$ traversed at constant speed have acceleration pointing to the centre, so they
+        are geodesics, and by uniqueness they are all of them.
+  \item On the flat torus $\R^n/\Z^n$ the geodesics are the images of straight lines; those with rational slope close up.
+  \item On a Lie group with a bi-invariant metric the geodesics through the identity are the one-parameter subgroups
+        $t\mapsto\exp(tX)$ (\S\ref{sec:c12-sun}).
+\end{enumerate}
+\end{example}
+
+\begin{remark}
+Geodesics are the trajectories of the \emph{geodesic flow} on $TM$, the flow of the vector field whose integral curves
+are $t\mapsto(\gamma(t),\dot\gamma(t))$. They are also the critical points of length and energy (\S\ref{sec:c9-variation}), which is
+how they enter Morse theory: on path space, a geodesic plays the role of a critical point.
+\end{remark}
+
+\begin{example}[The hyperbolic plane]
+For the upper half-plane with $g=(dx^2+dy^2)/y^2=e^{2\phi}(dx^2+dy^2)$, $\phi=-\log y$, the conformal formula
+$\Gamma^k_{ij}=\delta_{ik}\partial_j\phi+\delta_{jk}\partial_i\phi-\delta_{ij}\partial_k\phi$ gives
+\[
+  \Gamma^x_{xy}=\Gamma^x_{yx}=-\frac1y,\qquad\Gamma^y_{xx}=\frac1y,\qquad\Gamma^y_{yy}=-\frac1y,
+\]
+and the others vanish. The geodesic equations are $\ddot x-\frac2y\dot x\dot y=0$ and $\ddot y+\frac1y(\dot x^2-\dot y^2)=0$. A vertical line
+$x=x_0$ with $y=e^t$ satisfies both. For the semicircle $x=x_0+R\tanh t$, $y=R\operatorname{sech}t$, one has $\dot x=R\operatorname{sech}^2t=y^2/R$, so the
+first equation (equivalently $\frac{d}{dt}(\dot x/y^2)=0$) holds, and a direct computation gives
+$\ddot y=R\operatorname{sech}t\tanh^2t-R\operatorname{sech}^3t=-\frac1y(\dot x^2-\dot y^2)$. Both curves have unit speed.
+\end{example}
+\begin{example}[Surfaces of revolution]
+Parametrize a surface of revolution by $(s,\theta)\mapsto(r(s)\cos\theta,r(s)\sin\theta,z(s))$, with $s$ arc length along the profile curve.
+Then $g=ds^2+r(s)^2d\theta^2$, the nonzero Christoffel symbols are $\Gamma^s_{\theta\theta}=-rr'$ and $\Gamma^\theta_{s\theta}=\Gamma^\theta_{\theta s}=r'/r$,
+and the geodesic equations are
+\[
+  \ddot s-rr'\dot\theta^2=0,\qquad\ddot\theta+\frac{2r'}{r}\dot s\dot\theta=0 .
+\]
+A meridian $\theta=\text{const}$, $s=t$, satisfies both. A parallel $s=s_0$, $\theta=t/r(s_0)$, satisfies the second, and the first becomes
+$-r'(s_0)/r(s_0)=0$. So a parallel is a geodesic iff $r'(s_0)=0$, i.e.\ it is at a critical point of the distance to the axis, like
+the equator of a sphere or the waist of a hyperboloid.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{The exponential map, normal neighbourhoods, and completeness}{Milnor \S10; \cite[Ch.~3, 7]{doCarmo}}
+\label{sec:c8-exp}
+
+The exponential map packages all geodesics from a point into one smooth map. It shows that short geodesics minimize
+length, provides the neighbourhoods used later to approximate paths by broken geodesics, and leads to the Hopf--Rinow
+theorem on completeness.
+
+\subsubsection{The exponential map}
+For $p\in M$ and $v\in T_pM$ define $\exp_p(v)=\gamma_v(1)$ whenever the geodesic $\gamma_v$ is defined on $[0,1]$. By smooth
+dependence on initial conditions, $\exp_p$ is defined and smooth on an open neighbourhood of $0\in T_pM$ (indeed $\exp$ is
+smooth on an open neighbourhood of the zero section of $TM$). By homogeneity, $\exp_p(tv)=\gamma_v(t)$: \emph{radial lines map to
+geodesics}.
+
+Since $\frac{d}{dt}\exp_p(tv)|_{t=0}=v$, the differential $d(\exp_p)_0$ is the identity of $T_pM$. By the inverse function theorem:
+
+\begin{proposition}
+There is $\eps>0$ such that $\exp_p$ maps the ball $B_\eps(0)\subset T_pM$ diffeomorphically onto an open set
+$U\subset M$, a \emph{normal ball} around $p$.
+\end{proposition}
+
+Choosing an orthonormal basis of $T_pM$, the inverse map gives \emph{normal coordinates} on $U$. In them, radial lines
+$t\mapsto tv$ are geodesics, $g_{ij}(p)=\delta_{ij}$, and $\Gamma^k_{ij}(p)=0$, since substituting $\gamma(t)=tv$ into the geodesic
+equation gives $\sum\Gamma^k_{ij}(p)v^iv^j=0$ for all $v$, and $\Gamma$ is symmetric.
+
+\subsubsection{The Gauss lemma and local minimality}
+\begin{lemma}[Gauss lemma]\label{lem:c8-gauss}
+For $v$ in the domain of $\exp_p$ and $w\in T_pM$,
+\[
+  \big\langle d(\exp_p)_v(v),\,d(\exp_p)_v(w)\big\rangle=\ip{v}{w}.
+\]
+In words: radial geodesics meet the images of spheres $\{\abs{v}=r\}$ orthogonally.
+\end{lemma}
+
+\begin{proof}
+Let $c(s,t)=\exp_p(t(v+sw))$, $T=\partial c/\partial t$, $S=\partial c/\partial s$. Each $t\mapsto c(s,t)$ is a geodesic, so $\frac{D}{\partial t}T=0$ and
+$\ip{T}{T}=\abs{v+sw}^2$. Using compatibility and Lemma~\ref{lem:c8-symmetry},
+\[
+  \pd{}{t}\ip{S}{T}=\Big\langle\frac{D}{\partial t}S,T\Big\rangle=\Big\langle\frac{D}{\partial s}T,T\Big\rangle=\frac12\pd{}{s}\ip{T}{T}=\ip{v+sw}{w}.
+\]
+At $s=0$ this is $\ip{v}{w}$ for all $t$; since $S=0$ at $t=0$, integrating from $0$ to $1$ gives $\ip{S}{T}|_{s=0,t=1}=\ip{v}{w}$,
+and $S=d(\exp_p)_v(w)$, $T=d(\exp_p)_v(v)$ there.
+\end{proof}
+
+\begin{corollary}[Short geodesics minimize]\label{cor:c8-minimize}
+Let $U=\exp_p(B_\eps(0))$ be a normal ball, $v\in B_\eps(0)$, and $\gamma(t)=\exp_p(tv)$, $0\le t\le1$. Every piecewise smooth curve
+$\omega$ from $p$ to $\exp_p(v)$ has length $L(\omega)\ge\abs{v}=L(\gamma)$, with equality iff $\omega$ is a monotone reparametrization of
+$\gamma$.
+\end{corollary}
+
+\begin{proof}
+While $\omega$ stays in $U\setminus\{p\}$ write $\omega(t)=\exp_p(r(t)u(t))$ with $r>0$ and $\abs{u}=1$. By the Gauss lemma the radial
+and spherical components of $\dot\omega$ are orthogonal, so $\abs{\dot\omega}\ge\abs{\dot r}$, and the length of this portion is at
+least the change in $r$. A curve that leaves $U$ has length at least $\eps>\abs{v}$. Equality forces the spherical component
+to vanish and $r$ to be monotone.
+\end{proof}
+
+The \emph{distance} $d(p,q)$ is the infimum of the lengths of piecewise smooth curves from $p$ to $q$. Corollary~\ref{cor:c8-minimize}
+shows that $d$ is a metric inducing the manifold topology, and that normal balls are metric balls. A curve realizing
+$d(p,q)$ is a \emph{minimal geodesic}; by the corollary applied locally, it is a geodesic when parametrized proportionally to
+arc length.
+
+\subsubsection{Uniformly normal neighbourhoods}
+For the finite-dimensional approximation of path space (\S\ref{sec:c11-broken}) we need normal balls of uniform size.
+
+\begin{theorem}[Milnor Theorem 10.3]\label{thm:c8-uniform}
+Every $p\in M$ has a neighbourhood $W$ and a number $\delta>0$ such that:
+\begin{enumerate}[label=(\alph*)]
+  \item any two points of $W$ are joined by a unique geodesic of length $<\delta$;
+  \item this geodesic depends smoothly on its endpoints, and is minimal;
+  \item for each $q\in W$, $\exp_q$ maps $B_\delta(0)\subset T_qM$ diffeomorphically onto a set containing $W$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Idea]
+Apply the inverse function theorem to $F(q,v)=(q,\exp_q(v))$ near $(p,0)$ in $TM$: its differential at $(p,0)$ is
+$\begin{psmallmatrix}I&0\\I&I\end{psmallmatrix}$, invertible. So $F$ is a diffeomorphism from $\{(q,v):q\text{ near }p,\ \abs{v}<\delta\}$ onto a
+neighbourhood of $(p,p)$ in $M\times M$, which contains $W\times W$ for a small $W$. Minimality follows from
+Corollary~\ref{cor:c8-minimize}.
+\end{proof}
+
+By compactness, a compact subset $K$ of $M$ has a single $\delta>0$ such that any two points of $K$ at distance $<\delta$ are joined
+by a unique minimal geodesic, depending smoothly on the endpoints.
+
+\subsubsection{Completeness: the Hopf--Rinow theorem}
+\begin{theorem}[Hopf--Rinow; Milnor \S10]\label{thm:c8-hopf-rinow}
+For a connected Riemannian manifold $M$ the following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $(M,d)$ is a complete metric space;
+  \item $M$ is \emph{geodesically complete}: every geodesic extends to all of $\R$;
+  \item for some $p$, $\exp_p$ is defined on all of $T_pM$;
+  \item closed bounded subsets of $M$ are compact.
+\end{enumerate}
+If they hold, any two points of $M$ are joined by a minimal geodesic.
+\end{theorem}
+
+\begin{proof}[Proof of the last statement from (c)]
+Let $r=d(p,q)$, choose a small normal sphere $S$ of radius $\delta$ about $p$, and let $p_0\in S$ minimize $d(\cdot,q)$ on $S$
+(compactness). Write $p_0=\exp_p(\delta u)$ with $\abs{u}=1$ and set $\gamma(t)=\exp_p(tu)$, defined for all $t$ by (c). Every curve
+from $p$ to $q$ crosses $S$, so $d(p_0,q)=r-\delta$. Let $T$ be the set of $t\in[0,r]$ with $d(\gamma(t),q)=r-t$; it contains $\delta$ and is
+closed. If $t_0\in T$ with $t_0<r$, let $p'$ minimize $d(\cdot,q)$ on a small normal sphere of radius $\delta'$ about $\gamma(t_0)$. As
+before $d(p',q)=r-t_0-\delta'$, so $d(p,p')\ge t_0+\delta'$. But $\gamma|_{[0,t_0]}$ followed by the radial geodesic from $\gamma(t_0)$ to $p'$
+has length $t_0+\delta'$, so this broken path is minimizing, hence an unbroken geodesic, hence equal to $\gamma$. So
+$p'=\gamma(t_0+\delta')$ and $t_0+\delta'\in T$. Thus $T=[0,r]$, and $\gamma(r)=q$.
+\end{proof}
+
+\begin{example}
+Compact manifolds and homogeneous Riemannian manifolds (spheres, Lie groups with bi-invariant metrics, Grassmannians)
+are complete. $\R^n\setminus\{0\}$ is not: the geodesic heading straight at the origin stops. On $S^n$ there are infinitely many
+geodesics from $p$ to $q$, but minimal ones are unique unless $q=-p$, where there is an $(n-1)$-sphere of them.
+\end{example}
+
+\begin{remark}
+$\exp_p$ is a diffeomorphism near $0$ but usually not globally: on $S^n$ it collapses the sphere of radius $\pi$ to the point
+$-p$. Points $\exp_p(v)$ where $d(\exp_p)_v$ is singular are \emph{conjugate} to $p$; they are the key to the index theorem
+(\S\ref{sec:c9-jacobi}).
+\end{remark}
+
+\begin{example}[Surjectivity of the exponential map]
+On a complete manifold, Hopf--Rinow (Theorem~\ref{thm:c8-hopf-rinow}) gives a minimal geodesic from $p$ to any $q$, which is
+$t\mapsto\exp_p(tv)$ for some $v$; so $\exp_p$ is onto. The converse fails. On the open upper hemisphere of $S^2$, which is not
+complete, any two points are joined by the shorter great-circle arc, which stays in the hemisphere, so $\exp_p$ is still onto. On
+$\R^2\setminus\{0\}$, however, the point $-p$ is not in the image of $\exp_p$, since the only geodesic from $p$ in that direction runs
+into the hole.
+\end{example}
+\begin{example}[Distance in a normal ball]
+Let $B$ be a normal ball about $p$. By the Gauss lemma (Lemma~\ref{lem:c8-gauss}) and Corollary~\ref{cor:c8-minimize}, the radial
+geodesic $t\mapsto\exp_p(tv)$, $0\le t\le1$, is the shortest curve from $p$ to $\exp_p(v)$, so $d(p,\exp_p v)=\abs v$. Hence on $B$,
+$d(p,\cdot)^2=\abs{\exp_p^{-1}(\cdot)}^2$, which is smooth. In normal coordinates $x$ it is $\sum_ix_i^2$, and since $g_{ij}(0)=\delta_{ij}$ its
+Hessian at $p$ is $2\delta_{ij}=2g_p$. In particular $p$ is a nondegenerate minimum of $d(p,\cdot)^2$, while $d(p,\cdot)$ itself is not smooth
+at $p$.
+\end{example}
+
+%% ------------------------------------------------------------------
+\talk{Path spaces, variations, tangent fields, and energy}{Milnor \S\S11--12}
+\label{sec:c8-path}
+
+We now set up the space on which Morse theory will be done: the space of paths between two points of a Riemannian
+manifold. It is infinite-dimensional, so we do not try to make it a manifold. Instead, following Milnor, we define
+tangent vectors and derivatives through variations, which is all the Morse-theoretic arguments need.
+
+\subsubsection{The path space}
+Fix points $p,q$ of a Riemannian manifold $M$.
+
+\begin{definition}[Milnor \S11]
+$\Omega=\Omega(M;p,q)$ is the set of piecewise smooth paths $\omega\colon[0,1]\to M$ with $\omega(0)=p$ and $\omega(1)=q$. ``Piecewise smooth''
+means continuous, and smooth on each interval of some subdivision $0=t_0<t_1<\dots<t_k=1$.
+\end{definition}
+
+Milnor topologizes $\Omega$ by the metric
+\[
+  d^*(\omega,\omega')=\max_t d\big(\omega(t),\omega'(t)\big)+\Big(\int_0^1\big(\abs{\dot\omega}-\abs{\dot\omega'}\big)^2dt\Big)^{1/2},
+\]
+so that the energy and length below are continuous. The resulting space is homotopy equivalent to the space of all
+continuous paths from $p$ to $q$ with the compact-open topology (Milnor Thm.~17.1, \S\ref{sec:c11-path-morse}). When $p=q$ it is
+the \emph{loop space} $\Omega M$, and $\pi_i(\Omega M)\cong\pi_{i+1}(M)$ (\S\ref{sec:c12-homotopy}). This is why Morse theory on $\Omega$
+computes homotopy groups.
+
+\subsubsection{Tangent vectors and variations}
+By analogy with a manifold, we define the \emph{tangent space} $T_\omega\Omega$ to be the vector space of piecewise smooth vector
+fields $W$ along $\omega$ with $W(0)=0$ and $W(1)=0$.
+
+\begin{definition}
+A \emph{variation} of $\omega$ (keeping endpoints fixed) is a continuous map $\bar\alpha\colon(-\eps,\eps)\times[0,1]\to M$ such that
+$\bar\alpha(0,t)=\omega(t)$, $\bar\alpha(u,0)=p$, $\bar\alpha(u,1)=q$, and for some subdivision $\bar\alpha$ is smooth on each strip
+$(-\eps,\eps)\times[t_{i-1},t_i]$. Its \emph{variation vector field} is $W(t)=\partial\bar\alpha/\partial u\,(0,t)\in T_\omega\Omega$.
+\end{definition}
+
+We think of $\bar\alpha$ as a smooth curve $u\mapsto\bar\alpha_u=\bar\alpha(u,\cdot)$ in $\Omega$ with velocity $W$ at $u=0$. Every
+$W\in T_\omega\Omega$ arises this way, e.g.\ from $\bar\alpha(u,t)=\exp_{\omega(t)}(uW(t))$ (defined for small $u$ by compactness of
+$\omega([0,1])$). Similarly, two-parameter variations $\bar\alpha(u_1,u_2,t)$ with $\partial\bar\alpha/\partial u_i(0,0,t)=W_i(t)$ exist for any
+$W_1,W_2$.
+
+For a function $F\colon\Omega\to\R$ and a variation $\bar\alpha$ with field $W$, we may consider $\frac{d}{du}F(\bar\alpha_u)\big|_{u=0}$. If this
+depends only on $W$ we call it $F_*(W)$, the \emph{derivative} of $F$ at $\omega$. A path $\omega$ is a \emph{critical path} of $F$ if
+$\frac{d}{du}F(\bar\alpha_u)|_{u=0}=0$ for every variation.
+
+\subsubsection{Energy and length}
+\begin{definition}
+The \emph{energy} and \emph{length} of $\omega\in\Omega$ are
+\[
+  E(\omega)=\int_0^1\abs{\dot\omega(t)}^2\,dt,\qquad L(\omega)=\int_0^1\abs{\dot\omega(t)}\,dt .
+\]
+\end{definition}
+
+By Cauchy--Schwarz, $L(\omega)^2\le E(\omega)$, with equality iff $\abs{\dot\omega}$ is constant, i.e.\ $\omega$ is parametrized
+proportionally to arc length.
+
+\begin{lemma}[Milnor Lemma 12.1]\label{lem:c8-energy-min}
+Suppose $\gamma\in\Omega$ is a minimal geodesic from $p$ to $q$. Then $E(\gamma)=d(p,q)^2\le E(\omega)$ for every $\omega\in\Omega$, with equality iff
+$\omega$ is also a minimal geodesic.
+\end{lemma}
+
+\begin{proof}
+$E(\gamma)=L(\gamma)^2=d(p,q)^2\le L(\omega)^2\le E(\omega)$. Equality throughout forces $L(\omega)=d(p,q)$ and constant speed, i.e.\ $\omega$ is a
+minimal geodesic.
+\end{proof}
+
+So the minima of $E$ on $\Omega$ are exactly the minimal geodesics, which exist when $M$ is complete. Why use $E$ rather than
+$L$? Length is invariant under reparametrization, so every critical point of $L$ lies in an infinite-dimensional family
+of critical points (its reparametrizations) and is hopelessly degenerate. Energy is not reparametrization-invariant; it
+selects the constant-speed parametrization. It is also quadratic in $\dot\omega$, which makes its second variation easy to
+compute. We will see (\S\ref{sec:c9-variation}) that the critical paths of $E$ are precisely the geodesics from $p$ to $q$.
+
+\subsubsection{Sublevel sets}
+As in finite dimensions we set $\Omega^a=E^{-1}[0,a]$ and $\operatorname{Int}\Omega^a=E^{-1}[0,a)$. Since $L^2\le E$, every path in
+$\Omega^a$ stays in the closed ball of radius $\sqrt a$ about $p$, which is compact if $M$ is complete (Hopf--Rinow). This is the
+substitute for compactness of $f^{-1}[a,b]$.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Finite dimensions & Path space $\Omega(M;p,q)$ \\
+\midrule
+$f\colon M\to\R$ & energy $E$ \\
+critical point & geodesic from $p$ to $q$ \\
+Hessian $f_{**}$ & second variation $E_{**}$ (\S\ref{sec:c9-variation}) \\
+nullity & multiplicity of $q$ as a conjugate point (\S\ref{sec:c9-jacobi}) \\
+index & number of conjugate points (\S\ref{sec:c9-index}) \\
+$M^a\simeq$ finite CW complex & $\Omega^a\simeq$ finite CW complex (\S\ref{sec:c11-broken}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{example}
+In $\R^n$ the only geodesic from $p$ to $q$ is the segment, and $\Omega(\R^n;p,q)$ is contractible by straight-line homotopy to it.
+On $S^n$ with $q\neq\pm p$ there are infinitely many geodesics from $p$ to $q$: go around the great circle through $p$ and $q$ any
+number of times in either direction. Their energies tend to infinity, and their indices turn out to be $0,n-1,2(n-1),\dots$
+(\S\ref{sec:c11-path-morse}).
+\end{example}
+
+\begin{example}[Loops on the circle]
+Let $M=S^1=\R/2\pi\Z$ and $p=q=0$. A loop $\omega$ lifts to a path $\tilde\omega$ in $\R$ from $0$ to $2\pi k$, where $k\in\Z$ is the
+winding number, and the path components of $\Omega S^1$ are the sets $\Omega_k$ of loops of winding number $k$, matching
+$\pi_0(\Omega S^1)=\pi_1(S^1)=\Z$. The geodesics from $0$ to $0$ are $\gamma_k(t)=2\pi kt$, one in each component, with $E(\gamma_k)=4\pi^2k^2$. On $\Omega_k$
+the straight-line homotopy $\tilde\omega_s=(1-s)\tilde\omega+s\tilde\gamma_k$ contracts $\Omega_k$ to $\gamma_k$, and since $E$ is a convex function of $\tilde\omega$
+with minimum at $\gamma_k$, we get $E(\omega_s)\le(1-s)E(\omega)+sE(\gamma_k)\le E(\omega)$. So the deformation preserves every sublevel set $\Omega^a$. This is
+the picture to keep in mind: one critical point of index $0$ per component, and each component contractible. It is the
+simplest case of Cartan--Hadamard (\S\ref{sec:c11-cartan}).
+\end{example}
+
+\begin{remark}[Why piecewise smooth?]
+One could work with smooth paths, but piecewise smooth ones are closed under concatenation (needed to multiply loops), and
+they contain the \emph{broken geodesics} of \S\ref{sec:c11-broken}, which give the finite-dimensional approximations to $\Omega$. All the
+spaces in sight (smooth, piecewise smooth, continuous, or Sobolev $H^1$ paths) turn out to be homotopy equivalent.
+\end{remark}
+
+\begin{example}[Continuity of the energy]
+By the triangle inequality in $L^2[0,1]$,
+\[
+  \abs{\sqrt{E(\omega)}-\sqrt{E(\omega')}}=\big\lvert\norm{\abs{\dot\omega}}_{L^2}-\norm{\abs{\dot\omega'}}_{L^2}\big\rvert\le\norm{\abs{\dot\omega}-\abs{\dot\omega'}}_{L^2}\le d^*(\omega,\omega'),
+\]
+so $\sqrt E$ is $1$-Lipschitz for $d^*$ and $E$ is continuous. For the uniform metric alone this fails: in $\R^2$ the paths
+$\omega_k(t)=(t,\,k^{-1}\sin(\pi k^2t))$ from $(0,0)$ to $(1,0)$ converge uniformly to the segment, but $E(\omega_k)=\int_0^1(1+\pi^2k^2\cos^2(\pi k^2t))\,dt\to\infty$.
+\end{example}
+\begin{example}[Reparametrization]
+If $\varphi\colon[0,1]\to[0,1]$ is an increasing diffeomorphism, the substitution $s=\varphi(t)$ gives $L(\omega\circ\varphi)=\int\abs{\dot\omega(\varphi(t))}\varphi'(t)\,dt=L(\omega)$.
+If $\omega$ has constant speed, then $E(\omega\circ\varphi)\ge L(\omega\circ\varphi)^2=L(\omega)^2=E(\omega)$, by Cauchy--Schwarz and the equality case for $\omega$.
+So among all parametrizations of a curve, the constant-speed one has the least energy.
+\end{example}
+\begin{example}[Loops on the flat torus]
+For $T^2=\R^2/2\pi\Z^2$ and $p=q$, lifting loops to $\R^2$ identifies the path components of $\Omega T^2$ with $\Z^2=\pi_1(T^2)$: the loop
+lifts to a path from $\tilde p$ to $\tilde p+2\pi(m,n)$. The only geodesic in the $(m,n)$ component is the straight line, of energy
+$4\pi^2(m^2+n^2)$. As for the circle, the straight-line homotopy of lifts contracts each component to its geodesic without increasing
+the energy. So $\Omega T^2\simeq\Z^2$, consistent with $\pi_i(\Omega T^2)=\pi_{i+1}(T^2)=0$ for $i\ge1$.
+\end{example}
